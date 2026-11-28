@@ -7,8 +7,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="../css/portfolio.css">
     <title>My Portfolio</title> 
 
@@ -138,10 +138,10 @@
         <div class="chart-description">
             <h3>Improving the Chart</h3>
             <p class = "subheader">Changes made</p> 
-            <p>- Swapped the x and y axis to more clearly show the different levels of income tax. </p>
-            <p>- Changed the colour to red to better reflect that this is a cost to households</p>
-            <p>- Added axis labels and percentages.</p>
-            <p>- Also included the values (estimated) above each bar for better readability</p>
+            <p> Swapped the x and y axis to more clearly show the different levels of income tax; 
+                Changed the colour to red to better reflect that this is a cost to households; 
+                Added axis labels and percentages; 
+                Included the values (estimated) above each bar for better readability</p>
             </div>
         <figure id="Location9"></figure>       
     </section>
@@ -151,9 +151,9 @@
             <h2 id="challenge-5">Challenge 5: Accessing Data: </h2>
             <p class = "subheader"> API task and Scraper Task </p>
             <h3>Chart 1: Musical instruments at the Met, by century made</h3>
-            <p>Base URL: https://collectionapi.metmuseum.org/public/collection/v1.1/search</p>
+            <p>Base URL: <a href = https://collectionapi.metmuseum.org/public/collection/v1.1/search>https://collectionapi.metmuseum.org/public/collection/v1.1/search</a></p>
             <p>Parameters used: departmentId=18 (18 is for musical instruments), dateBegin, dateEnd, and limit = 1</p>
-            <p>No key was required, and the url returned the JSON of {total, objectIDs}. It is not tidy and I only used total.</p> 
+            <p>No key was required, and the url returned the JSON of {total, objectIDs}. It was not tidy and I only used total.</p> 
             <p>Originally, I hoped to also include ObjectName (which indicates the type of each instruments), but the category of 'other' overwhelmed all the others, which made the visualisation less interesting. 
                 In the end, I thought it was best to focus on the key takeaway: that almost half of the musical instruments at the Met were made in the 19th century.</p>
             </div>
@@ -169,6 +169,24 @@
         </p>
         </div>
         <figure id="Location11"></figure>      
+    </section>
+
+    <section id="cc6">
+        <h2 id="challenge-6">Challenge 6: Loops - Building a UK devolution dashboard</h2>
+        <p> Used loops to create 6 time series (focusing on skills, education, and employment) for South Yorkshire (First mayor elected in 2018; Devolution Deal signed into law in July 2020).</p>
+        <p>1. Batch downloaded six different series as JSON files, did some data cleaning to standardise and drop na values, saved these to GitHub accounts and used them as raw files</p>
+        <p>2. Used a loop in Javascript to embed the six charts</p>
+        <p>
+            <a href="DevolutionDashboard.html">View the devolution dashboard</a> ·
+            <a href="https://colab.research.google.com/drive/10UWqTgkvNphXmIoTF0_jaBEyRbQ-tBRW?usp=sharing" target="_blank" rel="noopener">Colab notebook</a>
+        </p>
+
+        <figure>
+            <a href="DevolutionDashboard.html">
+                <img src="homescreen/dev_dashboard.png"
+                    alt="Preview of the South Yorkshire devolution dashboard: six line charts on qualifications, training and employment">
+            </a>
+        </figure>
     </section>
 
 <footer class="site-footer">

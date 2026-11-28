@@ -26,7 +26,7 @@
         }
         body.dashboard figcaption,
         body.dashboard a {
-            color: #de806d;                   
+            color: #e27863;                   
         }
         body.dashboard .notes {
             border-top: 3px solid var(--sun);
@@ -55,12 +55,15 @@
 <body class="dashboard" style="padding-right: 48px;">
     <header class="intro">
         <div class="wrap">
-            <p><a href="index.html">Back to portfolio</a></p>
+            <p class="back-links">
+                <a href="../index.html">Home</a>
+                <a href="index.html">Portfolio</a>
+            </p>
             <h1>Devolution in South Yorkshire: Education and Employment</h1>
             <p> South Yorkshire's Combined Authority was legally established in April 2014. The Sheffield City Region Devolution Deal agreed on October 2, 2015, and signed into law on July 27, 2020. 
                 Doncaster, Rotherham and Sheffield elected the region's first mayor in 2018 (indicated as a dashed line in the following charts). 
-                This dashboard presents 6 time series for the South Yorkshire Combined Authority, focusing on skills, education, and employment.</p>
-            <p> These charts are based on data from the Office for National Statistics, retrieved using nomis API (Colab Notebook available <a href="https://colab.research.google.com/drive/10UWqTgkvNphXmIoTF0_jaBEyRbQ-tBRW?usp=sharing">here</a>). </p>
+                This dashboard presents 6 time series for the South Yorkshire Combined Authority, focusing on skills, education, and employment. (<a href = "https://assets.publishing.service.gov.uk/media/62543879e90e072a03206d9a/South_Yorkshire_Plain_English_Guide_Web-Accessible.pdf">Department for Levelling Up, Housing & Communities, 2022</a>)</p>
+            <p> These charts are based on data from the Office for National Statistics, retrieved using nomis API (Colab Notebook available <a href="https://colab.research.google.com/drive/10UWqTgkvNphXmIoTF0_jaBEyRbQ-tBRW?usp=sharing">here</a>)</p>
         </div>
     </header>
 
@@ -154,5 +157,12 @@
             document.getElementById(`cap${i + 1}`).textContent = captions[i];
         }
     </script>
+
+<footer class="site-footer">
+  <a href="https://www.linkedin.com/in/ysien-lau">LinkedIn</a>
+  <a href="https://github.com/ysienlau/ysienlau.github.io">GitHub</a>
+</footer>
 </body>
 </html>
+
+

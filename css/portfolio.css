@@ -1,3 +1,7 @@
+/* =========================================================
+   Portfolio stylesheet (portfolio page and its sub-pages)
+   ========================================================= */
+
 :root {
   --sky: #DDF0FF;
   --coral: #FF6F59;
@@ -5,12 +9,14 @@
   --ink: #111111;
   --paper: #FFFFFF;
   --data-blue: #1F5FBF;
-  --font-head: 'Archivo Black', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
+  --font-head: 'Inter', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', sans-serif;
 }
 
+
 /* ---- Base ---- */
+
 body {
   font-family: var(--font-body);
   font-size: 16px;
@@ -18,25 +24,22 @@ body {
   color: var(--ink);
   background: var(--paper);
   margin: 0;
-  max-width: none;
   padding: 24px 48px;
 }
 
+
 /* ---- Headings ---- */
-/* Page title: coral box, like the index */
+
+/* Page title */
 h1 {
   font-family: var(--font-serif);
   font-weight: 700;
-  background: transparent;
-  border: none;
-  padding: 0;
-  display: block;
-  margin-top: 0;
-  margin-bottom: 20px;
   font-size: 3.6rem;
   line-height: 1.2;
+  margin: 0 0 20px;
 }
 
+/* Coral box around part of a title, like the index */
 h1 .highlight {
   background: var(--coral);
   border: 2px solid var(--ink);
@@ -51,18 +54,17 @@ h1 .highlight {
   font-size: 3.6rem;
 }
 
-/* "Challenge 1 / Challenge 2": big heading with an ink rule underneath */
+/* Challenge headings: serif with an ink rule underneath */
 h2 {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 2rem;
   border-bottom: 2px solid var(--ink);
   padding-bottom: 8px;
-  margin-top: 24px;
-  margin-bottom: 24px;
+  margin: 24px 0;
 }
 
-/* Section titles: yellow tag, like the card tags on the index */
+/* Section titles: yellow tags, like the card tags on the index */
 h3, h4, h5, h6 {
   font-family: var(--font-head);
   font-weight: 700;
@@ -76,28 +78,29 @@ h3, h4, h5, h6 {
 
 .subheader {
   font-family: var(--font-head);
-  font-weight: 500;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1rem;
   margin: 0 0 10px;
-  color: var(--ink);
 }
 
 .small {
   font-size: 1.25em;
 }
 
+
 /* ---- Text ---- */
+
 p {
   margin: 0 0 14px;
-  line-height: 1.6;
-  max-width: none;
 }
 
 section {
   margin-bottom: 2.5rem;
 }
 
+
 /* ---- Links ---- */
+
 a {
   color: var(--data-blue);
   text-decoration: none;
@@ -109,7 +112,9 @@ a:hover {
   text-decoration: underline;
 }
 
+
 /* ---- Chart frames: thick bottom border like the index cards ---- */
+
 figure {
   margin: 0;
   background: var(--paper);
@@ -119,13 +124,14 @@ figure {
   overflow-x: auto;   /* wide charts scroll inside the frame instead of breaking the page */
 }
 
-/* ---- Images ---- */
 img {
   max-width: 100%;
   height: auto;
 }
 
+
 /* ---- Top bar (matches index) ---- */
+
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -143,16 +149,16 @@ img {
 
 .topbar nav a {
   margin-left: 20px;
-  font-weight: 500;
   color: var(--ink);
-  text-decoration: none;
 }
 
 .topbar nav a:hover {
   color: var(--coral);
 }
 
+
 /* ---- Footer (matches index) ---- */
+
 .site-footer {
   margin-top: 48px;
   padding: 16px 0;
@@ -162,22 +168,23 @@ img {
 
 .site-footer a {
   margin-left: 20px;
-  font-weight: 500;
   color: var(--ink);
-  text-decoration: none;
 }
 
 .site-footer a:hover {
   color: var(--coral);
 }
 
+
+/* ---- Contents box (fixed on the right, wide screens only) ---- */
+
 .toc {
   position: fixed;
   top: 100px;
   right: 24px;
+  width: 180px;
   background: var(--paper);
   padding: 14px 18px;
-  width: 180px;
   z-index: 10;
 }
 
@@ -202,7 +209,6 @@ img {
 
 .toc ul li a {
   color: var(--ink);
-  text-decoration: none;
   font-size: 0.95rem;
 }
 
@@ -210,16 +216,65 @@ img {
   color: var(--coral);
 }
 
-/* Make room for the TOC on wide screens */
+
+/* ---- Dashboard page ---- */
+
+body.dashboard .back-links {
+  display: flex;
+  gap: 24px;
+}
+
+
+/* =========================================================
+   Screen sizes
+   ========================================================= */
+
+/* Wide screens: leave room on the right for the contents box */
 @media (min-width: 1100px) {
   body {
     padding-right: 240px;
   }
+
+  /* The dashboard has no contents box, so keep its sides even */
+  body.dashboard {
+    padding-right: 48px;
+  }
 }
 
-/* Hide the TOC on narrow screens */
+/* Narrower screens: hide the contents box */
 @media (max-width: 1099px) {
   .toc {
     display: none;
+  }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  body {
+    padding: 16px 20px;
+  }
+
+  h1,
+  .big {
+    font-size: 2.2rem;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar nav a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+
+  figure {
+    padding: 10px;
   }
 }
