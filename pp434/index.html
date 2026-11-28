@@ -9,23 +9,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="../css/portfolio.css">
+    <link rel="stylesheet" type="text/css" href="../css/portfolio.css?v=3">
     <title>My Portfolio</title> 
 
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 
-    <style>
-        #chartGrid {
-            display: flex;
-        }
-        
-    </style>
-
 </head>
 
 <body>
+    <header class="topbar">
+        <span class="brand">Ysien Lau</span>
+        <nav>
+            <a href="../index.html">Home</a>
+        </nav>
+    </header>
     <nav class="toc">
         <p class="toc-title">Contents</p>
         <ul>
@@ -34,14 +33,9 @@
             <li><a href="#challenge-3">Challenge 3</a></li>
             <li><a href="#challenge-4">Challenge 4</a></li>
             <li><a href="#challenge-5">Challenge 5</a></li>
+            <li><a href="#challenge-6">Challenge 6</a></li>
             </ul>
     </nav>
-    <header class="topbar">
-        <span class="brand">Ysien Lau</span>
-        <nav>
-            <a href="../index.html">Home</a>
-        </nav>
-    </header>
     <h1 class="big" style="margin-bottom: 0px;">
         PP434 Portfolio
     </h1>
@@ -166,7 +160,6 @@
         <p>- Scraped data from Wikipedia on predicted apocalyptic events and created a tidy dataset, grouping the events into 4 different categories based on specific words</p>
         <p>- A key challenge was cleaning the data (standardising text cells using regex and dates which had different formats), and making of events based on specific key words, to create a clean csv file with year, claimants, description, year, decade (to group events by decade for clearer visualisation), and type</p>
         <p><a href="https://colab.research.google.com/drive/1fj2hM23WU2q6m2RFXQbQEn5rpiWepziC?usp=sharing">Colab Notebook can be found here</a></p>
-        </p>
         </div>
         <figure id="Location11"></figure>      
     </section>
@@ -183,7 +176,7 @@
 
         <figure>
             <a href="DevolutionDashboard.html">
-                <img src="homescreen/dev_dashboard.png"
+                <img src="../homescreen/dev_dashboard.png"
                     alt="Preview of the South Yorkshire devolution dashboard: six line charts on qualifications, training and employment">
             </a>
         </figure>
