@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": [
+      "A large proportion of musical instruments at the Met",
+      "were made in the 19th century"
+    ],
+    "subtitle": [
+      "All objects in the department with a recorded date.",
+      "Source: Metropolitan Museum of Art Collection API"
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 14,
+    "lineHeight": 26,
+    "subtitleLineHeight": 19,
+    "subtitlePadding": 8
+  },
+  "width": 550,
+  "height": 350,
+  "data": {
+    "values": [
+      {"period": "Before 1500", "objects": 309},
+      {"period": "1500s", "objects": 13},
+      {"period": "1600s", "objects": 56},
+      {"period": "1700s", "objects": 195},
+      {"period": "1800s", "objects": 1241},
+      {"period": "1900s", "objects": 707},
+      {"period": "2000s", "objects": 57}
+    ]
+  },
+  "mark": {"type": "bar", "color": "#B8862B"},
+  "config": {
+    "font": "Cormorant Garamond, Georgia, 'Times New Roman', serif",
+    "title": {"fontWeight": 700, "subtitleColor": "#555"},
+    "axis": {
+      "labelFont": "Calibri, Carlito, 'Source Sans 3', Arial, sans-serif",
+      "titleFont": "Calibri, Carlito, 'Source Sans 3', Arial, sans-serif",
+      "labelFontSize": 14,
+      "titleFontSize": 14,
+      "titleFontWeight": 600,
+      "labelColor": "#222",
+      "titleColor": "#222",
+      "gridColor": "#e8e8e8",
+      "domainColor": "#999",
+      "tickColor": "#999"
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "period",
+      "type": "ordinal",
+      "sort": null,
+      "axis": {"title": "Period made", "labelAngle": 0}
+    },
+    "y": {
+      "field": "objects",
+      "type": "quantitative",
+      "axis": {"title": "Objects"}
+    },
+    "tooltip": [{"field": "period"}, {"field": "objects"}]
+  }
+}

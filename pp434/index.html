@@ -142,7 +142,7 @@
 
     <section>
         <div class="chart-description">
-            <h2 id="challenge-5">Challenge 5: Accessing Data: </h2>
+            <h2 id="challenge-5">Challenge 5: Accessing Data </h2>
             <p class = "subheader"> API task and Scraper Task </p>
             <h3>Chart 1: Musical instruments at the Met, by century made</h3>
             <p>Base URL: <a href = https://collectionapi.metmuseum.org/public/collection/v1.1/search>https://collectionapi.metmuseum.org/public/collection/v1.1/search</a></p>
@@ -202,8 +202,18 @@
     <figure id="cc7-choropleth"></figure>
     </section>
 
-
+    <section>
+    <div class="chart-description">
+        <h2 id="challenge-8">Challenge 8: Big Data</h2>
+        <h3>Chart 1 - Map showing regional sausage roll prices across the UK from 2022 to 2026</h3>
+        <p>findings</p>
+    </div>
+    <div class="map-wrap" style="position: relative; width: fit-content;">
+        <div id="cc7_main-map"></div>
+        <div id="cc7_inset-map" style="position: absolute; left: 451px; top: 597px; border: 1px solid #1F3A5F; background: white; line-height: 0;"></div>
+    </div>
     </section>
+
 
 <footer class="site-footer">
   <a href="https://www.linkedin.com/in/ysien-lau">LinkedIn</a>
@@ -250,6 +260,10 @@
         vegaEmbed('#cc7_inset-map', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_inset.json", {actions: false});
         vegaEmbed('#cc7-choropleth', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_choropleth.json", {actions: false});
 
+        let figure_10_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week8/sausage_map_slider.json";
+
+        vegaEmbed('#Location10', figure_10_spec);
+
         
         //--- script for API
 
@@ -290,15 +304,24 @@
         load().then(rows => {
             vegaEmbed("#Location10", {
             "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-            "title": { "text": "A Large Proportion of Musical instruments at the Met were produced in the 19th century",
-                        "subtitle": "All objects in the department with a recorded date. Source: Metropolitan Museum of Art Collection API",
-                        "anchor": "start" },
-            "width": 700,
-            "height": 350,
+              "title": {
+                    "text": ["A large proportion of musical instruments at the Met were",
+                    "made in the 19th century"],
+                    "subtitle": ["All objects in the musical instruments department with a recorded date.",
+                    "Source: Metropolitan Museum of Art Collection API"],
+                "anchor": "start",
+                "fontSize": 22,
+                "subtitleFontSize": 16,
+                "lineHeight": 26,
+                "subtitleLineHeight": 19,
+                "subtitlePadding": 8
+                },
+                "width": 600,
+                "height": 350,
             "data": { "values": rows },
-            "mark": { "type": "bar", "color": "#E4002B" },
+            "mark": {"type": "bar", "color": "#B8862B"},
             "config": {
-                "font": "Cormorant Garamond, Georgia, 'Times New Roman', serif",
+                "font": "Calibri, Carlito, 'Source Sans 3', Arial, sans-serif",
                 "title": { "fontSize": 20, "fontWeight": 700, "subtitleFontSize": 16, "subtitleColor": "#555" },
                 "axis": {
                     "labelFont": "Calibri, Carlito, 'Source Sans 3', Arial, sans-serif",
