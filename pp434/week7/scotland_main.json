@@ -1,0 +1,158 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Scotland's universities and innovation centres",
+    "anchor": "start",
+    "fontSize": 20,
+    "color": "#1F3A5F",
+    "subtitle": "SFC-funded higher education institutions and Innovation Centres",
+    "subtitleColor": "#6B6B6B",
+    "subtitleFontSize": 16
+  },
+  "width": 700,
+  "height": 727,
+  "projection": {
+    "type": "mercator",
+    "fit": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-7.9, 54.6], [-7.9, 60.9], [3.5, 60.9], [3.5, 54.6], [-7.9, 54.6]]]
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/LAD_SCT_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {"type": "geoshape", "fill": "#F4F2EC", "stroke": "#B9B4A6", "strokeWidth": 0.5}
+    },
+    {
+      "data": {
+        "values": [
+          {"name": "Highland", "lat": 57.45, "lon": -5.0},
+          {"name": "Na h-Eileanan\nSiar", "lat": 57.75, "lon": -7.0},
+          {"name": "Orkney\nIslands", "lat": 58.75, "lon": -3.1},
+          {"name": "Shetland\nIslands", "lat": 60.15, "lon": -1.9},
+          {"name": "Moray", "lat": 57.42, "lon": -3.3},
+          {"name": "Aberdeenshire", "lat": 57.3, "lon": -2.65},
+          {"name": "Angus", "lat": 56.75, "lon": -2.9},
+          {"name": "Perth and\nKinross", "lat": 56.6, "lon": -3.85},
+          {"name": "Argyll\nand Bute", "lat": 56.3, "lon": -5.35},
+          {"name": "Scottish\nBorders", "lat": 55.5, "lon": -2.8},
+          {"name": "Dumfries and\nGalloway", "lat": 55.1, "lon": -3.9},
+          {"name": "South\nLanarkshire", "lat": 55.5, "lon": -3.75}
+        ]
+      },
+      "mark": {"type": "text", "fontSize": 10, "color": "#8A8578", "lineBreak": "\n", "lineHeight": 12},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "text": {"field": "name"}
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[-2.9, 56.25], [-1.4, 56.25]]}},
+          {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[-2.9, 55.7], [-1.4, 54.65]]}}
+        ]
+      },
+      "mark": {"type": "geoshape", "filled": false, "stroke": "#1F3A5F", "strokeWidth": 1}
+    },
+    {
+      "data": {
+        "values": [{
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-1.4, 54.65], [-1.4, 56.25],
+              [-0.9, 56.25], [-0.4, 56.25], [0.1, 56.25], [0.6, 56.25], [1.1, 56.25],
+              [1.6, 56.25], [2.1, 56.25], [2.6, 56.25], [3.1, 56.25], [3.3, 56.25],
+              [3.3, 54.65],
+              [3.1, 54.65], [2.6, 54.65], [2.1, 54.65], [1.6, 54.65], [1.1, 54.65],
+              [0.6, 54.65], [0.1, 54.65], [-0.4, 54.65], [-0.9, 54.65],
+              [-1.4, 54.65]
+            ]]
+          }
+        }]
+      },
+      "mark": {"type": "geoshape", "fill": "white", "stroke": "#1F3A5F", "strokeWidth": 1}
+    },
+    {
+      "data": {
+        "values": [{
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+              [-4.6, 55.7], [-4.6, 56.25],
+              [-4.1, 56.25], [-3.6, 56.25], [-3.1, 56.25], [-2.9, 56.25],
+              [-2.9, 55.7],
+              [-3.1, 55.7], [-3.6, 55.7], [-4.1, 55.7],
+              [-4.6, 55.7]
+            ]]
+          }
+        }]
+      },
+      "mark": {"type": "geoshape", "filled": false, "stroke": "#1F3A5F", "strokeWidth": 1, "strokeDash": [3, 2]}
+    },
+    {
+      "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scot_sites.csv"},
+      "transform": [{"filter": "datum.type == 'University'"}],
+      "params": [{"name": "hoverUni", "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}}],
+      "mark": {"type": "circle", "opacity": 0.9, "stroke": "white", "strokeWidth": 0.5, "cursor": "pointer"},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {"condition": {"param": "hoverUni", "empty": false, "value": 250}, "value": 120},
+        "color": {
+          "field": "type", "type": "nominal", "title": null,
+          "scale": {"domain": ["University", "Innovation Centre"], "range": ["#1F3A5F", "#E8A33D"]},
+          "legend": {
+            "orient": "top-right",
+            "labelFontSize": 14,
+            "labelColor": "#1F3A5F",
+            "symbolSize": 150,
+            "rowPadding": 8,
+            "padding": 6
+          }
+        },
+        "tooltip": [{"field": "name", "title": "Name"}, {"field": "type", "title": "Type"}]
+      }
+    },
+    {
+      "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scot_sites.csv"},
+      "transform": [{"filter": "datum.type == 'Innovation Centre'"}],
+      "params": [{"name": "hoverIC", "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}}],
+      "mark": {"type": "circle", "opacity": 1, "stroke": "white", "strokeWidth": 1, "cursor": "pointer"},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {"condition": {"param": "hoverIC", "empty": false, "value": 280}, "value": 150},
+        "color": {"field": "type", "type": "nominal", "title": null},
+        "tooltip": [{"field": "name", "title": "Name"}, {"field": "type", "title": "Type"}]
+      }
+    },
+    {
+  "data": {"values": [{"label": "Central Belt", "lat": 56.25, "lon": -1.4}]},
+  "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "bottom",
+    "dy": -4,
+    "fontSize": 12,
+    "fontWeight": "bold",
+    "color": "#1F3A5F"
+  },
+  "encoding": {
+    "longitude": {"field": "lon", "type": "quantitative"},
+    "latitude": {"field": "lat", "type": "quantitative"},
+    "text": {"field": "label"}
+  }
+}
+  ]
+}

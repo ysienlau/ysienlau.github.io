@@ -1,0 +1,70 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 289,
+  "height": 171,
+  "padding": 0,
+  "config": {"view": {"stroke": null}},
+  "projection": {
+    "type": "mercator",
+    "fit": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-4.6, 55.7], [-4.6, 56.25], [-2.9, 56.25], [-2.9, 55.7], [-4.6, 55.7]]]
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/LAD_SCT_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {"type": "geoshape", "fill": "#F4F2EC", "stroke": "#B9B4A6", "strokeWidth": 0.7, "clip": true}
+    },
+    {
+      "data": {
+        "values": [
+          {"city": "Glasgow", "lat": 55.885, "lon": -4.33},
+          {"city": "Edinburgh", "lat": 55.97, "lon": -3.19},
+          {"city": "Stirling", "lat": 56.17, "lon": -3.94}
+        ]
+      },
+      "mark": {"type": "text", "fontSize": 12, "fontStyle": "italic", "color": "#6B6B6B", "dy": -10, "clip": true},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "text": {"field": "city"}
+      }
+    },
+    {
+      "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scot_sites.csv"},
+      "transform": [{"filter": "datum.type == 'University'"}],
+      "params": [{"name": "hoverUniZoom", "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}}],
+      "mark": {"type": "circle", "opacity": 0.9, "stroke": "white", "strokeWidth": 0.5, "cursor": "pointer", "clip": true},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {"condition": {"param": "hoverUniZoom", "empty": false, "value": 200}, "value": 90},
+        "color": {
+          "field": "type", "type": "nominal", "legend": null,
+          "scale": {"domain": ["University", "Innovation Centre"], "range": ["#1F3A5F", "#E8A33D"]}
+        },
+        "tooltip": [{"field": "name", "title": "Name"}, {"field": "type", "title": "Type"}]
+      }
+    },
+    {
+      "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scot_sites.csv"},
+      "transform": [{"filter": "datum.type == 'Innovation Centre'"}],
+      "params": [{"name": "hoverICZoom", "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}}],
+      "mark": {"type": "circle", "opacity": 1, "stroke": "white", "strokeWidth": 1, "cursor": "pointer", "clip": true},
+      "encoding": {
+        "longitude": {"field": "lon", "type": "quantitative"},
+        "latitude": {"field": "lat", "type": "quantitative"},
+        "size": {"condition": {"param": "hoverICZoom", "empty": false, "value": 230}, "value": 120},
+        "color": {"field": "type", "type": "nominal", "legend": null},
+        "tooltip": [{"field": "name", "title": "Name"}, {"field": "type", "title": "Type"}]
+      }
+    }
+  ]
+}

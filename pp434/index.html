@@ -34,6 +34,7 @@
             <li><a href="#challenge-4">Challenge 4</a></li>
             <li><a href="#challenge-5">Challenge 5</a></li>
             <li><a href="#challenge-6">Challenge 6</a></li>
+            <li><a href="#challenge-7">Challenge 7</a></li>
             </ul>
     </nav>
     <h1 class="big" style="margin-bottom: 0px;">
@@ -164,7 +165,7 @@
         <figure id="Location11"></figure>      
     </section>
 
-    <section id="cc6">
+    <section>
         <h2 id="challenge-6">Challenge 6: Loops - Building a UK devolution dashboard</h2>
         <p> Used loops to create 6 time series (focusing on skills, education, and employment) for South Yorkshire (First mayor elected in 2018; Devolution Deal signed into law in July 2020).</p>
         <p>1. Batch downloaded six different series as JSON files, did some data cleaning to standardise and drop na values, saved these to GitHub accounts and used them as raw files</p>
@@ -180,6 +181,18 @@
                     alt="Preview of the South Yorkshire devolution dashboard: six line charts on qualifications, training and employment">
             </a>
         </figure>
+    </section>
+
+    <section>
+    <div class="chart-description">
+        <h2 id="challenge-7">Challenge 7: Maps - Base maps and choropleths</h2>
+        <h3>Map 1: Scotland's universities and innovation centres</h3>
+        <p>Coordinates map of the higher education institutions and Innovation Centres funded by the Scottish Funding Council (SFC). Source: SFC; coordinates from Google Maps.</p>
+    </div>
+    <div class="map-wrap">
+        <div id="main-map"></div>
+        <div id="inset-map"></div>
+    </div>
     </section>
 
 <footer class="site-footer">
@@ -220,6 +233,9 @@
         let figure_9_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week4/updated_chart.json";
 
         vegaEmbed('#Location9', figure_9_spec);
+
+        vegaEmbed('#cc7_main-map', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_main.json", {actions: false});
+        vegaEmbed('#cc7_inset-map', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_inset.json", {actions: false});
 
         //--- script for API
 
