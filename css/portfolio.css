@@ -276,3 +276,17 @@ body.dashboard .back-links {
     padding: 10px;
   }
 }
+
+.map-wrap {
+  position: relative;
+  width: fit-content;
+}
+
+#inset-map {
+  position: absolute;
+  left: 404px;
+  top: 604px;
+  border: 1px solid #1F3A5F;
+  background: white;
+  line-height: 0;
+}

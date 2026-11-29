@@ -104,7 +104,6 @@ nav a {
   border-bottom-width: 4px;
   font-weight: 500;
   text-decoration: none;
-  border-radius: 8px;
 }
 
 /* Top bar links: plain text, overriding the yellow buttons above */
@@ -142,7 +141,7 @@ nav a {
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--muted-ink);
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -172,6 +171,7 @@ nav a {
   padding: 0 10px;
   line-height: 1.15;
   font-weight: 700;
+  border-radius: 8px;
 }
 
 .hero p {
@@ -195,8 +195,9 @@ nav a {
   flex-direction: column;
   background: var(--card-cream);
   border: 2px solid var(--ink);
-  border-bottom-width: 5px;
+  border-bottom-width: 2px;
   padding: 16px 18px;
+  border-radius: 8px;
 }
 
 .card .tag {
@@ -208,6 +209,7 @@ nav a {
   font-size: 1.2rem;
   font-weight: 500;
   margin-bottom: 10px;
+  border-radius: 8px;
 }
 
 .card h3 {

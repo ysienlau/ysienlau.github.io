@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="../css/portfolio.css?v=4">
+    <link rel="stylesheet" type="text/css" href="../css/portfolio.css?=v5">
     <title>My Portfolio</title> 
 
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
@@ -189,9 +189,18 @@
         <p>Coordinates map of the higher education institutions and Innovation Centres funded by the Scottish Funding Council (SFC). Source: SFC; coordinates from Google Maps.</p>
     </div>
     <div class="map-wrap">
-        <div id="main-map"></div>
-        <div id="inset-map"></div>
+        <div id="cc7_main-map"></div>
+        <div id="cc7_inset-map"></div>
     </div>
+
+    <div class="chart-description">
+        <h3>Map 2 - Choropleth: Business birth rates by council area</h3>
+        <p>Business births as a percentage of active enterprises in each of Scotland's 32 council areas, 2025. Source: ONS Business Demography 2025. Counts are rounded to the nearest 5 by ONS, so rates for the smallest councils are less precise.</p>
+    </div>
+    <figure id="cc7-choropleth"></figure>
+    </section>
+
+
     </section>
 
 <footer class="site-footer">
@@ -233,8 +242,13 @@
 
         vegaEmbed('#Location9', figure_9_spec);
 
+        // week 7 maps
+
         vegaEmbed('#cc7_main-map', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_main.json", {actions: false});
         vegaEmbed('#cc7_inset-map', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_inset.json", {actions: false});
+        vegaEmbed('#cc7-choropleth', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_choropleth.json", {actions: false});
+
+        
 
         //--- script for API
 

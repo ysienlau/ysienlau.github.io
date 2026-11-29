@@ -1,0 +1,67 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "New businesses are starting fastest in Scotland's Central Belt",
+    "anchor": "start",
+    "fontSize": 20,
+    "color": "#1F3A5F",
+    "subtitle": [
+      "Business births as a share of active enterprises (%), by council area, 2025",
+      "Source: ONS Business Demography 2025"
+    ],
+    "subtitleColor": "#6B6B6B",
+    "subtitleFontSize": 14
+  },
+  "width": 520,
+  "height": 680,
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/LAD_SCT_2026_05.json",
+    "format": {"type": "topojson", "feature": "geog"}
+  },
+  "transform": [
+    {
+      "lookup": "properties.id",
+      "from": {
+        "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scot_business_births.csv"},
+        "key": "id",
+        "fields": ["birth_rate", "births", "active"]
+      }
+    }
+  ],
+  "projection": {"type": "mercator"},
+  "params": [
+    {"name": "hoverCouncil", "select": {"type": "point", "on": "mouseover", "clear": "mouseout"}}
+  ],
+  "mark": {"type": "geoshape", "stroke": "white", "cursor": "pointer"},
+  "encoding": {
+    "color": {
+      "field": "birth_rate",
+      "type": "quantitative",
+      "title": "Birth rate (%)",
+      "scale": {
+        "type": "quantize",
+        "domain": [5, 14],
+        "nice": false,
+        "range": ["#EEF2F7", "#BFCCDD", "#8199B8", "#4A6890", "#1F3A5F"]
+      },
+      "legend": {
+        "orient": "top-right",
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "titleColor": "#1F3A5F",
+        "labelColor": "#1F3A5F",
+        "symbolSize": 200
+      }
+    },
+    "strokeWidth": {
+      "condition": {"param": "hoverCouncil", "empty": false, "value": 2.5},
+      "value": 0.6
+    },
+    "tooltip": [
+      {"field": "properties.name", "title": "Council"},
+      {"field": "birth_rate", "title": "Birth rate (%)", "format": ".1f"},
+      {"field": "births", "title": "New businesses", "format": ","},
+      {"field": "active", "title": "Active businesses", "format": ","}
+    ]
+  }
+}
