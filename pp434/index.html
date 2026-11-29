@@ -188,11 +188,13 @@
         <h3>Map 1 - Coordinates Map: Scotland's universities and innovation centres</h3>
         <p>Coordinates map of the higher education institutions and Innovation Centres funded by the Scottish Funding Council (SFC). Source: SFC; coordinates from Google Maps.</p>
     </div>
-    <div class="map-wrap">
+    <div class="map-wrap" style="position: relative; width: fit-content;">
         <div id="cc7_main-map"></div>
-        <div id="cc7_inset-map"></div>
+        <div id="cc7_inset-map" style="position: absolute; left: 451px; top: 597px; border: 1px solid #1F3A5F; background: white; line-height: 0;"></div>
     </div>
+    </section>
 
+    <section>
     <div class="chart-description">
         <h3>Map 2 - Choropleth: Business birth rates by council area</h3>
         <p>Business births as a percentage of active enterprises in each of Scotland's 32 council areas, 2025. Source: ONS Business Demography 2025. Counts are rounded to the nearest 5 by ONS, so rates for the smallest councils are less precise.</p>
@@ -249,7 +251,6 @@
         vegaEmbed('#cc7-choropleth', "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week7/scotland_choropleth.json", {actions: false});
 
         
-
         //--- script for API
 
         (() => {

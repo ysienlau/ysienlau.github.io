@@ -42,10 +42,10 @@
         "type": "quantize",
         "domain": [5, 14],
         "nice": false,
-        "range": ["#EEF2F7", "#BFCCDD", "#8199B8", "#4A6890", "#1F3A5F"]
+        "range": ["#FBF1DF", "#F3D6A0", "#E8B460", "#C98A2C", "#8F5E1C"]
       },
       "legend": {
-        "orient": "top-right",
+        "orient": "top-left",
         "labelFontSize": 12,
         "titleFontSize": 12,
         "titleColor": "#1F3A5F",
