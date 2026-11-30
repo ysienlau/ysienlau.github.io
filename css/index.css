@@ -3,8 +3,8 @@
    ========================================================= */
 
 :root {
-  --page-green: #E7F0EB;
-  --card-cream: #F5F3F0;
+  --page-cream: #F5F3F0;
+  --card-green: #E7F0EB;
   --paper: #FFFFFF;
   --coral: #FF6F59;
   --sun: #FFC93C;
@@ -27,7 +27,7 @@
 body {
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--page-green);
+  background: var(--page-cream);
   margin: 0;
   padding: 24px 48px;
 }
@@ -135,6 +135,7 @@ nav a {
   flex-wrap: wrap;
   gap: 24px;
   padding: 24px 0 32px;
+  padding-bottom: 1rem;
 }
 
 .hero-photo {
@@ -187,13 +188,13 @@ nav a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--card-cream);
+  background: var(--card-green);
   border: 2px solid var(--ink);
   border-bottom-width: 2px;
   padding: 16px 18px;
@@ -264,7 +265,7 @@ nav a {
 iframe {
   border: 2px solid var(--ink);
   border-bottom-width: 5px;
-  background: var(--card-cream);
+  background: var(--card-green);
 }
 
 
@@ -428,4 +429,61 @@ iframe {
   .intro-inner p {
     text-align: left;
   }
+}
+
+/* books */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 3rem 2rem;               /* row gap, column gap */
+  align-items: start;             /* books sit on the shelf, not hang from it */
+  padding: 2rem 0;
+}
+
+.book { margin: 0; }            /* removes the browser's default figure indent */
+
+/* Covers: same shape, soft shadow, slightly rounded like a real book */
+.book img,
+.book .no-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hover: the book tilts towards you and lifts off the shelf */
+.book:hover img,
+.book:hover .no-cover {
+  transform: perspective(600px) rotateY(-14deg) translateY(-8px);
+  box-shadow: 10px 14px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* The shelf ledge: a thick top border that stretches into the gaps
+   so it joins up into one continuous plank per row */
+.book figcaption {
+  border-top: 8px solid #8B4A3D;
+  margin: 0 -1rem;              /* half the column gap on each side */
+  padding: 0.75rem 1rem 0;
+}
+
+.book .title {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.book .author {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8B4A3D;
 }

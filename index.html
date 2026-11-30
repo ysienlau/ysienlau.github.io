@@ -66,17 +66,67 @@
 </section>
 
 
-<section class="books">
-    <h2>Books I like</h2>
-    <div class="book-list">
-        <div class="book">
-            <p class="book-title">[Title]</p>
-            <p class="book-author">[Author]</p>
-            <p>Discussion</p>
-        </div>
-        <!-- repeat for each book -->
-    </div>
+<section> 
+<h2>My Bookshelf</h2>
+
 </section>
+<section class="shelf" id="shelf"></section>
+
+<script>
+  // Add books here: one title per line. Add the author's surname if the wrong book shows up.
+  const books = [
+    "The Dispossessed",
+    "The Martian",
+    "Project Hail Mary",
+    "Brave New World",
+    "The Remains of the Day Ishiguro",
+    "The Spy who Came in from the Cold",
+    "London Falling | Patrick Radden Keefe",
+    "Martyr!",
+    "The Man in the High Castle",
+    "Nexus | Yuval Noah Harari",
+    "Naked Statistics"
+  ];
+
+  const shelf = document.getElementById("shelf");
+
+    books.forEach(entry => {
+    const [query, authorOverride] = entry.split(" | ");   // splits "Title | Author" into two parts
+
+    // Create the slot first so books stay in your list order
+    const figure = document.createElement("figure");
+    figure.className = "book";
+    shelf.appendChild(figure);
+
+    const url = authorOverride
+      ? `https://openlibrary.org/search.json?title=${encodeURIComponent(query)}&author=${encodeURIComponent(authorOverride)}&limit=1&fields=title,author_name,cover_i`
+      : `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=1&fields=title,author_name,cover_i`;
+
+    fetch(url)
+      .then(res => res.json())
+      .then(data => {
+        const book = data.docs[0];
+        if (!book) {
+          figure.innerHTML = `<div class="no-cover">${query}</div>`;
+          return;
+        }
+        const cover = book.cover_i
+          ? `<img src="https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg" alt="Cover of ${book.title}">`
+          : `<div class="no-cover">${book.title}</div>`;
+        const author = authorOverride || (book.author_name ? book.author_name[0] : "");
+
+        figure.innerHTML = `
+          ${cover}
+          <figcaption>
+            <span class="title">${book.title}</span>
+            <span class="author">${author}</span>
+          </figcaption>`;
+      })
+      .catch(() => {
+        figure.innerHTML = `<div class="no-cover">${query}</div>`;
+      });
+  });
+</script>
 
 <!-- footnotes -->
 
