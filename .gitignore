@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Mac
+.DS_Store
+
+# Raw data (recreate by running scripts/01-fetch-written-questions.py)
+parliament-project/data/raw/
+parliament-project/data/processed/questions-all.csv.gz
