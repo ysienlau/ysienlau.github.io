@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does Parliament talk about? | Ysien Lau</title>
+
+  <!-- Fonts: Newsreader for headings, IBM Plex Sans for text and charts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Vega, Vega-Lite and vegaEmbed -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+  <style>
+    /* Theme: Commons green as the one highlight colour, greys for context, white page.
+       Rule: green only ever means "look here" or "more". */
+    :root {
+      --page: #ffffff;
+      --ink: #14231c;          /* main text */
+      --muted: #5f6b65;        /* captions and secondary text */
+      --green: #006548;        /* Commons green: links, rules, chart highlight */
+      --brass: #a6611a;        /* secondary accent: section markers, averages, "below usual" */
+      --rule: #e3e6e4;         /* hairlines */
+      --heading: "Newsreader", Georgia, serif;
+      --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --text-width: 50rem;
+      --chart-width: 56rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.65;
+      border-top: 6px solid var(--brass);
+    }
+
+    a { color: var(--green); text-underline-offset: 0.15em; }
+    a:hover { color: var(--brass); }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    .back { display: inline-block; margin: 1.25rem 1.25rem 0; font-size: 0.9rem; }
+
+    header, section, footer {
+      width: min(100% - 2.5rem, var(--text-width));
+      margin-inline: auto;
+    }
+
+    header { padding: 2.5rem 0 1rem; }
+
+    h1, h2 {
+      font-family: var(--heading);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+    }
+    h1 { font-size: clamp(2rem, 5.5vw, 3rem); }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); margin-top: 2.5rem; }
+    h2::before {               /* short brass bar marking each section */
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: 3px;
+      background: var(--brass);
+      margin-bottom: 0.6rem;
+    }
+
+    .standfirst {
+      border-left: 3px solid var(--green);
+      padding: 0.1rem 0 0.1rem 1rem;
+      font-size: 1.1rem;
+      color: #3d4a44;
+    }
+
+    .placeholder { color: var(--muted); font-style: italic; }
+
+    /* Charts: wider than the text, separated by hairlines rather than boxes */
+    figure.chart {
+      width: min(100% - 1.5rem, var(--chart-width));
+      margin: 2rem auto;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .chart .vis { width: 100%; min-width: 280px; }   /* needed because the specs use "width": "container" */
+    .chart figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+
+    footer {
+      border-top: 2px solid var(--brass);
+      margin-top: 3rem;
+      padding: 1.5rem 0 3rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <a class="back" href="..\index.html">Back to home</a>
+
+  <header>
+    <h1>What does Parliament talk about, and how closely does it track public concern?</h1>
+    <p class="standfirst placeholder">[Standfirst: one or two sentences summarising the project and its main finding.]</p>
+    
+  </header>
+
+  <section id="aims">
+    <h2>Aims</h2>
+    <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
+  </section>
+
+  <figure class="chart">
+    <div class="vis" id="chart-heatmap"></div>
+    <figcaption>
+      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+      Topics classified using the Comparative Agendas Project major topics.
+    </figcaption>
+  </figure>
+
+  <section id="data">
+    <h2>Data</h2>
+    <p class="placeholder">[Sources (Written Questions API, public-concern source), how you accessed them, how to re-run the scripts.]</p>
+  </section>
+
+  <figure class="chart">
+    <div class="vis" id="chart-trends"></div>
+    <figcaption>Choose a topic from the menu. The dashed line is that topic's 2019-2026 average, and the scale is the same for every topic.</figcaption>
+  </figure>
+
+  <!-- More charts go here, for example:
+  <figure class="chart">
+    <div class="vis" id="chart-monthly"></div>
+    <figcaption>...</figcaption>
+  </figure>
+  -->
+
+  <section id="tools">
+    <h2>Tools and challenges</h2>
+    <p class="placeholder">[Cleaning, the CAP hand-labelling and classifier, accuracy, and the problems you solved along the way.]</p>
+  </section>
+
+  <section id="conclusions">
+    <h2>Conclusions</h2>
+    <p class="placeholder">[What you found, its limits, and what further work it suggests.]</p>
+  </section>
+
+  <footer>
+    <p>
+      Code and data: <a href="https://github.com/ysienlau/ysienlau.github.io/tree/main/parliament-project">GitHub repository</a>.
+      Contains Parliamentary information licensed under the Open Parliament Licence.
+    </p>
+  </footer>
+
+  <script>
+    // Each chart: the id of its div, and the path to its Vega-Lite spec.
+    // To add a chart, add a line here and a matching <figure> above.
+    const charts = [
+      ["#chart-heatmap", "parliament-project/charts/c2-topics-vs-usual-heatmap.json"],
+      ["#chart-trends",  "parliament-project/charts/c3-topic-trends-line.json"],
+      // ["#chart-monthly", "parliament-project/charts/c1-questions-per-month.json"],
+    ];
+
+    for (const [target, spec] of charts) {
+      vegaEmbed(target, spec, { actions: false })
+        .catch(err => {
+          document.querySelector(target).textContent = "This chart could not load: " + err.message;
+        });
+    }
+  </script>
+</body>
+</html>

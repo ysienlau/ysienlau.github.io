@@ -1,0 +1,147 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "How has MPs' attention to each topic changed?",
+    "subtitle": [
+      "Share of each year's Commons written questions on the chosen topic (CAP major topics)",
+      "The scale is the same for every topic, so heights can be compared.",
+      "Source: UK Parliament Written Questions API. 2026 is a partial year."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c2-topics-by-year.csv"
+  },
+  "params": [
+    {
+      "name": "pick",
+      "value": "Health",
+      "bind": {
+        "input": "select",
+        "name": "Choose a topic: ",
+        "options": [
+          "Health",
+          "International Affairs",
+          "Transportation",
+          "Domestic Commerce",
+          "Law and Crime",
+          "Defence",
+          "Social Welfare",
+          "Government Operations",
+          "Education",
+          "Housing",
+          "Immigration",
+          "Energy",
+          "Agriculture",
+          "Environment",
+          "Labour",
+          "Technology",
+          "Macroeconomics",
+          "Foreign Trade",
+          "Public Lands",
+          "Culture",
+          "Civil Rights"
+        ]
+      }
+    }
+  ],
+  "width": "container",
+  "height": 300,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "title": null,
+      "axis": {
+        "format": ".0%",
+        "domain": false,
+        "ticks": false,
+        "gridColor": "#eeeeee",
+        "tickCount": 5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "opacity": 0
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.topic_name == pick"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 3,
+            "color": "#d1495b"
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 70,
+            "color": "#d1495b"
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "topic_name",
+                "title": "Topic"
+              },
+              {
+                "field": "year",
+                "title": "Year"
+              },
+              {
+                "field": "share",
+                "title": "Share of questions",
+                "format": ".1%"
+              },
+              {
+                "field": "questions",
+                "title": "Questions",
+                "format": ","
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "dy": -14,
+            "fontSize": 11,
+            "color": "#555555"
+          },
+          "encoding": {
+            "text": {
+              "field": "share",
+              "format": ".1%"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
