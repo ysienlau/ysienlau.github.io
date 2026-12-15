@@ -1,50 +1,52 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "How has MPs' attention to each topic changed?",
+    "text": "When did each topic get more of MPs' attention than usual?",
     "subtitle": [
-      "Share of each year's Commons written questions on the chosen topic (CAP major topics)",
-      "Source: UK Parliament Written Questions API. 2026 is a partial year."
+      "Each topic's share of Commons written questions, compared with its own 2019-2026 average",
+      "Source: UK Parliament Written Questions API; topics are CAP major topics. 2026 is a partial year."
     ],
     "anchor": "start"
   },
   "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c2-topics-by-year.csv"},
-  "params": [{
-    "name": "pick",
-    "value": "Health",
-    "bind": {
-      "input": "select",
-      "name": "Choose a topic: ",
-      "options": ["Health", "International Affairs", "Transportation", "Domestic Commerce", "Law and Crime",
-                  "Defence", "Social Welfare", "Government Operations", "Education", "Housing", "Immigration",
-                  "Energy", "Agriculture", "Environment", "Labour", "Technology", "Macroeconomics",
-                  "Foreign Trade", "Public Lands", "Culture", "Civil Rights"]
-    }
-  }],
-  "transform": [{"filter": "datum.topic_name == pick"}],
-  "width": "container",
-  "height": 300,
-  "encoding": {
-    "x": {"field": "year", "type": "ordinal", "title": null,
-          "axis": {"labelAngle": 0, "domain": false, "ticks": false}},
-    "y": {"field": "share", "type": "quantitative", "title": null,
-          "axis": {"format": ".0%", "domain": false, "ticks": false, "gridColor": "#eeeeee", "tickCount": 5}}
-  },
-  "layer": [
-    {"mark": {"type": "line", "strokeWidth": 3, "color": "#d1495b"}},
-    {
-      "mark": {"type": "point", "filled": true, "size": 70, "color": "#d1495b"},
-      "encoding": {"tooltip": [
-        {"field": "topic_name", "title": "Topic"},
-        {"field": "year", "title": "Year"},
-        {"field": "share", "title": "Share of questions", "format": ".1%"},
-        {"field": "questions", "title": "Questions", "format": ","}
-      ]}
-    },
-    {
-      "mark": {"type": "text", "dy": -14, "fontSize": 11, "color": "#555555"},
-      "encoding": {"text": {"field": "share", "format": ".1%"}}
-    }
+  "transform": [
+    {"joinaggregate": [{"op": "mean", "field": "share", "as": "avg_share"}], "groupby": ["topic_name"]},
+    {"calculate": "datum.share / datum.avg_share - 1", "as": "vs_usual"}
   ],
-  "config": {"view": {"stroke": null}}
+  "width": "container",
+  "height": {"step": 22},
+  "mark": {"type": "rect", "tooltip": true, "stroke": "white", "strokeWidth": 1},
+  "encoding": {
+    "x": {
+      "field": "year", "type": "ordinal", "title": null,
+      "axis": {"labelAngle": 0, "orient": "top", "domain": false, "ticks": false}
+    },
+    "y": {
+      "field": "topic_name", "type": "nominal", "title": null,
+      "sort": {"field": "avg_share", "op": "mean", "order": "descending"},
+      "axis": {"domain": false, "ticks": false}
+    },
+    "color": {
+      "field": "vs_usual", "type": "quantitative",
+      "title": "Share compared with the topic's usual level",
+      "scale": {"scheme": "brownbluegreen", "domain": [-0.6, 0.6], "domainMid": 0, "clamp": true},
+      "legend": {"format": "+.0%", "orient": "bottom", "direction": "horizontal", "gradientLength": 220, "titleLimit": 400}
+    },
+    "tooltip": [
+      {"field": "topic_name", "title": "Topic"},
+      {"field": "year", "title": "Year"},
+      {"field": "share", "title": "Share of the year's questions", "format": ".1%"},
+      {"field": "avg_share", "title": "Topic's 2019-2026 average", "format": ".1%"},
+      {"field": "vs_usual", "title": "Compared with average", "format": "+.0%"},
+      {"field": "questions", "title": "Questions", "format": ","}
+    ]
+  },
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {"fontSize": 15, "fontWeight": 600, "color": "#14231c", "subtitleFontSize": 12, "subtitleColor": "#5f6b65"},
+    "axis": {"labelColor": "#3d4a44", "labelFontSize": 11, "gridColor": "#eceeec"},
+    "legend": {"labelColor": "#3d4a44", "titleColor": "#3d4a44"},
+    "view": {"stroke": null},
+    "background": "#ffffff"
+  }
 }

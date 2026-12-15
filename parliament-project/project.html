@@ -100,6 +100,20 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+
+    /* Two charts side by side on wide screens, stacked on phones */
+    .chart-pair {
+    width: min(100% - 1.5rem, 76rem);   /* wider than single charts, to fit two */
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    }
+    @media (min-width: 1000px) {
+    .chart-pair { grid-template-columns: 1fr 1fr; }
+    }
+    .chart-pair figure.chart { width: 100%; margin: 0; }
+
   </style>
 </head>
 
@@ -116,26 +130,33 @@
     <h2>Aims</h2>
     <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
   </section>
+  
+  <section id="Part 1">
+    <h2>What do MPs ask in Parliament?</h2>
+    <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
+  </section>
+
+<div class="chart-pair">
+  <figure class="chart">
+    <div class="vis" id="chart-heatmap-share"></div>
+    <figcaption>
+      Darker green means a larger share of that year's questions. The colour scale is non-linear,
+      so differences between smaller topics stay visible. 2026 is a partial year.<br>
+      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
+    </figcaption>
+  </figure>
 
   <figure class="chart">
-  <div class="vis" id="chart-heatmap-share"></div>
-  <figcaption>
-    Darker green means a larger share of that year's questions. The colour scale is non-linear,
-    so differences between smaller topics stay visible.<br>
-    Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
-    Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
-  </figcaption>
-</figure>
-
-<figure class="chart">
-  <div class="vis" id="chart-heatmap-usual"></div>
-  <figcaption>
-    Each topic compared with its own 2019-2026 average: green means more attention than usual,
-    brass means less.<br>
-    Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
-    Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
-  </figcaption>
-</figure>
+    <div class="vis" id="chart-heatmap-usual"></div>
+    <figcaption>
+      Each topic compared with its own 2019-2026 average: green means more attention than usual,
+      brass means less. 2026 is a partial year.<br>
+      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
+    </figcaption>
+  </figure>
+</div>
 
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
@@ -181,7 +202,7 @@
       ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
       // ["#chart-monthly", "parliament-project/charts/c1-questions-per-month.json"],
     ];
-    
+
     for (const [target, spec] of charts) {
       vegaEmbed(target, spec, { actions: false })
         .catch(err => {
