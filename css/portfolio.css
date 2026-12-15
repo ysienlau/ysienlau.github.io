@@ -157,7 +157,7 @@ img {
 }
 
 .topbar .brand {
-  font-family: var(--font-serif);
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 700;
   font-size: 1.5rem;
 }

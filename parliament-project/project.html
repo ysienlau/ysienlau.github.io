@@ -27,7 +27,7 @@
       --rule: #e3e6e4;         /* hairlines */
       --heading: "Newsreader", Georgia, serif;
       --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-      --text-width: 50rem;
+      --text-width: 60rem;
       --chart-width: 56rem;
     }
 
@@ -49,12 +49,39 @@
 
     .back { display: inline-block; margin: 1.25rem 1.25rem 0; font-size: 0.9rem; }
 
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: min(100% - 2.5rem);
+      margin: 0 auto;
+      padding: 14px 0;
+    }
+    .topbar .brand {
+      font-family: var(--body);
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .topbar nav a {
+      margin-left: 20px;
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: --muted;
+      text-decoration: none;
+    }
+    .topbar nav a:hover { color: var(--brass); }
+
     header, section, footer {
       width: min(100% - 2.5rem, var(--text-width));
       margin-inline: auto;
     }
 
-    header { padding: 2.5rem 0 1rem; }
+    header { padding: 2.5rem 0 1rem; text-align: center; }
 
     h1, h2 {
       font-family: var(--heading);
@@ -74,10 +101,18 @@
     }
 
     .standfirst {
-      border-left: 3px solid var(--green);
-      padding: 0.1rem 0 0.1rem 1rem;
-      font-size: 1.1rem;
-      color: #3d4a44;
+    font-size: 1.1rem;
+    color: #3d4a44;
+    max-width: 40rem;          /* keeps the summary to a comfortable line length */
+    margin: 1.25rem auto 0;    /* centres the block under the title */
+    }
+    .standfirst::before {        /* short green bar above the standfirst */
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--green);
+    margin: 0 auto 0.9rem;
     }
 
     .placeholder { color: var(--muted); font-style: italic; }
@@ -103,22 +138,34 @@
 
     /* Two charts side by side on wide screens, stacked on phones */
     .chart-pair {
-    width: min(100% - 1.5rem, 76rem);   /* wider than single charts, to fit two */
+    width: min(100% - 1.5rem, 70rem);
     margin: 2rem auto;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);       /* one hairline across both charts */
+    border-bottom: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem 2rem;
     }
     @media (min-width: 1000px) {
-    .chart-pair { grid-template-columns: 1fr 1fr; }
+    .chart-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
-    .chart-pair figure.chart { width: 100%; margin: 0; }
+    .chart-pair .panel { margin: 0; }          /* removes the browser's default figure indent */
+    .chart-pair .vis { width: 100%; min-width: 0; overflow-x: auto; }
+    .chart-pair figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
 
   </style>
 </head>
 
 <body>
-  <a class="back" href="..\index.html">Back to home</a>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">Ysien Lau</a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../portfolio.html">Portfolio</a>
+  </nav>
+</div>
 
   <header>
     <h1>What does the UK Parliament talk about, and how closely does it track public concern?</h1>
@@ -131,32 +178,26 @@
     <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
   </section>
   
-  <section id="Part 1">
-    <h2>What do MPs ask in Parliament?</h2>
-    <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
+    <section id="what-mps-ask">
+    <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
+    <p class="placeholder">2026 is a partial year.
+      Data: <a href="data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
   </section>
 
-<div class="chart-pair">
-  <figure class="chart">
-    <div class="vis" id="chart-heatmap-share"></div>
-    <figcaption>
-      Darker green means a larger share of that year's questions. The colour scale is non-linear,
-      so differences between smaller topics stay visible. 2026 is a partial year.<br>
-      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
-      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
-    </figcaption>
-  </figure>
+  <div class="chart-pair">
+    <figure class="panel">
+      <div class="vis" id="chart-heatmap-usual"></div>
+      <figcaption>Darker green means a larger share of that year's questions. The colour scale is non-linear,
+        so differences between smaller topics stay visible.</figcaption>
+      </figure>
 
-  <figure class="chart">
-    <div class="vis" id="chart-heatmap-usual"></div>
-    <figcaption>
-      Each topic compared with its own 2019-2026 average: green means more attention than usual,
-      brass means less. 2026 is a partial year.<br>
-      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
-      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
-    </figcaption>
-  </figure>
-</div>
+    <figure class="panel">
+      <div class="vis" id="chart-heatmap-share"></div>
+      <figcaption>Each topic compared with its own 2019-2026 average: green means more attention than usual,
+        brass means less.</figcaption>
+      </figure>
+    </div>
 
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
@@ -191,8 +232,12 @@
       Code and data: <a href="https://github.com/ysienlau/ysienlau.github.io/tree/main/parliament-project">GitHub repository</a>.
       Contains Parliamentary information licensed under the Open Parliament Licence.
     </p>
+    <nav class="footer-links" aria-label="Elsewhere">
+    <a href="https://www.linkedin.com/in/ysien-lau">LinkedIn</a>
+    <a href="https://github.com/ysienlau">GitHub</a>
+    </nav>
   </footer>
-
+  
   <script>
     // Each chart: the id of its div, and the path to its Vega-Lite spec.
     // To add a chart, add a line here and a matching <figure> above.
