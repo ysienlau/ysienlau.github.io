@@ -107,7 +107,7 @@
   <a class="back" href="..\index.html">Back to home</a>
 
   <header>
-    <h1>What does Parliament talk about, and how closely does it track public concern?</h1>
+    <h1>What does the UK Parliament talk about, and how closely does it track public concern?</h1>
     <p class="standfirst placeholder">[Standfirst: one or two sentences summarising the project and its main finding.]</p>
     
   </header>
@@ -118,17 +118,24 @@
   </section>
 
   <figure class="chart">
-    <div class="vis" id="chart-heatmap"></div>
-    <figcaption>
-      Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
-      Topics classified using the Comparative Agendas Project major topics.
-    </figcaption>
-  </figure>
+  <div class="vis" id="chart-heatmap-share"></div>
+  <figcaption>
+    Darker green means a larger share of that year's questions. The colour scale is non-linear,
+    so differences between smaller topics stay visible.<br>
+    Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+    Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
+  </figcaption>
+</figure>
 
-  <section id="data">
-    <h2>Data</h2>
-    <p class="placeholder">[Sources (Written Questions API, public-concern source), how you accessed them, how to re-run the scripts.]</p>
-  </section>
+<figure class="chart">
+  <div class="vis" id="chart-heatmap-usual"></div>
+  <figcaption>
+    Each topic compared with its own 2019-2026 average: green means more attention than usual,
+    brass means less.<br>
+    Data: <a href="parliament-project/data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
+    Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.
+  </figcaption>
+</figure>
 
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
@@ -141,6 +148,12 @@
     <figcaption>...</figcaption>
   </figure>
   -->
+
+    <section id="data">
+    <h2>Data</h2>
+    <p class="placeholder">[Sources (Written Questions API, public-concern source), how you accessed them, how to re-run the scripts.]</p>
+  </section>
+
 
   <section id="tools">
     <h2>Tools and challenges</h2>
@@ -163,11 +176,12 @@
     // Each chart: the id of its div, and the path to its Vega-Lite spec.
     // To add a chart, add a line here and a matching <figure> above.
     const charts = [
-      ["#chart-heatmap", "parliament-project/charts/c2-topics-vs-usual-heatmap.json"],
-      ["#chart-trends",  "parliament-project/charts/c3-topic-trends-line.json"],
+      ["#chart-heatmap-usual", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
+      ["#chart-heatmap-share", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-againstaverage.json"],
+      ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
       // ["#chart-monthly", "parliament-project/charts/c1-questions-per-month.json"],
     ];
-
+    
     for (const [target, spec] of charts) {
       vegaEmbed(target, spec, { actions: false })
         .catch(err => {
