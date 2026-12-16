@@ -9,3 +9,6 @@ __pycache__/
 # Raw data (recreate by running scripts/01-fetch-written-questions.py)
 parliament-project/data/raw/
 parliament-project/data/processed/questions-all.csv.gz
+
+#petitions
+parliament-project/data/processed/petitions-all.csv.gz
