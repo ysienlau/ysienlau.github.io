@@ -3,9 +3,8 @@
   "title": {
     "text": "How has MPs' attention to each topic changed?",
     "subtitle": [
-      "Share of each year's Commons written questions on the chosen topic (CAP major topics)",
-      "The scale is the same for every topic, so heights can be compared.",
-      "Source: UK Parliament Written Questions API. 2026 is a partial year."
+      "Share of each year's Commons written questions on the chosen topic",
+      "Dashed line: the topic's 2019-2026 average. Same scale for every topic."
     ],
     "anchor": "start"
   },
@@ -53,9 +52,7 @@
       "type": "ordinal",
       "title": null,
       "axis": {
-        "labelAngle": 0,
-        "domain": false,
-        "ticks": false
+        "labelAngle": 0
       }
     },
     "y": {
@@ -64,9 +61,6 @@
       "title": null,
       "axis": {
         "format": ".0%",
-        "domain": false,
-        "ticks": false,
-        "gridColor": "#eeeeee",
         "tickCount": 5
       }
     }
@@ -87,24 +81,72 @@
       "layer": [
         {
           "mark": {
+            "type": "area",
+            "interpolate": "linear",
+            "color": {
+              "x1": 1,
+              "y1": 1,
+              "x2": 1,
+              "y2": 0,
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "rgba(0,101,72,0)"
+                },
+                {
+                  "offset": 1,
+                  "color": "rgba(0,101,72,0.18)"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#a6611a",
+            "strokeDash": [
+              4,
+              4
+            ],
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "x": {
+              "value": 0
+            },
+            "x2": {
+              "value": "width"
+            },
+            "y": {
+              "aggregate": "mean",
+              "field": "share",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
             "type": "line",
+            "interpolate": "linear",
             "strokeWidth": 3,
-            "color": "#d1495b"
+            "strokeCap": "round",
+            "color": "#006548"
           }
         },
         {
           "mark": {
             "type": "point",
             "filled": true,
-            "size": 70,
-            "color": "#d1495b"
+            "size": 55,
+            "color": "#006548",
+            "stroke": "white",
+            "strokeWidth": 1.5,
+            "opacity": 1
           },
           "encoding": {
             "tooltip": [
-              {
-                "field": "topic_name",
-                "title": "Topic"
-              },
               {
                 "field": "year",
                 "title": "Year"
@@ -123,11 +165,18 @@
           }
         },
         {
+          "transform": [
+            {
+              "filter": "datum.year == 2026"
+            }
+          ],
           "mark": {
             "type": "text",
-            "dy": -14,
-            "fontSize": 11,
-            "color": "#555555"
+            "align": "left",
+            "dx": 8,
+            "fontWeight": 600,
+            "fontSize": 12,
+            "color": "#006548"
           },
           "encoding": {
             "text": {
@@ -140,8 +189,34 @@
     }
   ],
   "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "subtitlePadding": 6,
+      "offset": 18
+    },
+    "axis": {
+      "labelColor": "#5f6b65",
+      "labelFontSize": 11,
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e9ecea",
+      "gridDash": [
+        2,
+        3
+      ],
+      "labelPadding": 8
+    },
+    "axisX": {
+      "grid": false
+    },
     "view": {
       "stroke": null
-    }
+    },
+    "background": "#ffffff"
   }
 }

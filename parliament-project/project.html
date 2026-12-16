@@ -178,7 +178,7 @@
     <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
   </section>
   
-    <section id="what-mps-ask">
+  <section id="what-mps-ask">
     <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
     <p class="placeholder">2026 is a partial year.
       Data: <a href="data/clean/c2-topics-by-year.csv">c2-topics-by-year.csv</a>.
@@ -204,12 +204,17 @@
     <figcaption>Choose a topic from the menu. The dashed line is that topic's 2019-2026 average, and the scale is the same for every topic.</figcaption>
   </figure>
 
-  <!-- More charts go here, for example:
+  <section id="questions-petitions">
+    <h2>Public Sentiment: Petitions</h2>
+    <p class="placeholder">Petition data
+      Data: <a href="parliament-project/data/clean/c4-questions-vs-petitions.csv">c4-questions-vs-petitions.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
+  </section>
+
   <figure class="chart">
-    <div class="vis" id="chart-monthly"></div>
-    <figcaption>...</figcaption>
+    <div class="vis" id="chart-questions-petitions"></div>
+    <figcaption>Choose a topic from the menu. The dashed line is that topic's 2019-2026 average, and the scale is the same for every topic.</figcaption>
   </figure>
-  -->
 
     <section id="data">
     <h2>Data</h2>
@@ -245,6 +250,7 @@
       ["#chart-heatmap-usual", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
       ["#chart-heatmap-share", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-againstaverage.json"],
       ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
+      ["#chart-questions-petitions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c4-questions-petitions.json"]      
       // ["#chart-monthly", "parliament-project/charts/c1-questions-per-month.json"],
     ];
 
