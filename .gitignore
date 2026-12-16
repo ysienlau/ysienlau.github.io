@@ -12,3 +12,5 @@ parliament-project/data/processed/questions-all.csv.gz
 
 #petitions
 parliament-project/data/processed/petitions-all.csv.gz
+parliament-project/data/processed/petition-topics.csv.gz
+parliament-project/data/processed/question-topics.csv.gz

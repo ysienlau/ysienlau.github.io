@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Does Parliament's attention follow the public's?",
+    "subtitle": [
+      "Each topic's share of MPs' written questions and of published petitions, by year",
+      "Source: UK Parliament Written Questions API and Petitions API. 2026 is a partial year."
+    ],
+    "anchor": "start"
+  },
+  "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c4-questions-vs-petitions.csv"},
+  "params": [{
+    "name": "pick",
+    "value": "Health",
+    "bind": {
+      "input": "select",
+      "name": "Choose a topic: ",
+      "options": ["Health", "International Affairs", "Transportation", "Domestic Commerce", "Law and Crime",
+                  "Defence", "Social Welfare", "Government Operations", "Education", "Housing", "Immigration",
+                  "Energy", "Agriculture", "Environment", "Labour", "Technology", "Macroeconomics",
+                  "Foreign Trade", "Public Lands", "Culture", "Civil Rights"]
+    }
+  }],
+  "width": "container",
+  "height": 300,
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": null, "axis": {"labelAngle": 0, "domain": false, "ticks": false}},
+    "y": {"field": "share", "type": "quantitative", "title": null,
+          "axis": {"format": ".0%", "domain": false, "ticks": false, "gridColor": "#eceeec", "tickCount": 5}},
+    "color": {
+      "field": "source", "type": "nominal", "title": null,
+      "scale": {"domain": ["MPs' written questions", "Petitions"], "range": ["#006548", "#a6611a"]},
+      "legend": {"orient": "top", "direction": "horizontal"}
+    }
+  },
+  "layer": [
+    {"mark": {"type": "point", "opacity": 0}},
+    {
+      "transform": [{"filter": "datum.topic_name == pick"}],
+      "layer": [
+        {"mark": {"type": "line", "strokeWidth": 3}},
+        {
+          "mark": {"type": "point", "filled": true, "size": 60},
+          "encoding": {"tooltip": [
+            {"field": "source", "title": "Source"},
+            {"field": "topic_name", "title": "Topic"},
+            {"field": "year", "title": "Year"},
+            {"field": "share", "title": "Share", "format": ".1%"},
+            {"field": "count", "title": "Number", "format": ","}
+          ]}
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {"fontSize": 15, "fontWeight": 600, "color": "#14231c", "subtitleFontSize": 12, "subtitleColor": "#5f6b65"},
+    "axis": {"labelColor": "#3d4a44", "labelFontSize": 11},
+    "legend": {"labelColor": "#3d4a44", "labelFontSize": 12},
+    "view": {"stroke": null},
+    "background": "#ffffff"
+  }
+}
