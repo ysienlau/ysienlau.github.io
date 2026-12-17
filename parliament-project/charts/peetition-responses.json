@@ -1,0 +1,373 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "How quickly does the government respond to petitions?",
+    "subtitle": [
+      "Petitions that reached 10,000 signatures, 2019 onwards. Each dot is one petition.",
+      "Hover for details; click a dot to open the petition."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c5-petition-responsiveness.csv"
+  },
+  "params": [
+    {
+      "name": "pick",
+      "value": "All topics",
+      "bind": {
+        "input": "select",
+        "name": "Topic",
+        "options": [
+          "All topics",
+          "Health",
+          "International Affairs",
+          "Transportation",
+          "Domestic Commerce",
+          "Law and Crime",
+          "Defence",
+          "Social Welfare",
+          "Government Operations",
+          "Education",
+          "Housing",
+          "Immigration",
+          "Energy",
+          "Agriculture",
+          "Environment",
+          "Labour",
+          "Technology",
+          "Macroeconomics",
+          "Foreign Trade",
+          "Public Lands",
+          "Culture",
+          "Civil Rights"
+        ],
+        "element": "#resp-filters"
+      }
+    },
+    {
+      "name": "minsig",
+      "value": 10000,
+      "bind": {
+        "input": "range",
+        "min": 10000,
+        "max": 500000,
+        "step": 10000,
+        "name": "Minimum signatures",
+        "element": "#resp-filters"
+      }
+    },
+    {
+      "name": "showThreshold",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "Show 100,000 line",
+        "element": "#resp-toggles"
+      }
+    },
+    {
+      "name": "showMedian",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "Show median",
+        "element": "#resp-toggles"
+      }
+    }
+  ],
+  "width": "container",
+  "height": 380,
+  "encoding": {
+    "x": {
+      "field": "signature_count",
+      "type": "quantitative",
+      "title": "Signatures (log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          10000,
+          4000000
+        ]
+      },
+      "axis": {
+        "format": "~s",
+        "values": [
+          10000,
+          30000,
+          100000,
+          300000,
+          1000000,
+          3000000
+        ]
+      }
+    },
+    "y": {
+      "field": "days_to_response",
+      "type": "quantitative",
+      "title": "Days to government response",
+      "axis": {
+        "titleAngle": 0,
+        "titleAlign": "left",
+        "titleBaseline": "bottom",
+        "titleX": 0,
+        "titleY": -12,
+        "tickCount": 6
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "t": 100000
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#a6611a",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1.25,
+        "opacity": {
+          "expr": "showThreshold ? 1 : 0"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": "height"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": 100000
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "color": "#a6611a",
+        "align": "left",
+        "dx": 5,
+        "baseline": "top",
+        "fontSize": 11,
+        "text": [
+          "100,000 signatures:",
+          "considered for debate"
+        ],
+        "opacity": {
+          "expr": "showThreshold ? 1 : 0"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "t",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.days_to_response != null && datum.days_to_response >= 0"
+        },
+        {
+          "filter": "(pick == 'All topics' || datum.topic_name == pick) && datum.signature_count >= minsig"
+        },
+        {
+          "calculate": "datum.debated == 'Debated' ? 'Debated' : (datum.signature_count >= 100000 ? 'Over 100,000, not debated' : 'Not debated')",
+          "as": "status"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#5f6b65",
+            "strokeWidth": 1,
+            "opacity": {
+              "expr": "showMedian ? 1 : 0"
+            }
+          },
+          "encoding": {
+            "x": {
+              "value": 0
+            },
+            "x2": {
+              "value": "width"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "days_to_response",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "aggregate": [
+                {
+                  "op": "median",
+                  "field": "days_to_response",
+                  "as": "med"
+                }
+              ]
+            },
+            {
+              "calculate": "'Median: ' + format(datum.med, '.0f') + ' days'",
+              "as": "lab"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "color": "#5f6b65",
+            "align": "right",
+            "dy": -6,
+            "fontSize": 11,
+            "opacity": {
+              "expr": "showMedian ? 1 : 0"
+            }
+          },
+          "encoding": {
+            "x": {
+              "value": "width"
+            },
+            "y": {
+              "field": "med",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 34,
+            "opacity": 0.7,
+            "stroke": "white",
+            "strokeWidth": 0.6,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "color": {
+              "field": "status",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "Debated",
+                  "Not debated",
+                  "Over 100,000, not debated"
+                ],
+                "range": [
+                  "#006548",
+                  "#b9c0bc",
+                  "#a6611a"
+                ]
+              },
+              "legend": {
+                "orient": "bottom",
+                "direction": "horizontal",
+                "symbolStrokeWidth": 0,
+                "title": null
+              }
+            },
+            "order": {
+              "field": "status",
+              "sort": "descending"
+            },
+            "href": {
+              "field": "url"
+            },
+            "tooltip": [
+              {
+                "field": "action",
+                "title": "Petition"
+              },
+              {
+                "field": "topic_name",
+                "title": "Topic"
+              },
+              {
+                "field": "signature_count",
+                "title": "Signatures",
+                "format": ","
+              },
+              {
+                "field": "days_to_response",
+                "title": "Days to response"
+              },
+              {
+                "field": "debated",
+                "title": "Debate"
+              },
+              {
+                "field": "year",
+                "title": "Opened"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 16
+    },
+    "axis": {
+      "labelColor": "#5f6b65",
+      "titleColor": "#3d4a44",
+      "titleFontWeight": 400,
+      "titleFontSize": 11,
+      "labelFontSize": 11,
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e9ecea",
+      "gridDash": [
+        2,
+        3
+      ],
+      "labelPadding": 6
+    },
+    "axisX": {
+      "grid": false
+    },
+    "legend": {
+      "labelColor": "#3d4a44",
+      "labelFontSize": 12,
+      "symbolSize": 70
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  }
+}
