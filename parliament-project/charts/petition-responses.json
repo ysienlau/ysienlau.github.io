@@ -4,7 +4,7 @@
     "text": "How quickly does the government respond to petitions?",
     "subtitle": [
       "Petitions that reached 10,000 signatures, 2019 onwards. Each dot is one petition.",
-      "Hover for details; click a dot to open the petition."
+      "Triangles at the top took over 100 days. Hover for details; click a dot to open the petition."
     ],
     "anchor": "start"
   },
@@ -103,16 +103,31 @@
       }
     },
     "y": {
-      "field": "days_to_response",
+      "field": "days_plot",
       "type": "quantitative",
       "title": "Days to government response",
+      "scale": {
+        "domain": [
+          0,
+          108
+        ],
+        "nice": false
+      },
       "axis": {
         "titleAngle": 0,
         "titleAlign": "left",
         "titleBaseline": "bottom",
         "titleX": 0,
         "titleY": -12,
-        "tickCount": 6
+        "values": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          104
+        ],
+        "labelExpr": "datum.value == 104 ? '100+' : datum.label"
       }
     }
   },
@@ -179,7 +194,7 @@
           "type": "quantitative"
         },
         "y": {
-          "value": 0
+          "value": 24
         }
       }
     },
@@ -194,6 +209,14 @@
         {
           "calculate": "datum.debated == 'Debated' ? 'Debated' : (datum.signature_count >= 100000 ? 'Over 100,000, not debated' : 'Not debated')",
           "as": "status"
+        },
+        {
+          "calculate": "datum.days_to_response > 100 ? 104 : datum.days_to_response",
+          "as": "days_plot"
+        },
+        {
+          "calculate": "datum.days_to_response > 100 ? 'over' : 'within'",
+          "as": "over_cap"
         }
       ],
       "layer": [
@@ -326,7 +349,33 @@
                 "field": "year",
                 "title": "Opened"
               }
-            ]
+            ],
+            "shape": {
+              "field": "over_cap",
+              "type": "nominal",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "within",
+                  "over"
+                ],
+                "range": [
+                  "circle",
+                  "triangle-up"
+                ]
+              }
+            },
+            "y": {
+              "field": "days_plot",
+              "type": "quantitative"
+            },
+            "size": {
+              "condition": {
+                "test": "datum.over_cap == 'over'",
+                "value": 70
+              },
+              "value": 34
+            }
           }
         }
       ]
