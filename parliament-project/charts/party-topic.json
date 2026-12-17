@@ -1,0 +1,158 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Which topics did each party focus on?",
+    "subtitle": [
+      "2019-24 Parliament. Each party's share of its written questions on a topic,",
+      "compared with all MPs: green = more focus than average, brass = less."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c7-party-topics.csv"
+  },
+  "transform": [
+    {
+      "calculate": "log(datum.vs_all) / log(2)",
+      "as": "log2_vs_all"
+    },
+    {
+      "calculate": "datum.vs_all >= 1 ? format(datum.vs_all, '.1f') + '\u00d7 the average' : format(1 / datum.vs_all, '.1f') + '\u00d7 less than the average'",
+      "as": "vs_label"
+    },
+    {
+      "calculate": "{\"Scottish National Party\": \"SNP\", \"Liberal Democrat\": \"Lib Dem\", \"Democratic Unionist Party\": \"DUP\", \"Green Party\": \"Green\", \"Plaid Cymru\": \"Plaid\", \"Alba Party\": \"Alba\"}[datum.party] || datum.party",
+      "as": "party_short"
+    }
+  ],
+  "width": "container",
+  "height": {
+    "step": 20
+  },
+  "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 1,
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "party_short",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Labour",
+        "Conservative",
+        "SNP",
+        "Lib Dem",
+        "DUP",
+        "Green",
+        "Plaid",
+        "Alba",
+        "Other"
+      ],
+      "axis": {
+        "orient": "top",
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false,
+        "labelFontWeight": 600
+      }
+    },
+    "y": {
+      "field": "topic_name",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "all_mps_share",
+        "op": "mean",
+        "order": "descending"
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "color": {
+      "field": "log2_vs_all",
+      "type": "quantitative",
+      "title": "Focus compared with all MPs",
+      "scale": {
+        "scheme": "brownbluegreen",
+        "domain": [
+          -2,
+          2
+        ],
+        "domainMid": 0,
+        "clamp": true
+      },
+      "legend": {
+        "orient": "bottom",
+        "direction": "horizontal",
+        "gradientLength": 220,
+        "titleLimit": 400,
+        "values": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "labelExpr": "datum.value == 0 ? 'average' : (datum.value > 0 ? pow(2, datum.value) + '\u00d7' : '1/' + pow(2, -datum.value))"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "party",
+        "title": "Party"
+      },
+      {
+        "field": "topic_name",
+        "title": "Topic"
+      },
+      {
+        "field": "share",
+        "title": "Share of party's questions",
+        "format": ".1%"
+      },
+      {
+        "field": "all_mps_share",
+        "title": "Share of all MPs' questions",
+        "format": ".1%"
+      },
+      {
+        "field": "vs_label",
+        "title": "Compared with all MPs"
+      },
+      {
+        "field": "questions",
+        "title": "Party's questions (2019-24)",
+        "format": ","
+      }
+    ]
+  },
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#3d4a44",
+      "labelFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#3d4a44",
+      "titleColor": "#3d4a44",
+      "titleFontWeight": 400
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  }
+}
