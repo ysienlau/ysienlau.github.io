@@ -1,337 +1,337 @@
 year,topic,count,share,topic_name,source
-2019,1,611,0.01639379768069164,Macroeconomics,MPs' written questions
-2020,1,689,0.013618242814310419,Macroeconomics,MPs' written questions
-2021,1,796,0.015684049620801457,Macroeconomics,MPs' written questions
-2022,1,686,0.012752508532364685,Macroeconomics,MPs' written questions
-2023,1,700,0.014360721101355127,Macroeconomics,MPs' written questions
-2024,1,678,0.016192741161876207,Macroeconomics,MPs' written questions
-2025,1,1466,0.018160535680170748,Macroeconomics,MPs' written questions
-2026,1,1877,0.023087706393427204,Macroeconomics,MPs' written questions
-2019,2,231,0.0062000925112808405,Civil Rights,MPs' written questions
-2020,2,349,0.006893265899154699,Civil Rights,MPs' written questions
-2021,2,292,0.005752658235318423,Civil Rights,MPs' written questions
-2022,2,286,0.005321470340728415,Civil Rights,MPs' written questions
-2023,2,230,0.004725210095582811,Civil Rights,MPs' written questions
-2024,2,198,0.004739738663431864,Civil Rights,MPs' written questions
-2025,2,308,0.003815468727114953,Civil Rights,MPs' written questions
-2026,2,318,0.003914729929379353,Civil Rights,MPs' written questions
-2019,3,6782,0.18205029622450014,Health,MPs' written questions
-2020,3,12135,0.23999221302450233,Health,MPs' written questions
-2021,3,11036,0.21743379281814898,Health,MPs' written questions
-2022,3,11327,0.2106318815002052,Health,MPs' written questions
-2023,3,8995,0.18457942087939735,Health,MPs' written questions
-2024,3,7129,0.1703659139829542,Health,MPs' written questions
-2025,3,14341,0.17765706548221344,Health,MPs' written questions
-2026,3,12752,0.15682049095669115,Health,MPs' written questions
-2019,4,1129,0.030313856283722896,Agriculture,MPs' written questions
-2020,4,1338,0.026467086507962687,Agriculture,MPs' written questions
-2021,4,1352,0.026636996813363317,Agriculture,MPs' written questions
-2022,4,1419,0.026378651382069233,Agriculture,MPs' written questions
-2023,4,1303,0.026726905911504475,Agriculture,MPs' written questions
-2024,4,1343,0.03210133676676651,Agriculture,MPs' written questions
-2025,4,2667,0.033034465158479756,Agriculture,MPs' written questions
-2026,4,2637,0.03242851924858973,Agriculture,MPs' written questions
-2019,5,1095,0.02940164089358167,Labour,MPs' written questions
-2020,5,2266,0.04481449910872409,Labour,MPs' written questions
-2021,5,1700,0.033485509871457965,Labour,MPs' written questions
-2022,5,1357,0.025235645248733594,Labour,MPs' written questions
-2023,5,1321,0.027106833349435602,Labour,MPs' written questions
-2024,5,1115,0.026658428716706498,Labour,MPs' written questions
-2025,5,2128,0.026364861208019213,Labour,MPs' written questions
-2026,5,2164,0.026610089153186016,Labour,MPs' written questions
-2019,6,2118,0.05686604704681008,Education,MPs' written questions
-2020,6,2708,0.05355935357830544,Education,MPs' written questions
-2021,6,2778,0.05473086585300476,Education,MPs' written questions
-2022,6,2788,0.05184020319156069,Education,MPs' written questions
-2023,6,3120,0.06402170365547578,Education,MPs' written questions
-2024,6,2253,0.05384123053846214,Education,MPs' written questions
-2025,6,4273,0.052934049435040986,Education,MPs' written questions
-2026,6,4319,0.0531100256137531,Education,MPs' written questions
-2019,7,1245,0.033427983151728874,Environment,MPs' written questions
-2020,7,1362,0.026931070190798694,Environment,MPs' written questions
-2021,7,1752,0.03450992164135871,Environment,MPs' written questions
-2022,7,1769,0.03290353365994097,Environment,MPs' written questions
-2023,7,1870,0.038362447367801616,Environment,MPs' written questions
-2024,7,1571,0.03754568439306047,Environment,MPs' written questions
-2025,7,3250,0.04025807455426073,Environment,MPs' written questions
-2026,7,3305,0.04064835650794927,Environment,MPs' written questions
-2019,8,994,0.026684774457025266,Energy,MPs' written questions
-2020,8,1130,0.022342359211662624,Energy,MPs' written questions
-2021,8,1332,0.026243420201092254,Energy,MPs' written questions
-2022,8,2478,0.0460717692001872,Energy,MPs' written questions
-2023,8,2266,0.04649546023053304,Energy,MPs' written questions
-2024,8,1557,0.03721520366241348,Energy,MPs' written questions
-2025,8,2717,0.03365370108632053,Energy,MPs' written questions
-2026,8,2926,0.035987712612589075,Energy,MPs' written questions
-2019,9,1806,0.048468696481864894,Immigration,MPs' written questions
-2020,9,2150,0.04251736387494551,Immigration,MPs' written questions
-2021,9,2180,0.042960735235746145,Immigration,MPs' written questions
-2022,9,3454,0.06422100869469231,Immigration,MPs' written questions
-2023,9,2556,0.052448578836895444,Immigration,MPs' written questions
-2024,9,1660,0.03966181084637928,Immigration,MPs' written questions
-2025,9,3371,0.04176292585267911,Immigration,MPs' written questions
-2026,9,3463,0.04259133072717405,Immigration,MPs' written questions
-2019,10,3229,0.08668304068372432,Transportation,MPs' written questions
-2020,10,4255,0.08414528031564798,Transportation,MPs' written questions
-2021,10,4871,0.0959643314750286,Transportation,MPs' written questions
-2022,10,3926,0.0730004401975277,Transportation,MPs' written questions
-2023,10,4084,0.08379620377289075,Transportation,MPs' written questions
-2024,10,3370,0.08053852176867549,Transportation,MPs' written questions
-2025,10,6774,0.08391266733442858,Transportation,MPs' written questions
-2026,10,7712,0.09484397883134194,Transportation,MPs' written questions
-2019,12,3000,0.08052782253443191,Law and Crime,MPs' written questions
-2020,12,2678,0.05297125250819298,Law and Crime,MPs' written questions
-2021,12,2366,0.046619655653248965,Law and Crime,MPs' written questions
-2022,12,2636,0.04902601986040162,Law and Crime,MPs' written questions
-2023,12,2722,0.05584994416483378,Law and Crime,MPs' written questions
-2024,12,2466,0.05893484200502351,Law and Crime,MPs' written questions
-2025,12,4522,0.05601777687049331,Law and Crime,MPs' written questions
-2026,12,4726,0.05811573583952355,Law and Crime,MPs' written questions
-2019,13,3210,0.08615425939987273,Social Welfare,MPs' written questions
-2020,13,3536,0.0699254422288433,Social Welfare,MPs' written questions
-2021,13,3220,0.06344866409801192,Social Welfare,MPs' written questions
-2022,13,4039,0.07510994623857888,Social Welfare,MPs' written questions
-2023,13,3234,0.06636603006950496,Social Welfare,MPs' written questions
-2024,13,2844,0.06796987923811533,Social Welfare,MPs' written questions
-2025,13,5152,0.06381715165574668,Social Welfare,MPs' written questions
-2026,13,4001,0.04920223770189962,Social Welfare,MPs' written questions
-2019,14,1815,0.048706298875698203,Housing,MPs' written questions
-2020,14,2237,0.04423932791508872,Housing,MPs' written questions
-2021,14,2346,0.04622067563603492,Housing,MPs' written questions
-2022,14,2288,0.04253692793009565,Housing,MPs' written questions
-2023,14,2000,0.041034037233298556,Housing,MPs' written questions
-2024,14,2176,0.05200887854493601,Housing,MPs' written questions
-2025,14,3931,0.04869304144871157,Housing,MPs' written questions
-2026,14,3808,0.046834615589907216,Housing,MPs' written questions
-2019,15,1718,0.04611126739727861,Domestic Commerce,MPs' written questions
-2020,15,2980,0.058936479714773324,Domestic Commerce,MPs' written questions
-2021,15,2749,0.054170111328359784,Domestic Commerce,MPs' written questions
-2022,15,2787,0.051831645003167726,Domestic Commerce,MPs' written questions
-2023,15,2380,0.04883204212587033,Domestic Commerce,MPs' written questions
-2024,15,2156,0.05152607222917191,Domestic Commerce,MPs' written questions
-2025,15,4807,0.05954890301650366,Domestic Commerce,MPs' written questions
-2026,15,4608,0.05666632148216263,Domestic Commerce,MPs' written questions
-2019,16,1471,0.039487344633624175,Defence,MPs' written questions
-2020,16,1814,0.03586859359277719,Defence,MPs' written questions
-2021,16,2109,0.04154780690504924,Defence,MPs' written questions
-2022,16,2718,0.050546996396027125,Defence,MPs' written questions
-2023,16,3189,0.06543313311082456,Defence,MPs' written questions
-2024,16,3202,0.0765306730749897,Defence,MPs' written questions
-2025,16,5421,0.0671493840858806,Defence,MPs' written questions
-2026,16,6349,0.07807484819538875,Defence,MPs' written questions
-2019,17,820,0.022015020269396727,Technology,MPs' written questions
-2020,17,1182,0.0233710311290444,Technology,MPs' written questions
-2021,17,1199,0.023628678816879647,Technology,MPs' written questions
-2022,17,1111,0.02065932714302115,Technology,MPs' written questions
-2023,17,1056,0.02167327860640705,Technology,MPs' written questions
-2024,17,1090,0.02604050191098062,Technology,MPs' written questions
-2025,17,2520,0.031218868045995808,Technology,MPs' written questions
-2026,17,2689,0.033074113894457836,Technology,MPs' written questions
-2019,18,526,0.014115222903194613,Foreign Trade,MPs' written questions
-2020,18,872,0.017244591308796357,Foreign Trade,MPs' written questions
-2021,18,890,0.017538436774288322,Foreign Trade,MPs' written questions
-2022,18,669,0.012443625214111385,Foreign Trade,MPs' written questions
-2023,18,550,0.011294581670818744,Foreign Trade,MPs' written questions
-2024,18,494,0.011798279313273463,Foreign Trade,MPs' written questions
-2025,18,895,0.011089698730170126,Foreign Trade,MPs' written questions
-2026,18,874,0.010743863343954694,Foreign Trade,MPs' written questions
-2019,19,3301,0.08860839468955753,International Affairs,MPs' written questions
-2020,19,4099,0.08106021499864496,International Affairs,MPs' written questions
-2021,19,4818,0.0949286912440061,International Affairs,MPs' written questions
-2022,19,5060,0.09408537723550234,International Affairs,MPs' written questions
-2023,19,4614,0.09468257924306012,International Affairs,MPs' written questions
-2024,19,3642,0.08704101196929893,International Affairs,MPs' written questions
-2025,19,5932,0.0734842799992732,International Affairs,MPs' written questions
-2026,19,5259,0.06467801988589313,International Affairs,MPs' written questions
-2019,20,1722,0.046222014462610976,Government Operations,MPs' written questions
-2020,20,2054,0.04062621994736985,Government Operations,MPs' written questions
-2021,20,2361,0.04651483991765552,Government Operations,MPs' written questions
-2022,20,2396,0.0445521380983149,Government Operations,MPs' written questions
-2023,20,1937,0.03975486725262049,Government Operations,MPs' written questions
-2024,20,2183,0.05216315368991856,Government Operations,MPs' written questions
-2025,20,4747,0.0588038354976316,Government Operations,MPs' written questions
-2026,20,6298,0.07744845870730363,Government Operations,MPs' written questions
-2019,21,237,0.006352023366226757,Public Lands,MPs' written questions
-2020,21,296,0.005863147136165833,Public Lands,MPs' written questions
-2021,21,253,0.004974905230467852,Public Lands,MPs' written questions
-2022,21,298,0.00554176671791914,Public Lands,MPs' written questions
-2023,21,334,0.006862721887262599,Public Lands,MPs' written questions
-2024,21,458,0.01094399013165454,Public Lands,MPs' written questions
-2025,21,1006,0.012462234748661774,Public Lands,MPs' written questions
-2026,21,753,0.009264882965472608,Public Lands,MPs' written questions
-2019,23,194,0.005210106053177161,Culture,MPs' written questions
-2020,23,436,0.008612964994288576,Culture,MPs' written questions
-2021,23,356,0.007005252630677167,Culture,MPs' written questions
-2022,23,286,0.005309118214850088,Culture,MPs' written questions
-2023,23,273,0.005593299434626772,Culture,MPs' written questions
-2024,23,259,0.006182107391911314,Culture,MPs' written questions
-2025,23,497,0.006161011382203638,Culture,MPs' written questions
-2026,23,476,0.0058539624199554765,Culture,MPs' written questions
-2019,1,73,0.021287460523401715,Macroeconomics,Petitions
-2020,1,70,0.018085210992774457,Macroeconomics,Petitions
-2021,1,60,0.01561815123207069,Macroeconomics,Petitions
-2022,1,40,0.017144852491367896,Macroeconomics,Petitions
-2023,1,37,0.014881407171324653,Macroeconomics,Petitions
-2024,1,28,0.017019817856781038,Macroeconomics,Petitions
-2025,1,68,0.018148768022183133,Macroeconomics,Petitions
-2026,1,78,0.017663755572603534,Macroeconomics,Petitions
-2019,2,47,0.01388164661362309,Civil Rights,Petitions
-2020,2,42,0.011045531536593163,Civil Rights,Petitions
-2021,2,39,0.0100527450224077,Civil Rights,Petitions
-2022,2,26,0.011221747122034685,Civil Rights,Petitions
-2023,2,25,0.010105762805396712,Civil Rights,Petitions
-2024,2,17,0.010250539706992325,Civil Rights,Petitions
-2025,2,36,0.009713301687070599,Civil Rights,Petitions
-2026,2,44,0.009931844424177513,Civil Rights,Petitions
-2019,3,534,0.1565242941932278,Health,Petitions
-2020,3,722,0.1875942910321717,Health,Petitions
-2021,3,736,0.1916391975148047,Health,Petitions
-2022,3,414,0.17685575107176785,Health,Petitions
-2023,3,425,0.169496735458719,Health,Petitions
-2024,3,284,0.17080265660679692,Health,Petitions
-2025,3,609,0.16337720174155318,Health,Petitions
-2026,3,789,0.1792592701387318,Health,Petitions
-2019,4,92,0.027036295971621712,Agriculture,Petitions
-2020,4,125,0.032574643937390714,Agriculture,Petitions
-2021,4,136,0.03530250938370848,Agriculture,Petitions
-2022,4,83,0.0354529914024783,Agriculture,Petitions
-2023,4,92,0.036695715370106644,Agriculture,Petitions
-2024,4,61,0.03691778468301266,Agriculture,Petitions
-2025,4,115,0.03093225718117516,Agriculture,Petitions
-2026,4,141,0.03203547947105145,Agriculture,Petitions
-2019,5,99,0.028920465739080106,Labour,Petitions
-2020,5,118,0.030773243715600116,Labour,Petitions
-2021,5,97,0.025324195154807553,Labour,Petitions
-2022,5,60,0.025840164661242795,Labour,Petitions
-2023,5,63,0.025048284073775285,Labour,Petitions
-2024,5,48,0.028718427086808367,Labour,Petitions
-2025,5,102,0.027303970700954586,Labour,Petitions
-2026,5,116,0.02631385282851119,Labour,Petitions
-2019,6,166,0.0487682252623773,Education,Petitions
-2020,6,279,0.07256937719531557,Education,Petitions
-2021,6,274,0.07125179959726623,Education,Petitions
-2022,6,150,0.06406223103349364,Education,Petitions
-2023,6,178,0.0710071658151737,Education,Petitions
-2024,6,102,0.061633690148704096,Education,Petitions
-2025,6,207,0.05549333834803222,Education,Petitions
-2026,6,277,0.06298406699574713,Education,Petitions
-2019,7,159,0.046589524940885745,Environment,Petitions
-2020,7,158,0.04112745391812779,Environment,Petitions
-2021,7,166,0.043177526840172314,Environment,Petitions
-2022,7,102,0.043534735746062314,Environment,Petitions
-2023,7,114,0.04563875273948732,Environment,Petitions
-2024,7,70,0.042233219233159695,Environment,Petitions
-2025,7,141,0.037919062228778964,Environment,Petitions
-2026,7,183,0.0415460347877614,Environment,Petitions
-2019,8,95,0.02775794500645573,Energy,Petitions
-2020,8,76,0.01970098703624536,Energy,Petitions
-2021,8,77,0.020127545891397428,Energy,Petitions
-2022,8,63,0.02675023327949603,Energy,Petitions
-2023,8,58,0.023156126779350205,Energy,Petitions
-2024,8,36,0.02166132186651937,Energy,Petitions
-2025,8,84,0.022436684252687623,Energy,Petitions
-2026,8,95,0.021636591058260504,Energy,Petitions
-2019,9,129,0.03777678249650298,Immigration,Petitions
-2020,9,129,0.03349809595517988,Immigration,Petitions
-2021,9,129,0.033466205695687784,Immigration,Petitions
-2022,9,91,0.0388342841865172,Immigration,Petitions
-2023,9,89,0.03544920207785943,Immigration,Petitions
-2024,9,59,0.035501649819448235,Immigration,Petitions
-2025,9,157,0.042229923689915815,Immigration,Petitions
-2026,9,152,0.03451710259602847,Immigration,Petitions
-2019,10,309,0.09042067108069843,Transportation,Petitions
-2020,10,372,0.09667542825041654,Transportation,Petitions
-2021,10,431,0.11225386260504977,Transportation,Petitions
-2022,10,227,0.09684067013590267,Transportation,Petitions
-2023,10,266,0.10609424770433981,Transportation,Petitions
-2024,10,161,0.09679051357042778,Transportation,Petitions
-2025,10,373,0.10015456938128003,Transportation,Petitions
-2026,10,405,0.09195762749388947,Transportation,Petitions
-2019,12,250,0.0733419209706831,Law and Crime,Petitions
-2020,12,255,0.06637871669789572,Law and Crime,Petitions
-2021,12,285,0.07409953091983354,Law and Crime,Petitions
-2022,12,162,0.0691655359424906,Law and Crime,Petitions
-2023,12,178,0.07090292117400655,Law and Crime,Petitions
-2024,12,111,0.0669733473031747,Law and Crime,Petitions
-2025,12,295,0.0791179840116349,Law and Crime,Petitions
-2026,12,331,0.07517055317009887,Law and Crime,Petitions
-2019,13,287,0.08407341809408467,Social Welfare,Petitions
-2020,13,344,0.08930015899747265,Social Welfare,Petitions
-2021,13,327,0.08511932047955927,Social Welfare,Petitions
-2022,13,222,0.0949014346779363,Social Welfare,Petitions
-2023,13,240,0.09596328694553313,Social Welfare,Petitions
-2024,13,169,0.10148670963236092,Social Welfare,Petitions
-2025,13,330,0.08836163944842414,Social Welfare,Petitions
-2026,13,422,0.09585483139533146,Social Welfare,Petitions
-2019,14,141,0.0411655541685226,Housing,Petitions
-2020,14,129,0.0334994958806452,Housing,Petitions
-2021,14,122,0.031693910707686256,Housing,Petitions
-2022,14,80,0.03414663103651386,Housing,Petitions
-2023,14,90,0.035751167612766366,Housing,Petitions
-2024,14,61,0.03690718909069033,Housing,Petitions
-2025,14,154,0.041362350872828794,Housing,Petitions
-2026,14,179,0.040638770198479626,Housing,Petitions
-2019,15,245,0.07189495987358523,Domestic Commerce,Petitions
-2020,15,277,0.07209184723432825,Domestic Commerce,Petitions
-2021,15,234,0.060829068465439645,Domestic Commerce,Petitions
-2022,15,138,0.058762087631609894,Domestic Commerce,Petitions
-2023,15,161,0.06420714554306632,Domestic Commerce,Petitions
-2024,15,116,0.06960645838884978,Domestic Commerce,Petitions
-2025,15,276,0.07397361661092189,Domestic Commerce,Petitions
-2026,15,318,0.072117315218419,Domestic Commerce,Petitions
-2019,16,121,0.03544350884075605,Defence,Petitions
-2020,16,115,0.029968576074668393,Defence,Petitions
-2021,16,114,0.029628031257367307,Defence,Petitions
-2022,16,71,0.030182205293308416,Defence,Petitions
-2023,16,74,0.02958060688149116,Defence,Petitions
-2024,16,55,0.03327610202461341,Defence,Petitions
-2025,16,132,0.035324063025059964,Defence,Petitions
-2026,16,147,0.033302961703284055,Defence,Petitions
-2019,17,113,0.033019785278419214,Technology,Petitions
-2020,17,98,0.02542379640459567,Technology,Petitions
-2021,17,93,0.02427096022818742,Technology,Petitions
-2022,17,57,0.024144920093605554,Technology,Petitions
-2023,17,65,0.025894644220700605,Technology,Petitions
-2024,17,45,0.027054670267470812,Technology,Petitions
-2025,17,102,0.02744996264844038,Technology,Petitions
-2026,17,125,0.028284226258930976,Technology,Petitions
-2019,18,64,0.018603340903666433,Foreign Trade,Petitions
-2020,18,55,0.014287602032979206,Foreign Trade,Petitions
-2021,18,53,0.013908932774325408,Foreign Trade,Petitions
-2022,18,32,0.01357098116022939,Foreign Trade,Petitions
-2023,18,35,0.014094561676599247,Foreign Trade,Petitions
-2024,18,24,0.014455554164171954,Foreign Trade,Petitions
-2025,18,53,0.014231364893775475,Foreign Trade,Petitions
-2026,18,62,0.01400985006269162,Foreign Trade,Petitions
-2019,19,260,0.07625368456479911,International Affairs,Petitions
-2020,19,230,0.059822175716248156,International Affairs,Petitions
-2021,19,249,0.06482649895243878,International Affairs,Petitions
-2022,19,184,0.07847537158204494,International Affairs,Petitions
-2023,19,174,0.06924694465222009,International Affairs,Petitions
-2024,19,114,0.06842026813207626,International Affairs,Petitions
-2025,19,245,0.06558836106534177,International Affairs,Petitions
-2026,19,256,0.05810760690555889,International Affairs,Petitions
-2019,20,171,0.05007484747299042,Government Operations,Petitions
-2020,20,193,0.050134088554117794,Government Operations,Petitions
-2021,20,163,0.04231084002332556,Government Operations,Petitions
-2022,20,105,0.044689482902581464,Government Operations,Petitions
-2023,20,103,0.0411896410100143,Government Operations,Petitions
-2024,20,74,0.044312671853684135,Government Operations,Petitions
-2025,20,189,0.05081784659157105,Government Operations,Petitions
-2026,20,212,0.048207663340138256,Government Operations,Petitions
-2019,21,29,0.008527309379561759,Public Lands,Petitions
-2020,21,31,0.007957840714992235,Public Lands,Petitions
-2021,21,31,0.008050196884927942,Public Lands,Petitions
-2022,21,20,0.008446096787819508,Public Lands,Petitions
-2023,21,20,0.008103662954109681,Public Lands,Petitions
-2024,21,13,0.008063839306424353,Public Lands,Petitions
-2025,21,30,0.008020470176867908,Public Lands,Petitions
-2026,21,37,0.008348573954053336,Public Lands,Petitions
-2019,23,29,0.008638358625056866,Culture,Petitions
-2020,23,29,0.007491438122241423,Culture,Petitions
-2021,23,27,0.007048970369536229,Culture,Petitions
-2022,23,16,0.006977591761496716,Culture,Petitions
-2023,23,19,0.00749201733395979,Culture,Petitions
-2024,23,13,0.007913569257832874,Culture,Petitions
-2025,23,30,0.008043263421502422,Culture,Petitions
-2026,23,36,0.008112022426251454,Culture,Petitions
+2019,1,610,0.0163807813423281,Macroeconomics,MPs' written questions
+2020,1,688,0.01361318176261116,Macroeconomics,MPs' written questions
+2021,1,796,0.015676021457775,Macroeconomics,MPs' written questions
+2022,1,685,0.012734044289567353,Macroeconomics,MPs' written questions
+2023,1,699,0.014344660995536171,Macroeconomics,MPs' written questions
+2024,1,677,0.016188544119565555,Macroeconomics,MPs' written questions
+2025,1,1466,0.018164240990525268,Macroeconomics,MPs' written questions
+2026,1,1878,0.023091593353264783,Macroeconomics,MPs' written questions
+2019,2,226,0.006061663966335543,Civil Rights,MPs' written questions
+2020,2,343,0.006777967713904023,Civil Rights,MPs' written questions
+2021,2,286,0.00563246448445979,Civil Rights,MPs' written questions
+2022,2,280,0.005200800802692472,Civil Rights,MPs' written questions
+2023,2,224,0.004595826042613275,Civil Rights,MPs' written questions
+2024,2,193,0.004615163990161208,Civil Rights,MPs' written questions
+2025,2,298,0.003689569694352291,Civil Rights,MPs' written questions
+2026,2,307,0.00378111289315517,Civil Rights,MPs' written questions
+2019,3,6783,0.18207937215264242,Health,MPs' written questions
+2020,3,12130,0.23989227386611764,Health,MPs' written questions
+2021,3,11032,0.21736600662411326,Health,MPs' written questions
+2022,3,11328,0.21065125982591648,Health,MPs' written questions
+2023,3,8997,0.18461802171120079,Health,MPs' written questions
+2024,3,7130,0.17039773282385248,Health,MPs' written questions
+2025,3,14347,0.1777322238939591,Health,MPs' written questions
+2026,3,12757,0.15688236908726197,Health,MPs' written questions
+2019,4,1133,0.030424787201576087,Agriculture,MPs' written questions
+2020,4,1342,0.026532306298232024,Agriculture,MPs' written questions
+2021,4,1357,0.02673421947813124,Agriculture,MPs' written questions
+2022,4,1423,0.026468250925637756,Agriculture,MPs' written questions
+2023,4,1307,0.026820726414560944,Agriculture,MPs' written questions
+2024,4,1348,0.032219491334129914,Agriculture,MPs' written questions
+2025,4,2677,0.03316693326287337,Agriculture,MPs' written questions
+2026,4,2648,0.032560321011634495,Agriculture,MPs' written questions
+2019,5,1095,0.029386964497928984,Labour,MPs' written questions
+2020,5,2267,0.04484066307628768,Labour,MPs' written questions
+2021,5,1700,0.03350074712706355,Labour,MPs' written questions
+2022,5,1356,0.025219526155098326,Labour,MPs' written questions
+2023,5,1320,0.027089602638677813,Labour,MPs' written questions
+2024,5,1114,0.026632890077119765,Labour,MPs' written questions
+2025,5,2128,0.026361187229346623,Labour,MPs' written questions
+2026,5,2163,0.026594810998564443,Labour,MPs' written questions
+2019,6,2117,0.056825380765880354,Education,MPs' written questions
+2020,6,2706,0.05352087597578678,Education,MPs' written questions
+2021,6,2776,0.054697526625534745,Education,MPs' written questions
+2022,6,2785,0.05179343119876673,Education,MPs' written questions
+2023,6,3117,0.06396840126999581,Education,MPs' written questions
+2024,6,2251,0.05379216589157298,Education,MPs' written questions
+2025,6,4270,0.052894679889518584,Education,MPs' written questions
+2026,6,4315,0.05306496621847468,Education,MPs' written questions
+2019,7,1240,0.0332958685647686,Environment,MPs' written questions
+2020,7,1357,0.026833778538135008,Environment,MPs' written questions
+2021,7,1745,0.034384022094594534,Environment,MPs' written questions
+2022,7,1763,0.03278592038262162,Environment,MPs' written questions
+2023,7,1862,0.0382140010513888,Environment,MPs' written questions
+2024,7,1564,0.03738138793649066,Environment,MPs' written questions
+2025,7,3235,0.040072171905454396,Environment,MPs' written questions
+2026,7,3291,0.04046898619868278,Environment,MPs' written questions
+2019,8,991,0.02659154493783212,Energy,MPs' written questions
+2020,8,1127,0.022279498653094594,Energy,MPs' written questions
+2021,8,1328,0.026157195345160346,Energy,MPs' written questions
+2022,8,2470,0.04593491150799725,Energy,MPs' written questions
+2023,8,2269,0.04655400800122659,Energy,MPs' written questions
+2024,8,1561,0.037305898777835834,Energy,MPs' written questions
+2025,8,2724,0.03374410629266659,Energy,MPs' written questions
+2026,8,2934,0.036083883672815224,Energy,MPs' written questions
+2019,9,1804,0.04842343611416636,Immigration,MPs' written questions
+2020,9,2148,0.04247622159443696,Immigration,MPs' written questions
+2021,9,2178,0.042913546094019546,Immigration,MPs' written questions
+2022,9,3451,0.06416589457369754,Immigration,MPs' written questions
+2023,9,2553,0.05238503322659013,Immigration,MPs' written questions
+2024,9,1657,0.039608337990993586,Immigration,MPs' written questions
+2025,9,3368,0.04172087731693272,Immigration,MPs' written questions
+2026,9,3459,0.0425375649428032,Immigration,MPs' written questions
+2019,10,3226,0.08660258784653825,Transportation,MPs' written questions
+2020,10,4252,0.08409208301388915,Transportation,MPs' written questions
+2021,10,4867,0.0958988085436784,Transportation,MPs' written questions
+2022,10,3922,0.07292605580912825,Transportation,MPs' written questions
+2023,10,4078,0.08368877779278262,Transportation,MPs' written questions
+2024,10,3367,0.08045628463090972,Transportation,MPs' written questions
+2025,10,6768,0.08384550071590821,Transportation,MPs' written questions
+2026,10,7705,0.09475114867267623,Transportation,MPs' written questions
+2019,12,3005,0.08065099114942374,Law and Crime,MPs' written questions
+2020,12,2682,0.053035838211534084,Law and Crime,MPs' written questions
+2021,12,2369,0.04666951584450896,Law and Crime,MPs' written questions
+2022,12,2640,0.049084665588913966,Law and Crime,MPs' written questions
+2023,12,2725,0.05591514471982139,Law and Crime,MPs' written questions
+2024,12,2468,0.05899258108788316,Law and Crime,MPs' written questions
+2025,12,4527,0.05608053462881233,Law and Crime,MPs' written questions
+2026,12,4732,0.05819714494460821,Law and Crime,MPs' written questions
+2019,13,3205,0.08603886121964766,Social Welfare,MPs' written questions
+2020,13,3530,0.06981967872682004,Social Welfare,MPs' written questions
+2021,13,3214,0.06333353482228929,Social Welfare,MPs' written questions
+2022,13,4032,0.07497906813430945,Social Welfare,MPs' written questions
+2023,13,3230,0.06626796654673514,Social Welfare,MPs' written questions
+2024,13,2841,0.06790297646986487,Social Welfare,MPs' written questions
+2025,13,5145,0.06373169930582681,Social Welfare,MPs' written questions
+2026,13,3995,0.04912505508756798,Social Welfare,MPs' written questions
+2019,14,1822,0.04889557570178566,Housing,MPs' written questions
+2020,14,2245,0.04439396486904453,Housing,MPs' written questions
+2021,14,2357,0.04643459846385273,Housing,MPs' written questions
+2022,14,2299,0.04275679731997927,Housing,MPs' written questions
+2023,14,2009,0.04123245485284724,Housing,MPs' written questions
+2024,14,2184,0.052198945995874116,Housing,MPs' written questions
+2025,14,3946,0.0488776315153739,Housing,MPs' written questions
+2026,14,3823,0.04701645273842467,Housing,MPs' written questions
+2019,15,1715,0.046028174999186856,Domestic Commerce,MPs' written questions
+2020,15,2975,0.05882810018236642,Domestic Commerce,MPs' written questions
+2021,15,2744,0.054061807855785945,Domestic Commerce,MPs' written questions
+2022,15,2782,0.051730463151213546,Domestic Commerce,MPs' written questions
+2023,15,2375,0.04873755163551527,Domestic Commerce,MPs' written questions
+2024,15,2153,0.05146187421079574,Domestic Commerce,MPs' written questions
+2025,15,4803,0.059503698378942045,Domestic Commerce,MPs' written questions
+2026,15,4602,0.0565977770380803,Domestic Commerce,MPs' written questions
+2019,16,1472,0.03952013273585173,Defence,MPs' written questions
+2020,16,1815,0.035886449987798434,Defence,MPs' written questions
+2021,16,2109,0.0415561312363283,Defence,MPs' written questions
+2022,16,2718,0.05054279901010452,Defence,MPs' written questions
+2023,16,3188,0.06541513556906194,Defence,MPs' written questions
+2024,16,3201,0.07650240664639525,Defence,MPs' written questions
+2025,16,5420,0.06714585921894319,Defence,MPs' written questions
+2026,16,6347,0.07806115963287029,Defence,MPs' written questions
+2019,17,827,0.022198718723277763,Technology,MPs' written questions
+2020,17,1192,0.023573682971678615,Technology,MPs' written questions
+2021,17,1209,0.023817011867455003,Technology,MPs' written questions
+2022,17,1120,0.02083059532802542,Technology,MPs' written questions
+2023,17,1058,0.021701141281390345,Technology,MPs' written questions
+2024,17,1090,0.02605113487839472,Technology,MPs' written questions
+2025,17,2520,0.031215428103178913,Technology,MPs' written questions
+2026,17,2692,0.03310967112189571,Technology,MPs' written questions
+2019,18,521,0.013976710738611786,Foreign Trade,MPs' written questions
+2020,18,866,0.01713376773237331,Foreign Trade,MPs' written questions
+2021,18,884,0.017414581091160796,Foreign Trade,MPs' written questions
+2022,18,663,0.012325216652298571,Foreign Trade,MPs' written questions
+2023,18,544,0.011153716002496204,Foreign Trade,MPs' written questions
+2024,18,487,0.011648971224850086,Foreign Trade,MPs' written questions
+2025,18,883,0.010941390188376223,Foreign Trade,MPs' written questions
+2026,18,860,0.010573437440350476,Foreign Trade,MPs' written questions
+2019,19,3297,0.0885072829277635,International Affairs,MPs' written questions
+2020,19,4098,0.08103792131552241,International Affairs,MPs' written questions
+2021,19,4821,0.09499296610872893,International Affairs,MPs' written questions
+2022,19,5062,0.09412778302515157,International Affairs,MPs' written questions
+2023,19,4618,0.09476028240583641,International Affairs,MPs' written questions
+2024,19,3645,0.08711927353729225,International Affairs,MPs' written questions
+2025,19,5933,0.07349468381458112,International Affairs,MPs' written questions
+2026,19,5262,0.06471226242255909,International Affairs,MPs' written questions
+2019,20,1725,0.04631492071896618,Government Operations,MPs' written questions
+2020,20,2057,0.040680100489567876,Government Operations,MPs' written questions
+2021,20,2361,0.046523365280673946,Government Operations,MPs' written questions
+2022,20,2403,0.04467806106060121,Government Operations,MPs' written questions
+2023,20,1943,0.03986884793135926,Government Operations,MPs' written questions
+2024,20,2184,0.05218225476977324,Government Operations,MPs' written questions
+2025,20,4744,0.05876754463363821,Government Operations,MPs' written questions
+2026,20,6297,0.07744466223935846,Government Operations,MPs' written questions
+2019,21,238,0.0063757753559212475,Public Lands,MPs' written questions
+2020,21,298,0.005884531663171413,Public Lands,MPs' written questions
+2021,21,254,0.004997625076654656,Public Lands,MPs' written questions
+2022,21,299,0.005560682848269749,Public Lands,MPs' written questions
+2023,21,336,0.006884565923409015,Public Lands,MPs' written questions
+2024,21,459,0.010967172270920667,Public Lands,MPs' written questions
+2025,21,1008,0.012490936714673379,Public Lands,MPs' written questions
+2026,21,755,0.009290215145360445,Public Lands,MPs' written questions
+2019,23,202,0.005420468339567055,Culture,MPs' written questions
+2020,23,448,0.008867113357627838,Culture,MPs' written questions
+2021,23,367,0.007238304478030986,Culture,MPs' written questions
+2022,23,296,0.005503772410008964,Culture,MPs' written questions
+2023,23,282,0.005784133986954873,Culture,MPs' written questions
+2024,23,267,0.0063745113353241584,Culture,MPs' written questions
+2025,23,513,0.006359102306116754,Culture,MPs' written questions
+2026,23,492,0.006055405139591424,Culture,MPs' written questions
+2019,1,72,0.021157402089782125,Macroeconomics,Petitions
+2020,1,70,0.018172451388474405,Macroeconomics,Petitions
+2021,1,60,0.015596043375931404,Macroeconomics,Petitions
+2022,1,41,0.017326712580179177,Macroeconomics,Petitions
+2023,1,37,0.014663996946980428,Macroeconomics,Petitions
+2024,1,28,0.0168282863932709,Macroeconomics,Petitions
+2025,1,67,0.017999037479831625,Macroeconomics,Petitions
+2026,1,77,0.017486691626155227,Macroeconomics,Petitions
+2019,2,48,0.01402107526368598,Civil Rights,Petitions
+2020,2,45,0.01168239008344322,Civil Rights,Petitions
+2021,2,40,0.01050720291038634,Civil Rights,Petitions
+2022,2,26,0.011121659707576488,Civil Rights,Petitions
+2023,2,27,0.010774511520813488,Civil Rights,Petitions
+2024,2,17,0.010348729972428595,Civil Rights,Petitions
+2025,2,40,0.010835398439626975,Civil Rights,Petitions
+2026,2,47,0.010558699277934378,Civil Rights,Petitions
+2019,3,526,0.1541210943160591,Health,Petitions
+2020,3,719,0.1868390524264689,Health,Petitions
+2021,3,742,0.1932766239734183,Health,Petitions
+2022,3,412,0.17613330780173717,Health,Petitions
+2023,3,424,0.16912140153754895,Health,Petitions
+2024,3,283,0.17047829023466457,Health,Petitions
+2025,3,607,0.16278915479430797,Health,Petitions
+2026,3,788,0.17899804044841955,Health,Petitions
+2019,4,93,0.02721545411911944,Agriculture,Petitions
+2020,4,127,0.03299883221466899,Agriculture,Petitions
+2021,4,136,0.03542111004882588,Agriculture,Petitions
+2022,4,83,0.03562531915753786,Agriculture,Petitions
+2023,4,91,0.03644424601288818,Agriculture,Petitions
+2024,4,62,0.03721754781944473,Agriculture,Petitions
+2025,4,117,0.031422683359335096,Agriculture,Petitions
+2026,4,142,0.03222373426111358,Agriculture,Petitions
+2019,5,99,0.02896451055238225,Labour,Petitions
+2020,5,124,0.03211837911160924,Labour,Petitions
+2021,5,99,0.025799396346763957,Labour,Petitions
+2022,5,62,0.026510378355335807,Labour,Petitions
+2023,5,63,0.025215776918708258,Labour,Petitions
+2024,5,47,0.02854498184721026,Labour,Petitions
+2025,5,103,0.027509815507328707,Labour,Petitions
+2026,5,116,0.02638372075429694,Labour,Petitions
+2019,6,166,0.048640070677881155,Education,Petitions
+2020,6,278,0.07218291703382887,Education,Petitions
+2021,6,275,0.07172167017570934,Education,Petitions
+2022,6,150,0.06428720224972313,Education,Petitions
+2023,6,178,0.07093417468906711,Education,Petitions
+2024,6,102,0.061155708426297174,Education,Petitions
+2025,6,207,0.05552112054290591,Education,Petitions
+2026,6,277,0.06292050198067198,Education,Petitions
+2019,7,159,0.046574215816844185,Environment,Petitions
+2020,7,157,0.040816507156760065,Environment,Petitions
+2021,7,167,0.04351968719845317,Environment,Petitions
+2022,7,101,0.043062679781607056,Environment,Petitions
+2023,7,114,0.045523482527646576,Environment,Petitions
+2024,7,71,0.04291427552828672,Environment,Petitions
+2025,7,141,0.03779702802841151,Environment,Petitions
+2026,7,182,0.04130171775463487,Environment,Petitions
+2019,8,94,0.02762112240317458,Energy,Petitions
+2020,8,75,0.01947094469379016,Energy,Petitions
+2021,8,77,0.020012232343152088,Energy,Petitions
+2022,8,64,0.02715782060136296,Energy,Petitions
+2023,8,58,0.023124669228621806,Energy,Petitions
+2024,8,36,0.021662557250554118,Energy,Petitions
+2025,8,84,0.022463564170687976,Energy,Petitions
+2026,8,95,0.02165334156129637,Energy,Petitions
+2019,9,128,0.037600447217992654,Immigration,Petitions
+2020,9,128,0.033252127176109314,Immigration,Petitions
+2021,9,126,0.032845285559142456,Immigration,Petitions
+2022,9,91,0.038894007237700784,Immigration,Petitions
+2023,9,90,0.036084473399676686,Immigration,Petitions
+2024,9,61,0.03687791832742931,Immigration,Petitions
+2025,9,156,0.041882228798105346,Immigration,Petitions
+2026,9,151,0.03439395855234571,Immigration,Petitions
+2019,10,307,0.08987776527929899,Transportation,Petitions
+2020,10,367,0.09542285542962123,Transportation,Petitions
+2021,10,427,0.11109331571235645,Transportation,Petitions
+2022,10,225,0.09617972824381513,Transportation,Petitions
+2023,10,265,0.10576944094605374,Transportation,Petitions
+2024,10,161,0.09669938246365489,Transportation,Petitions
+2025,10,371,0.09958348447548981,Transportation,Petitions
+2026,10,402,0.09137657205776412,Transportation,Petitions
+2019,12,252,0.07393785928228454,Law and Crime,Petitions
+2020,12,256,0.06648471898469481,Law and Crime,Petitions
+2021,12,286,0.07434164293671436,Law and Crime,Petitions
+2022,12,163,0.06966589092812173,Law and Crime,Petitions
+2023,12,178,0.07086948494993417,Law and Crime,Petitions
+2024,12,111,0.06658052884627512,Law and Crime,Petitions
+2025,12,297,0.07961786409513917,Law and Crime,Petitions
+2026,12,334,0.07573078867537288,Law and Crime,Petitions
+2019,13,285,0.08342185377396631,Social Welfare,Petitions
+2020,13,338,0.08777659963305533,Social Welfare,Petitions
+2021,13,321,0.08365012874822039,Social Welfare,Petitions
+2022,13,219,0.09350016845906316,Social Welfare,Petitions
+2023,13,238,0.09482352962696601,Social Welfare,Petitions
+2024,13,166,0.1001773426353268,Social Welfare,Petitions
+2025,13,324,0.08685535889374348,Social Welfare,Petitions
+2026,13,419,0.09523396632053353,Social Welfare,Petitions
+2019,14,140,0.04107360606221258,Housing,Petitions
+2020,14,130,0.033908468099930374,Housing,Petitions
+2021,14,123,0.032052734699270446,Housing,Petitions
+2022,14,80,0.03421680644547767,Housing,Petitions
+2023,14,90,0.035781109152278646,Housing,Petitions
+2024,14,62,0.03753874700678443,Housing,Petitions
+2025,14,156,0.04173752734209327,Housing,Petitions
+2026,14,179,0.040742146278346145,Housing,Petitions
+2019,15,242,0.07091058595879131,Domestic Commerce,Petitions
+2020,15,287,0.07448281891238248,Domestic Commerce,Petitions
+2021,15,232,0.060473558063475506,Domestic Commerce,Petitions
+2022,15,137,0.0586693245133583,Domestic Commerce,Petitions
+2023,15,161,0.06420979689849891,Domestic Commerce,Petitions
+2024,15,115,0.06898159168901374,Domestic Commerce,Petitions
+2025,15,275,0.07379578255129543,Domestic Commerce,Petitions
+2026,15,317,0.07202518885828299,Domestic Commerce,Petitions
+2019,16,122,0.035643096567662944,Defence,Petitions
+2020,16,113,0.02948019520384356,Defence,Petitions
+2021,16,112,0.029255028580622105,Defence,Petitions
+2022,16,70,0.030023009671154656,Defence,Petitions
+2023,16,74,0.02942273109281555,Defence,Petitions
+2024,16,55,0.03309075999924878,Defence,Petitions
+2025,16,131,0.03519401294731221,Defence,Petitions
+2026,16,147,0.03327207840867349,Defence,Petitions
+2019,17,111,0.032553060456008184,Technology,Petitions
+2020,17,96,0.025026574356032994,Technology,Petitions
+2021,17,91,0.02379576743953098,Technology,Petitions
+2022,17,56,0.023871627978867823,Technology,Petitions
+2023,17,64,0.02555812457872678,Technology,Petitions
+2024,17,46,0.027395083651805603,Technology,Petitions
+2025,17,105,0.028045523767720078,Technology,Petitions
+2026,17,125,0.02846130179953221,Technology,Petitions
+2019,18,61,0.01798593002186151,Foreign Trade,Petitions
+2020,18,52,0.013446287583874377,Foreign Trade,Petitions
+2021,18,53,0.013760505221344917,Foreign Trade,Petitions
+2022,18,30,0.013013210049550965,Foreign Trade,Petitions
+2023,18,34,0.013500024354611366,Foreign Trade,Petitions
+2024,18,23,0.013852980729098961,Foreign Trade,Petitions
+2025,18,51,0.01369282601606058,Foreign Trade,Petitions
+2026,18,60,0.01366680373258783,Foreign Trade,Petitions
+2019,19,270,0.07906392657921545,International Affairs,Petitions
+2020,19,227,0.05901050016733473,International Affairs,Petitions
+2021,19,245,0.06372709939185157,International Affairs,Petitions
+2022,19,184,0.07852171109320281,International Affairs,Petitions
+2023,19,173,0.06913059152900379,International Affairs,Petitions
+2024,19,113,0.06815643137027887,International Affairs,Petitions
+2025,19,242,0.06486834933755037,International Affairs,Petitions
+2026,19,253,0.057477039575769086,International Affairs,Petitions
+2019,20,178,0.052101681060721876,Government Operations,Petitions
+2020,20,199,0.05174625836794387,Government Operations,Petitions
+2021,20,168,0.043739004223607186,Government Operations,Petitions
+2022,20,109,0.04662402091879615,Government Operations,Petitions
+2023,20,107,0.042862070754329754,Government Operations,Petitions
+2024,20,75,0.04530843019704857,Government Operations,Petitions
+2025,20,194,0.052089418576939876,Government Operations,Petitions
+2026,20,218,0.049415751695163,Government Operations,Petitions
+2019,21,30,0.00870310333885788,Public Lands,Petitions
+2020,21,30,0.007823504808669878,Public Lands,Petitions
+2021,21,32,0.008218430915766175,Public Lands,Petitions
+2022,21,20,0.008422857391963292,Public Lands,Petitions
+2023,21,21,0.008468631850974082,Public Lands,Petitions
+2024,21,13,0.008017983715970387,Public Lands,Petitions
+2025,21,30,0.00798936010755958,Public Lands,Petitions
+2026,21,37,0.008310587048676595,Public Lands,Petitions
+2019,23,30,0.008812139162196917,Culture,Petitions
+2020,23,30,0.007857617167463223,Culture,Petitions
+2021,23,28,0.007193532135456979,Culture,Petitions
+2022,23,17,0.007172556833867863,Culture,Petitions
+2023,23,19,0.007717731483855727,Culture,Petitions
+2024,23,14,0.008172441895907491,Culture,Petitions
+2025,23,31,0.008310460768555053,Culture,Petitions
+2026,23,37,0.008367369332429476,Culture,Petitions
