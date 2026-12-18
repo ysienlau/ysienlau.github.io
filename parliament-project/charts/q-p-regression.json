@@ -1,0 +1,403 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "MP questions and petitions agree on what issues to prioritise, but not when",
+    "subtitle": [
+      "Each dot is one topic in one year, 2019-2026 (topics with at least 2% of questions).",
+      "Switch views to compare overall attention, or each topic's rise and fall around its own usual level."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c4-questions-vs-petitions.csv"
+  },
+  "params": [
+    {
+      "name": "view",
+      "value": "Relative to other topics",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "Relative to other topics",
+          "Relative to within topic average"
+        ],
+        "name": "View: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.source == 'Petitions' ? 'petitions' : 'questions'",
+      "as": "src"
+    },
+    {
+      "pivot": "src",
+      "value": "share",
+      "groupby": [
+        "topic_name",
+        "year"
+      ]
+    },
+    {
+      "filter": "isValid(datum.questions) && isValid(datum.petitions)"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "questions",
+          "as": "mean_q"
+        },
+        {
+          "op": "mean",
+          "field": "petitions",
+          "as": "mean_p"
+        }
+      ],
+      "groupby": [
+        "topic_name"
+      ]
+    },
+    {
+      "filter": "datum.mean_q > 0.02"
+    },
+    {
+      "calculate": "view == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q",
+      "as": "x"
+    },
+    {
+      "calculate": "view == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p",
+      "as": "y"
+    },
+    {
+      "calculate": "datum.questions - datum.mean_q",
+      "as": "q_change"
+    },
+    {
+      "calculate": "datum.petitions - datum.mean_p",
+      "as": "p_change"
+    },
+    {
+      "calculate": "datum.topic_name == 'Social Welfare' ? 'Social Welfare' : 'Other topics'",
+      "as": "highlight"
+    }
+  ],
+  "width": "container",
+  "height": 340,
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 0.8,
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "labelExpr": "view == 'Relative to other topics' ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
+            "tickCount": 6
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "labelExpr": "view == 'Relative to other topics' ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
+            "tickCount": 6
+          }
+        },
+        "color": {
+          "field": "highlight",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Social Welfare",
+              "Other topics"
+            ],
+            "range": [
+              "#006548",
+              "#c9cfcb"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "title": null
+          }
+        },
+        "order": {
+          "condition": {
+            "test": "datum.highlight == 'Social Welfare'",
+            "value": 1
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "topic_name",
+            "title": "Topic"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "questions",
+            "title": "Share of MPs' questions",
+            "format": ".1%"
+          },
+          {
+            "field": "petitions",
+            "title": "Share of petitions",
+            "format": ".1%"
+          }
+        ],
+        "size": {
+          "condition": [
+            {
+              "param": "hoverDot",
+              "empty": false,
+              "value": 160
+            },
+            {
+              "test": "datum.highlight == 'Social Welfare'",
+              "value": 80
+            }
+          ],
+          "value": 42
+        }
+      },
+      "params": [
+        {
+          "name": "hoverDot",
+          "select": {
+            "type": "point",
+            "fields": [
+              "topic_name",
+              "year"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout",
+            "nearest": true
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "z": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#9aa39e",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "opacity": {
+          "expr": "view == 'Relative to other topics' ? 0 : 1"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "z",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "z": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#9aa39e",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "opacity": {
+          "expr": "view == 'Relative to other topics' ? 0 : 1"
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "z",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "y",
+          "on": "x"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#3d4a44",
+        "strokeWidth": 1.5,
+        "strokeDash": [
+          5,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "y",
+          "on": "x",
+          "params": true
+        },
+        {
+          "calculate": "'Fitted line: R\u00b2 = ' + format(datum.rSquared, '.2f')",
+          "as": "r2_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 12,
+        "color": "#3d4a44",
+        "x": 8,
+        "y": 8
+      },
+      "encoding": {
+        "text": {
+          "field": "r2_label"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11,
+        "color": "#5f6b65",
+        "x": 8,
+        "y": 26,
+        "text": {
+          "expr": "view == 'Relative to other topics' ? 'Shares as they are: big topics are big for both' : 'Points above or below each topic\u2019s usual share'"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "fontSize": 13,
+        "color": "#14231c",
+        "x": {
+          "expr": "width / 2"
+        },
+        "y": {
+          "expr": "height + 32"
+        },
+        "text": {
+          "expr": "view == 'Relative to other topics' ? 'Share of MPs\u2019 written questions on the topic' : 'MPs\u2019 questions: points above or below the topic\u2019s usual share'"
+        },
+        "fontWeight": 600
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "angle": 270,
+        "fontSize": 13,
+        "color": "#14231c",
+        "x": -48,
+        "y": {
+          "expr": "height / 2"
+        },
+        "text": {
+          "expr": "view == 'Relative to other topics' ? 'Share of petitions on the topic' : 'Petitions: points above or below usual'"
+        },
+        "fontWeight": 600
+      }
+    }
+  ],
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5f6b65",
+      "titleColor": "#3d4a44",
+      "titleFontWeight": 400,
+      "titleFontSize": 11,
+      "labelFontSize": 11,
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e9ecea",
+      "gridDash": [
+        2,
+        3
+      ],
+      "labelPadding": 6
+    },
+    "axisX": {
+      "grid": false
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  },
+  "padding": {
+    "left": 12,
+    "bottom": 22
+  }
+}

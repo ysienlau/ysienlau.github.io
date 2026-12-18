@@ -13,6 +13,30 @@
   },
   "params": [
     {
+      "name": "showQ",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "MPs' questions"
+      }
+    },
+    {
+      "name": "showP",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "Petitions"
+      }
+    },
+    {
+      "name": "showY",
+      "value": true,
+      "bind": {
+        "input": "checkbox",
+        "name": "Public concern (YouGov)"
+      }
+    },
+    {
       "name": "showEvents",
       "value": true,
       "bind": {
@@ -114,7 +138,7 @@
     {
       "transform": [
         {
-          "filter": "indexof([\"MPs' written questions\", \"Petitions\", \"YouGov: welfare, pensions & childcare\"], datum.source) >= 0"
+          "filter": "(showQ && datum.source == \"MPs' written questions\") || (showP && datum.source == 'Petitions') || (showY && datum.source == 'YouGov: welfare, pensions & childcare')"
         },
         {
           "window": [
@@ -268,7 +292,7 @@
               "filter": "datum.month == datum.last_month && indexof([\"MPs' written questions\", \"Petitions\", \"YouGov: welfare, pensions & childcare\"], datum.source) >= 0"
             },
             {
-              "calculate": "datum.source == 'YouGov: welfare, pensions & childcare' ? 'Public concern (YouGov)' : datum.source == 'Petitions' ? 'Petitions' : 'MPs\\u2019 questions'",
+              "calculate": "datum.source == 'YouGov: welfare, pensions & childcare' ? 'Public concern\\n(YouGov)' : datum.source == 'Petitions' ? 'Petitions' : 'MPs\\u2019 questions'",
               "as": "end_label"
             }
           ],
@@ -277,7 +301,10 @@
             "align": "left",
             "dx": 6,
             "fontSize": 12,
-            "fontWeight": 600
+            "fontWeight": 600,
+            "lineBreak": "\n",
+            "lineHeight": 14,
+            "baseline": "middle"
           },
           "encoding": {
             "x": {
