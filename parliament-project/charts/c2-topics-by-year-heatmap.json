@@ -1,38 +1,246 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "What MPs ask about",
+    "text": "What policy issues do MPs raise?",
     "subtitle": [
-      "Share of each year's Commons written questions by policy topic (CAP major topics)",
-      "Source: UK Parliament Written Questions API. 2026 is a partial year."
+      "Commons written questions by topic, 2019-2026. Switch views to see each topic's share of questions,",
+      "or how each year compares with that topic's own 2019-2026 average. 2026 is a partial year."
     ],
     "anchor": "start"
   },
-  "data": {"url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c2-topics-by-year.csv"},
-  "width": "container",
-  "height": {"step": 22},
-  "mark": {"type": "rect", "tooltip": true, "stroke": "white", "strokeWidth": 1},
-  "encoding": {
-    "x": {
-      "field": "year", "type": "ordinal", "title": null,
-      "axis": {"labelAngle": 0, "orient": "top", "domain": false, "ticks": false}
-    },
-    "y": {
-      "field": "topic_name", "type": "nominal", "title": null,
-      "sort": {"field": "questions", "op": "sum", "order": "descending"},
-      "axis": {"domain": false, "ticks": false}
-    },
-    "color": {
-      "field": "share", "type": "quantitative", "title": "Share of questions",
-      "scale": {"type": "log", "range": ["#f2f6f3", "#006548"]},
-      "legend": {"format": ".0%", "orient": "bottom", "direction": "horizontal", "gradientLength": 200}
-    },
-    "tooltip": [
-      {"field": "topic_name", "title": "Topic"},
-      {"field": "year", "title": "Year"},
-      {"field": "questions", "title": "Questions", "format": ","},
-      {"field": "share", "title": "Share of the year's questions", "format": ".1%"}
-    ]
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c2-topics-by-year.csv"
   },
-  "config": {"view": {"stroke": null}}
+  "params": [
+    {
+      "name": "view",
+      "value": "Share of questions",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "Share of questions",
+          "Compared with usual"
+        ],
+        "name": "View: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "share",
+          "as": "avg_share"
+        }
+      ],
+      "groupby": [
+        "topic_name"
+      ]
+    },
+    {
+      "calculate": "datum.share / datum.avg_share - 1",
+      "as": "vs_usual"
+    }
+  ],
+  "width": "container",
+  "height": {
+    "step": 20
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "view == 'Share of questions'"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "orient": "top",
+            "labelAngle": 0,
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "y": {
+          "field": "topic_name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "avg_share",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "labelLimit": 180
+          }
+        },
+        "color": {
+          "field": "share",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              "#f2f6f3",
+              "#006548"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "topic_name",
+            "title": "Topic"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "share",
+            "title": "Share of questions",
+            "format": ".1%"
+          },
+          {
+            "field": "questions",
+            "title": "Estimated questions",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "!(view == 'Share of questions')"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "orient": "top",
+            "labelAngle": 0,
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "y": {
+          "field": "topic_name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "avg_share",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "labelLimit": 180
+          }
+        },
+        "color": {
+          "field": "vs_usual",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "scheme": "brownbluegreen",
+            "domain": [
+              -0.6,
+              0.6
+            ],
+            "domainMid": 0,
+            "clamp": true
+          }
+        },
+        "tooltip": [
+          {
+            "field": "topic_name",
+            "title": "Topic"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "share",
+            "title": "Share of questions",
+            "format": ".1%"
+          },
+          {
+            "field": "vs_usual",
+            "title": "Compared with usual",
+            "format": "+.0%"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11.5,
+        "color": "#5f6b65",
+        "x": 0,
+        "y": {
+          "expr": "height + 10"
+        },
+        "text": {
+          "expr": "view == 'Share of questions' ? 'Darker green = a larger share of that year\u2019s questions (scale compressed so small topics stay visible)' : 'Green = more attention than the topic\u2019s usual level, brass = less (strongest colour at \u00b160% or more)'"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#3d4a44",
+      "labelFontSize": 11
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  },
+  "padding": {
+    "bottom": 28
+  }
 }

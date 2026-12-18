@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What does Parliament talk about? | Ysien Lau</title>
+  <title>What policy issues do MPs raise, and how responsive are they to social welfare concerns? | Ysien Lau</title>
 
   <!-- Fonts: Newsreader for headings, IBM Plex Sans for text and charts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,13 +55,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      width: min(100% - 2.5rem);
+      width: min(100% - 2.5rem, var(--text-width));
       margin: 0 auto;
       padding: 14px 0;
     }
     .topbar .brand {
       font-family: var(--body);
-      font-weight: 500;
+      font-weight: 600;
       font-size: 1.1rem;
       color: var(--ink);
       text-decoration: none;
@@ -70,8 +70,8 @@
       margin-left: 20px;
       font-family: var(--body);
       font-size: 1rem;
-      font-weight: 500;
-      color: --muted;
+      font-weight: 400;
+      color: var(--muted);
       text-decoration: none;
     }
     .topbar nav a:hover { color: var(--brass); }
@@ -216,6 +216,23 @@
     <figcaption>Choose a topic from the menu. The dashed line is that topic's 2019-2026 average, and the scale is the same for every topic.</figcaption>
   </figure>
 
+  <section id="mps-and-public">
+    <h2>Do MPs' questions follow public concern?</h2>
+    <p class="placeholder">[what the chart shows, and the main finding.]</p>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c12-questions-vs-yougov.csv">questions-vs-yougov.csv</a>.
+      MPs' questions classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook;
+      public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a>.
+    </p>
+  </section>
+
+  <figure class="chart">
+    <div class="vis" id="chart-alignment"></div>
+    <figcaption class="placeholder">[Your caption: what to look for in the chart.]</figcaption>
+  </figure>
+
+
+
   <section id="questions-petitions">
     <h2>Public Sentiment: Petitions</h2>
     <p class="placeholder">Petition data
@@ -277,7 +294,6 @@
     // Each chart: the id of its div, and the path to its Vega-Lite spec.
     const charts = [
       ["#chart-heatmap-usual", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
-      ["#chart-heatmap-share", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-againstaverage.json"],
       ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
       ["#chart-questions-petitions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c4-questions-petitions.json"],
       ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
