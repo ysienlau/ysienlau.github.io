@@ -180,7 +180,7 @@
 </div>
 
   <header>
-    <h1>What does the UK Parliament talk about, and how closely does it track public concern?</h1>
+    <h1>What policy issues do MPs raise, and how closely does this track public concern?</h1>
     <p class="standfirst placeholder">[Standfirst: one or two sentences summarising the project and its main finding.]</p>
     
   </header>
@@ -224,11 +224,6 @@
   </section>
 
   <figure class="chart">
-    <div class="vis" id="chart-questions-petitions"></div>
-    <figcaption>Choose a topic from the menu. Hover over the points to see raw counts</figcaption>
-  </figure>
-
-  <figure class="chart">
     <div class="vis" id="chart-petitions-responses"></div>
     <figcaption>Hover for details and click a dot to open the petition url.</figcaption>
   </figure>
@@ -237,6 +232,15 @@
     <div class="vis" id="chart-parties-topics"></div>
     <figcaption>Heatmap.</figcaption>
   </figure>
+
+  <figure class="chart">
+    <div class="vis" id="chart-qp-regression"></div>
+  </figure>
+
+  <section id="deepdive">
+    <h2>Deep Dive: Social Welfare</h2>
+    <p class="placeholder"></p>
+  </section>
 
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
@@ -278,8 +282,8 @@
       ["#chart-questions-petitions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c4-questions-petitions.json"],
       ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
       ["#chart-parties-topics", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/party-topic.json"],
-      ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"]
-      // ["#chart-monthly", "parliament-project/charts/c1-questions-per-month.json"],
+      ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"],
+      ["#chart-qp-regression", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/q-p-regression.json"]
     ];
 
     for (const [target, spec] of charts) {

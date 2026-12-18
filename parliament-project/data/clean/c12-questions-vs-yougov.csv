@@ -1,0 +1,177 @@
+year,topic,share,source,topic_name
+2019,1,0.021350819278026466,MPs' written questions,Macroeconomics
+2020,1,0.018282487644987536,MPs' written questions,Macroeconomics
+2021,1,0.02079261165232327,MPs' written questions,Macroeconomics
+2022,1,0.0168317793671192,MPs' written questions,Macroeconomics
+2023,1,0.018854462027836277,MPs' written questions,Macroeconomics
+2024,1,0.021860439937894337,MPs' written questions,Macroeconomics
+2025,1,0.02509704653561205,MPs' written questions,Macroeconomics
+2026,1,0.03261945113211193,MPs' written questions,Macroeconomics
+2019,3,0.2373234638717838,MPs' written questions,Health
+2020,3,0.32217505132642926,MPs' written questions,Health
+2021,3,0.2883133947172468,MPs' written questions,Health
+2022,3,0.27843750564778286,MPs' written questions,Health
+2023,3,0.24265986356117308,MPs' written questions,Health
+2024,3,0.23009909825350985,MPs' written questions,Health
+2025,3,0.24556786580134016,MPs' written questions,Health
+2026,3,0.22161384420916838,MPs' written questions,Health
+2019,6,0.07406657898559789,MPs' written questions,Education
+2020,6,0.07187847564510486,MPs' written questions,Education
+2021,6,0.07255057876329171,MPs' written questions,Education
+2022,6,0.06846023044838404,MPs' written questions,Education
+2023,6,0.08407935141177932,MPs' written questions,Education
+2024,6,0.07263904665650299,MPs' written questions,Education
+2025,6,0.07308316617060928,MPs' written questions,Education
+2026,6,0.07496018338405291,MPs' written questions,Education
+2019,7,0.04339805639150676,MPs' written questions,Environment
+2020,7,0.036037734098224854,MPs' written questions,Environment
+2021,7,0.04560682826210435,MPs' written questions,Environment
+2022,7,0.0433362226233448,MPs' written questions,Environment
+2023,7,0.05022805571908009,MPs' written questions,Environment
+2024,7,0.050478509972563985,MPs' written questions,Environment
+2025,7,0.05536664943053877,MPs' written questions,Environment
+2026,7,0.05716695671359583,MPs' written questions,Environment
+2019,9,0.06311542848222201,MPs' written questions,Immigration
+2020,9,0.057045517355752355,MPs' written questions,Immigration
+2021,9,0.05692035450196879,MPs' written questions,Immigration
+2022,9,0.08481407444476563,MPs' written questions,Immigration
+2023,9,0.06885430196677629,MPs' written questions,Immigration
+2024,9,0.05348570490940296,MPs' written questions,Immigration
+2025,9,0.05764462165392922,MPs' written questions,Immigration
+2026,9,0.06008905490857472,MPs' written questions,Immigration
+2019,10,0.11287838861159337,MPs' written questions,Transportation
+2020,10,0.11293557197371921,MPs' written questions,Transportation
+2021,10,0.12719979296661574,MPs' written questions,Transportation
+2022,10,0.09639320027331022,MPs' written questions,Transportation
+2023,10,0.10999959382386709,MPs' written questions,Transportation
+2024,10,0.10864533368843383,MPs' written questions,Transportation
+2025,10,0.11584708848371159,MPs' written questions,Transportation
+2026,10,0.13384656556854074,MPs' written questions,Transportation
+2019,12,0.10512103791871541,MPs' written questions,Law and Crime
+2020,12,0.07122707047863176,MPs' written questions,Law and Crime
+2021,12,0.0619022576340971,MPs' written questions,Law and Crime
+2022,12,0.06487980116248661,MPs' written questions,Law and Crime
+2023,12,0.07349424104403082,MPs' written questions,Law and Crime
+2024,12,0.07966150421731931,MPs' written questions,Law and Crime
+2025,12,0.07748497655671137,MPs' written questions,Law and Crime
+2026,12,0.08220995825221757,MPs' written questions,Law and Crime
+2019,13,0.11214362357924101,MPs' written questions,Social Welfare
+2020,13,0.09376774922714642,MPs' written questions,Social Welfare
+2021,13,0.08400534521312564,MPs' written questions,Social Welfare
+2022,13,0.099106859006517,MPs' written questions,Social Welfare
+2023,13,0.08710187430056035,MPs' written questions,Social Welfare
+2024,13,0.09169378838271773,MPs' written questions,Social Welfare
+2025,13,0.08805638639711288,MPs' written questions,Social Welfare
+2026,13,0.06939461947370003,MPs' written questions,Social Welfare
+2019,14,0.06373081835884611,MPs' written questions,Housing
+2020,14,0.059621044395328573,MPs' written questions,Housing
+2021,14,0.06159066416763477,MPs' written questions,Housing
+2022,14,0.05651566482489248,MPs' written questions,Housing
+2023,14,0.054195477647007564,MPs' written questions,Housing
+2024,14,0.07048761861080928,MPs' written questions,Housing
+2025,14,0.06753291774380736,MPs' written questions,Housing
+2026,14,0.06641598347259393,MPs' written questions,Housing
+2019,16,0.05151080368226597,MPs' written questions,Defence
+2020,16,0.04819546157286758,MPs' written questions,Defence
+2021,16,0.055119884908131314,MPs' written questions,Defence
+2022,16,0.06680715271515943,MPs' written questions,Defence
+2023,16,0.08598092279883397,MPs' written questions,Defence
+2024,16,0.10330615608457648,MPs' written questions,Defence
+2025,16,0.0927736399429229,MPs' written questions,Defence
+2026,16,0.11027009453206021,MPs' written questions,Defence
+2019,19,0.11536098084020109,MPs' written questions,International Affairs
+2020,19,0.10883383628180748,MPs' written questions,International Affairs
+2021,19,0.12599828721346065,MPs' written questions,International Affairs
+2022,19,0.12441750948623785,MPs' written questions,International Affairs
+2023,19,0.12455185569905505,MPs' written questions,International Affairs
+2024,19,0.11764279928626924,MPs' written questions,International Affairs
+2025,19,0.10154564128370426,MPs' written questions,International Affairs
+2026,19,0.0914132883533836,MPs' written questions,International Affairs
+2019,1,0.11097025841053144,YouGov,Macroeconomics
+2020,1,0.19586894586894585,YouGov,Macroeconomics
+2021,1,0.19757635886896746,YouGov,Macroeconomics
+2022,1,0.27952727534769767,YouGov,Macroeconomics
+2023,1,0.25371542345161063,YouGov,Macroeconomics
+2024,1,0.22695607538314874,YouGov,Macroeconomics
+2025,1,0.2434638162646252,YouGov,Macroeconomics
+2026,1,0.24262319824918874,YouGov,Macroeconomics
+2019,3,0.13125304729400294,YouGov,Health
+2020,3,0.2134615384615384,YouGov,Health
+2021,3,0.196725958472114,YouGov,Health
+2022,3,0.14967211933415,YouGov,Health
+2023,3,0.16575410652065703,YouGov,Health
+2024,3,0.16117914497323457,YouGov,Health
+2025,3,0.12364581828686982,YouGov,Health
+2026,3,0.10014338540487511,YouGov,Health
+2019,6,0.04602632862018528,YouGov,Education
+2020,6,0.04999999999999999,YouGov,Education
+2021,6,0.06271702926794699,YouGov,Education
+2022,6,0.0363190891403041,YouGov,Education
+2023,6,0.043447344094432204,YouGov,Education
+2024,6,0.04011146146513162,YouGov,Education
+2025,6,0.032644807164524045,YouGov,Education
+2026,6,0.030639197041732708,YouGov,Education
+2019,7,0.09107752315943443,YouGov,Environment
+2020,7,0.09131054131054131,YouGov,Environment
+2021,7,0.11189851888597549,YouGov,Environment
+2022,7,0.09858038480939685,YouGov,Environment
+2023,7,0.08924127142146059,YouGov,Environment
+2024,7,0.07032338490870427,YouGov,Environment
+2025,7,0.0590784342048245,YouGov,Environment
+2026,7,0.061504792091162934,YouGov,Environment
+2019,9,0.08737201365187715,YouGov,Immigration
+2020,9,0.075,YouGov,Immigration
+2021,9,0.09418184395152718,YouGov,Immigration
+2022,9,0.09447286877567196,YouGov,Immigration
+2023,9,0.12657327739458155,YouGov,Immigration
+2024,9,0.14753978147686442,YouGov,Immigration
+2025,9,0.18077423082478694,YouGov,Immigration
+2026,9,0.17636404799637762,YouGov,Immigration
+2019,10,0.008581179912237936,YouGov,Transportation
+2020,10,0.007834757834757835,YouGov,Transportation
+2021,10,0.00907093756643753,YouGov,Transportation
+2022,10,0.01073719103552641,YouGov,Transportation
+2023,10,0.012657327739458154,YouGov,Transportation
+2024,10,0.011879445625870792,YouGov,Transportation
+2025,10,0.0075834175935288175,YouGov,Transportation
+2026,10,0.0073202022488868795,YouGov,Transportation
+2019,12,0.10092637737688935,YouGov,Law and Crime
+2020,12,0.05733618233618235,YouGov,Law and Crime
+2021,12,0.06526823045850753,YouGov,Law and Crime
+2022,12,0.05166822800317071,YouGov,Law and Crime
+2023,12,0.060157861053829205,YouGov,Law and Crime
+2024,12,0.073843220649703,YouGov,Law and Crime
+2025,12,0.07771197457749528,YouGov,Law and Crime
+2026,12,0.06678741227077203,YouGov,Law and Crime
+2019,13,0.07859580692345199,YouGov,Social Welfare
+2020,13,0.0754985754985755,YouGov,Social Welfare
+2021,13,0.07795336971157252,YouGov,Social Welfare
+2022,13,0.09685090437414427,YouGov,Social Welfare
+2023,13,0.07587285785394297,YouGov,Social Welfare
+2024,13,0.08234949035711667,YouGov,Social Welfare
+2025,13,0.08897876643073811,YouGov,Social Welfare
+2026,13,0.10346388951777226,YouGov,Social Welfare
+2019,14,0.05509507557289128,YouGov,Housing
+2020,14,0.04195156695156694,YouGov,Housing
+2021,14,0.05577209269364326,YouGov,Housing
+2022,14,0.061900987245081786,YouGov,Housing
+2023,14,0.07196188579961603,YouGov,Housing
+2024,14,0.07956295372882599,YouGov,Housing
+2025,14,0.06745630507005634,YouGov,Housing
+2026,14,0.06037280205267529,YouGov,Housing
+2019,16,0.03929790346172599,YouGov,Defence
+2020,16,0.027207977207977203,YouGov,Defence
+2021,16,0.029834880589610938,YouGov,Defence
+2022,16,0.04936225408950061,YouGov,Defence
+2023,16,0.03775865746995662,YouGov,Defence
+2024,16,0.0598372075969788,YouGov,Defence
+2025,16,0.07366748519427993,YouGov,Defence
+2026,16,0.10142630744849447,YouGov,Defence
+2019,19,0.2508044856167723,YouGov,International Affairs
+2020,19,0.1645299145299145,YouGov,International Affairs
+2021,19,0.09900077953369713,YouGov,International Affairs
+2022,19,0.07090869784535561,YouGov,International Affairs
+2023,19,0.0628599872004551,YouGov,International Affairs
+2024,19,0.04641783383442106,YouGov,International Affairs
+2025,19,0.04499494438827097,YouGov,International Affairs
+2026,19,0.049354765678062046,YouGov,International Affairs
