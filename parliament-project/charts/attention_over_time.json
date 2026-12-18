@@ -13,7 +13,7 @@
   },
   "params": [
     {
-      "name": "pick",
+      "name": "pickTopic",
       "value": "Health",
       "bind": {
         "input": "select",
@@ -42,6 +42,18 @@
           "Civil Rights"
         ]
       }
+    },
+    {
+      "name": "topic",
+      "value": "Health"
+    },
+    {
+      "name": "prevTopic",
+      "value": "Health"
+    },
+    {
+      "name": "progress",
+      "value": 1
     }
   ],
   "width": "container",
@@ -75,7 +87,19 @@
     {
       "transform": [
         {
-          "filter": "datum.topic_name == pick"
+          "pivot": "topic_name",
+          "value": "share",
+          "groupby": [
+            "year"
+          ]
+        },
+        {
+          "calculate": "(1 - progress) * datum[prevTopic] + progress * datum[topic]",
+          "as": "share"
+        },
+        {
+          "calculate": "topic",
+          "as": "topic_name"
         }
       ],
       "layer": [
@@ -148,6 +172,10 @@
           "encoding": {
             "tooltip": [
               {
+                "field": "topic_name",
+                "title": "Topic"
+              },
+              {
                 "field": "year",
                 "title": "Year"
               },
@@ -155,11 +183,6 @@
                 "field": "share",
                 "title": "Share of questions",
                 "format": ".1%"
-              },
-              {
-                "field": "questions",
-                "title": "Questions",
-                "format": ","
               }
             ]
           }
