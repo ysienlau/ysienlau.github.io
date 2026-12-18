@@ -1,10 +1,10 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Social Welfare: MPs' questions, petitions and public concern, 2019-2026",
+    "text": "Social Welfare: MPs' questions and public concern, 2019-2026",
     "subtitle": [
-      "Social Welfare's share of MPs' written questions and of petitions, and how often adults name welfare-related",
-      "issues as top issues (YouGov), each compared with its own 2019-2026 average. 6-month averages."
+      "Social Welfare's share of MPs' written questions, and how often adults name welfare-related issues as top issues",
+      "(YouGov), each compared with its own 2019-2026 average. 6-month averages."
     ],
     "anchor": "start"
   },
@@ -18,14 +18,6 @@
       "bind": {
         "input": "checkbox",
         "name": "MPs' questions"
-      }
-    },
-    {
-      "name": "showP",
-      "value": true,
-      "bind": {
-        "input": "checkbox",
-        "name": "Petitions"
       }
     },
     {
@@ -138,7 +130,7 @@
     {
       "transform": [
         {
-          "filter": "(showQ && datum.source == \"MPs' written questions\") || (showP && datum.source == 'Petitions') || (showY && datum.source == 'YouGov: welfare, pensions & childcare')"
+          "filter": "(showQ && datum.source == \"MPs' written questions\") || (showY && datum.source == 'YouGov: welfare, pensions & childcare')"
         },
         {
           "window": [
@@ -214,13 +206,11 @@
               "scale": {
                 "domain": [
                   "MPs' written questions",
-                  "Petitions",
                   "YouGov: welfare, pensions & childcare"
                 ],
                 "range": [
                   "#006548",
-                  "#a6611a",
-                  "#3b4a7a"
+                  "#a6611a"
                 ]
               },
               "legend": null
@@ -289,10 +279,10 @@
         {
           "transform": [
             {
-              "filter": "datum.month == datum.last_month && indexof([\"MPs' written questions\", \"Petitions\", \"YouGov: welfare, pensions & childcare\"], datum.source) >= 0"
+              "filter": "datum.month == datum.last_month && indexof([\"MPs' written questions\", \"YouGov: welfare, pensions & childcare\"], datum.source) >= 0"
             },
             {
-              "calculate": "datum.source == 'YouGov: welfare, pensions & childcare' ? 'Public concern\\n(YouGov)' : datum.source == 'Petitions' ? 'Petitions' : 'MPs\\u2019 questions'",
+              "calculate": "datum.source == 'YouGov: welfare, pensions & childcare' ? 'Public concern\\n(YouGov)' : 'MPs\\u2019 questions'",
               "as": "end_label"
             }
           ],
@@ -325,13 +315,11 @@
               "scale": {
                 "domain": [
                   "MPs' written questions",
-                  "Petitions",
                   "YouGov: welfare, pensions & childcare"
                 ],
                 "range": [
                   "#006548",
-                  "#a6611a",
-                  "#3b4a7a"
+                  "#a6611a"
                 ]
               }
             }

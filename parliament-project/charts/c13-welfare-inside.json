@@ -4,7 +4,7 @@
     "text": "Within welfare: what MPs asked about, and what the public was concerned about",
     "subtitle": [
       "Each year: MPs' welfare questions (left bar) and the public's welfare concern in YouGov's tracker (right bar),",
-      "split into benefits (at the bottom), pensions, and family and childcare."
+      "split into benefits (at the bottom), pensions, and family and childcare. Hover for exact shares."
     ],
     "anchor": "start"
   },
@@ -49,6 +49,18 @@
     {
       "calculate": "(datum.y0 + datum.y1) / 2",
       "as": "ymid"
+    },
+    {
+      "calculate": "(1 - progress) * (prevTopic == 'All topics' ? datum.y0 : (datum.group == prevTopic ? 0 : datum.ymid)) + progress * (topic == 'All topics' ? datum.y0 : (datum.group == topic ? 0 : datum.ymid))",
+      "as": "y0d"
+    },
+    {
+      "calculate": "(1 - progress) * (prevTopic == 'All topics' ? datum.y1 : (datum.group == prevTopic ? datum.share : datum.ymid)) + progress * (topic == 'All topics' ? datum.y1 : (datum.group == topic ? datum.share : datum.ymid))",
+      "as": "y1d"
+    },
+    {
+      "calculate": "(datum.y0d + datum.y1d) / 2",
+      "as": "ymidd"
     }
   ],
   "width": "container",
@@ -88,7 +100,7 @@
       },
       "encoding": {
         "y": {
-          "field": "y0",
+          "field": "y0d",
           "type": "quantitative",
           "title": null,
           "scale": {
@@ -109,7 +121,7 @@
           }
         },
         "y2": {
-          "field": "y1"
+          "field": "y1d"
         },
         "color": {
           "field": "group",
@@ -122,9 +134,9 @@
               "Family and childcare"
             ],
             "range": [
-              "#8c4f14",
-              "#c98f4a",
-              "#ecd7b6"
+              "#2f3d66",
+              "#8e6a8c",
+              "#6c9bb5"
             ]
           }
         },
@@ -134,45 +146,43 @@
             "title": "Year"
           },
           {
-            "field": "source",
-            "title": "Source"
+            "field": "who",
+            "title": "Who"
           },
           {
             "field": "group",
-            "title": "Group"
+            "title": "Topic"
           },
           {
             "field": "share",
             "title": "Share of welfare attention",
             "format": ".0%"
           }
-        ]
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.group == 'Benefits'"
+        ],
+        "opacity": {
+          "condition": {
+            "param": "hoverSeg",
+            "empty": true,
+            "value": 1
+          },
+          "value": 0.55
         }
-      ],
-      "mark": {
-        "type": "text",
-        "baseline": "top",
-        "dy": 4,
-        "fontSize": 11,
-        "fontWeight": 600,
-        "color": "white"
       },
-      "encoding": {
-        "y": {
-          "field": "y1",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "share",
-          "format": ".0%"
+      "params": [
+        {
+          "name": "hoverSeg",
+          "select": {
+            "type": "point",
+            "fields": [
+              "year",
+              "who",
+              "group"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
         }
-      }
+      ]
     },
     {
       "transform": [
@@ -198,7 +208,7 @@
     {
       "transform": [
         {
-          "filter": "datum.year == 2026 && datum.who == 'Public'"
+          "filter": "datum.year == 2026 && datum.who == 'Public' && (topic == 'All topics' || datum.group == topic)"
         }
       ],
       "mark": {
@@ -211,7 +221,7 @@
       },
       "encoding": {
         "y": {
-          "field": "ymid",
+          "field": "ymidd",
           "type": "quantitative"
         },
         "text": {
@@ -259,5 +269,29 @@
       "stroke": null
     },
     "background": "#ffffff"
-  }
+  },
+  "params": [
+    {
+      "name": "topic",
+      "value": "All topics",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "All topics",
+          "Benefits",
+          "Pensions and older people",
+          "Family and childcare"
+        ],
+        "name": "Show: "
+      }
+    },
+    {
+      "name": "prevTopic",
+      "value": "All topics"
+    },
+    {
+      "name": "progress",
+      "value": 1
+    }
+  ]
 }

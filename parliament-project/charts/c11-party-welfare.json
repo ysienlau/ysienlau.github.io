@@ -105,14 +105,8 @@
             "type": "nominal",
             "title": null,
             "scale": {
-              "domain": [
-                "MPs\u2019 questions",
-                "Party\u2019s voters (YouGov)"
-              ],
-              "range": [
-                "#006548",
-                "#3b4a7a"
-              ]
+              "domain": ["MPs\u2019 questions", "Party\u2019s voters (YouGov)"],
+              "range": ["#006548", "#a6611a"]
             },
             "legend": {
               "orient": "top",

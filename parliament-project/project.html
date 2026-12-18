@@ -377,25 +377,47 @@
     // Each chart: the id of its div, and the path to its Vega-Lite spec.
     const charts = [
       ["#chart-heatmap-mp-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
+      ["#chart-trends", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
       ["#chart-alignment", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-yougov-alignment.json"],
       ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
       ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"],
       ["#chart-welfare-parties", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c11-party-welfare.json"],
-      ["#chart-welfare-inside", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c13-welfare-inside.json"],
-      
-      // old mp questions trend line
-      ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
-      
-      ["#chart-parties-topics", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/party-topic.json"],
-      
-      ["#chart-qp-regression", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/q-p-regression.json"]
+      ["#chart-welfare-inside", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c13-welfare-inside.json"]
     ];
+
+    // Charts with smooth transitions: chart id -> [the control to watch, its "previous value" parameter]
+    const animated = {
+      "#chart-alignment":      ["view",  "prevView"],
+      "#chart-welfare-inside": ["topic", "prevTopic"]
+    };
 
     for (const [target, spec] of charts) {
       vegaEmbed(target, spec, { actions: false })
+        .then(result => {
+          if (animated[target]) animateParam(result.view, ...animated[target]);
+        })
         .catch(err => {
-          document.querySelector(target).textContent = "This chart could not load: " + err.message;
+          const el = document.querySelector(target);
+          if (el) el.textContent = "This chart could not load: " + err.message;
         });
+    }
+
+    // When a control changes, glide from the old view to the new one over half a second
+    function animateParam(view, param, prevParam, duration = 500) {
+      let shown = view.signal(param);
+      view.addSignalListener(param, (name, value) => {
+        const from = shown;
+        shown = value;
+        view.signal(prevParam, from).signal("progress", 0).run();
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;   // ease in and out
+          view.signal("progress", eased).run();
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
     }
 
     // Fill the undebated-petitions table from its CSV
@@ -415,7 +437,7 @@
           tbody.appendChild(tr);
         }
       });
-
   </script>
+
 </body>
 </html>

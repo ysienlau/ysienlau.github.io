@@ -89,7 +89,26 @@
         "color": {
           "field": "share",
           "type": "quantitative",
-          "legend": null,
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "title": "Share of that year's questions",
+            "format": ".0%",
+            "gradientLength": 260,
+            "titleFontWeight": 400,
+            "titleColor": "#5f6b65",
+            "labelColor": "#5f6b65",
+            "titleLimit": 400,
+            "gradientOpacity": {
+              "expr": "view == 'Share of questions' ? 1 : 0"
+            },
+            "labelOpacity": {
+              "expr": "view == 'Share of questions' ? 1 : 0"
+            },
+            "titleOpacity": {
+              "expr": "view == 'Share of questions' ? 1 : 0"
+            }
+          },
           "scale": {
             "type": "sqrt",
             "range": [
@@ -161,7 +180,33 @@
         "color": {
           "field": "vs_usual",
           "type": "quantitative",
-          "legend": null,
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "title": "Compared with the topic's usual level",
+            "values": [
+              -0.6,
+              -0.3,
+              0,
+              0.3,
+              0.6
+            ],
+            "labelExpr": "datum.value == 0 ? 'usual' : (datum.value > 0 ? '+' : '') + format(datum.value, '.0%') + (abs(datum.value) >= 0.6 ? ' or more' : '')",
+            "gradientLength": 260,
+            "titleFontWeight": 400,
+            "titleColor": "#5f6b65",
+            "labelColor": "#5f6b65",
+            "titleLimit": 400,
+            "gradientOpacity": {
+              "expr": "view == 'Compared with usual' ? 1 : 0"
+            },
+            "labelOpacity": {
+              "expr": "view == 'Compared with usual' ? 1 : 0"
+            },
+            "titleOpacity": {
+              "expr": "view == 'Compared with usual' ? 1 : 0"
+            }
+          },
           "scale": {
             "scheme": "brownbluegreen",
             "domain": [
@@ -193,27 +238,6 @@
           }
         ]
       }
-    },
-    {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 11.5,
-        "color": "#5f6b65",
-        "x": 0,
-        "y": {
-          "expr": "height + 10"
-        },
-        "text": {
-          "expr": "view == 'Share of questions' ? 'Darker green = a larger share of that year\u2019s questions (scale compressed so small topics stay visible)' : 'Green = more attention than the topic\u2019s usual level, brass = less (strongest colour at \u00b160% or more)'"
-        }
-      }
     }
   ],
   "resolve": {
@@ -239,8 +263,5 @@
       "stroke": null
     },
     "background": "#ffffff"
-  },
-  "padding": {
-    "bottom": 28
   }
 }
