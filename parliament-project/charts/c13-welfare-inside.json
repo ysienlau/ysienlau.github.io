@@ -3,8 +3,8 @@
   "title": {
     "text": "Within welfare: what MPs asked about, and what the public was concerned about",
     "subtitle": [
-      "Each pair of bars is one year: MPs' welfare questions (left) and the public's welfare concern in YouGov's tracker (right),",
-      "split into benefits, pensions, and family and childcare. Benefits sit at the bottom so their change is easy to compare."
+      "Each year: MPs' welfare questions (left bar) and the public's welfare concern in YouGov's tracker (right bar),",
+      "split into benefits (at the bottom), pensions, and family and childcare."
     ],
     "anchor": "start"
   },
@@ -19,6 +19,36 @@
     {
       "calculate": "indexof([\"Benefits\", \"Pensions and older people\", \"Family and childcare\"], datum.group)",
       "as": "order"
+    },
+    {
+      "calculate": "datum.who + '|' + datum.group",
+      "as": "key"
+    },
+    {
+      "calculate": "{\"Benefits\": \"Benefits\", \"Pensions and older people\": \"Pensions\", \"Family and childcare\": \"Family & childcare\"}[datum.group]",
+      "as": "short"
+    },
+    {
+      "stack": "share",
+      "groupby": [
+        "year",
+        "who"
+      ],
+      "sort": [
+        {
+          "field": "order",
+          "order": "ascending"
+        }
+      ],
+      "as": [
+        "y0",
+        "y1"
+      ],
+      "offset": "normalize"
+    },
+    {
+      "calculate": "(datum.y0 + datum.y1) / 2",
+      "as": "ymid"
     }
   ],
   "width": "container",
@@ -28,10 +58,15 @@
       "field": "year",
       "type": "ordinal",
       "title": null,
+      "scale": {
+        "paddingInner": 0.28,
+        "paddingOuter": 0.1
+      },
       "axis": {
         "labelAngle": 0,
-        "labelFontWeight": 600,
-        "labelPadding": 22
+        "labelFontWeight": 400,
+        "labelColor": "#5f6b65",
+        "labelPadding": 20
       }
     },
     "xOffset": {
@@ -42,32 +77,44 @@
         "Public"
       ],
       "scale": {
-        "paddingInner": 0.08
+        "paddingInner": 0.1
       }
     }
   },
   "layer": [
     {
       "mark": {
-        "type": "bar",
-        "stroke": "white",
-        "strokeWidth": 0.8
+        "type": "bar"
       },
       "encoding": {
         "y": {
-          "field": "share",
+          "field": "y0",
           "type": "quantitative",
-          "stack": "normalize",
           "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
           "axis": {
             "format": ".0%",
-            "tickCount": 5
+            "values": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ]
           }
+        },
+        "y2": {
+          "field": "y1"
         },
         "color": {
           "field": "group",
           "type": "nominal",
-          "title": null,
+          "legend": null,
           "scale": {
             "domain": [
               "Benefits",
@@ -75,19 +122,11 @@
               "Family and childcare"
             ],
             "range": [
-              "#3b4a7a",
-              "#8f9fc6",
-              "#d5dbe8"
+              "#8c4f14",
+              "#c98f4a",
+              "#ecd7b6"
             ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal"
           }
-        },
-        "order": {
-          "field": "order",
-          "type": "quantitative"
         },
         "tooltip": [
           {
@@ -118,15 +157,15 @@
       ],
       "mark": {
         "type": "text",
-        "baseline": "bottom",
-        "dy": -3,
-        "fontSize": 10,
-        "color": "white",
-        "fontWeight": 600
+        "baseline": "top",
+        "dy": 4,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "white"
       },
       "encoding": {
         "y": {
-          "field": "share",
+          "field": "y1",
           "type": "quantitative"
         },
         "text": {
@@ -136,17 +175,17 @@
       }
     },
     {
-      "mark": {
-        "type": "text",
-        "baseline": "top",
-        "fontSize": 9.5,
-        "color": "#5f6b65"
-      },
       "transform": [
         {
           "filter": "datum.group == 'Benefits'"
         }
       ],
+      "mark": {
+        "type": "text",
+        "baseline": "top",
+        "fontSize": 10,
+        "color": "#5f6b65"
+      },
       "encoding": {
         "y": {
           "value": 304
@@ -155,8 +194,35 @@
           "field": "who"
         }
       }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year == 2026 && datum.who == 'Public'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 16,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#3d4a44"
+      },
+      "encoding": {
+        "y": {
+          "field": "ymid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "short"
+        }
+      }
     }
   ],
+  "padding": {
+    "right": 110
+  },
   "config": {
     "font": "IBM Plex Sans, system-ui, sans-serif",
     "title": {
@@ -169,6 +235,9 @@
     },
     "axis": {
       "labelColor": "#5f6b65",
+      "titleColor": "#3d4a44",
+      "titleFontWeight": 400,
+      "titleFontSize": 11,
       "labelFontSize": 11,
       "domain": false,
       "ticks": false,
@@ -176,7 +245,8 @@
       "gridDash": [
         2,
         3
-      ]
+      ],
+      "labelPadding": 6
     },
     "axisX": {
       "grid": false
