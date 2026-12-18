@@ -374,70 +374,92 @@
   </footer>
   
   <script>
-    // Each chart: the id of its div, and the path to its Vega-Lite spec.
-    const charts = [
-      ["#chart-heatmap-mp-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
-      ["#chart-trends", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
-      ["#chart-alignment", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-yougov-alignment.json"],
-      ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
-      ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"],
-      ["#chart-welfare-parties", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c11-party-welfare.json"],
-      ["#chart-welfare-inside", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c13-welfare-inside.json"]
-    ];
+  // Each chart: the id of its div, and the path to its Vega-Lite spec.
+  const charts = [
+    ["#chart-heatmap-mp-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
+    ["#chart-trends", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
+    ["#chart-alignment", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-yougov-alignment.json"],
+    ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
+    ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"],
+    ["#chart-welfare-parties", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c11-party-welfare.json"],
+    ["#chart-welfare-inside", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c13-welfare-inside.json"]
+  ];
 
-    // Charts with smooth transitions: chart id -> [the control to watch, its "previous value" parameter]
-    const animated = {
-      "#chart-alignment":      ["view",  "prevView"],
-      "#chart-welfare-inside": ["topic", "prevTopic"]
-    };
+  // Charts with smooth transitions: chart id -> [the buttons' parameter, the drawn parameter, its "previous value" parameter]
+  const animated = {
+    "#chart-alignment":      ["pickView",  "view",  "prevView"],
+    "#chart-welfare-inside": ["pickTopic", "topic", "prevTopic"]
+  };
 
-    for (const [target, spec] of charts) {
-      vegaEmbed(target, spec, { actions: false })
-        .then(result => {
-          if (animated[target]) animateParam(result.view, ...animated[target]);
-        })
-        .catch(err => {
-          const el = document.querySelector(target);
-          if (el) el.textContent = "This chart could not load: " + err.message;
-        });
-    }
+  // Charts whose tickboxes fade things in and out: chart id -> [tickbox parameter, fade parameter] pairs
+  const faded = {
+    "#chart-social-welfare": [["showQ", "qOp"], ["showY", "yOp"], ["showEvents", "eOp"]]
+  };
 
-    // When a control changes, glide from the old view to the new one over half a second
-    function animateParam(view, param, prevParam, duration = 500) {
-      let shown = view.signal(param);
-      view.addSignalListener(param, (name, value) => {
-        const from = shown;
-        shown = value;
-        view.signal(prevParam, from).signal("progress", 0).run();
-        const start = performance.now();
-        function step(now) {
-          const t = Math.min(1, (now - start) / duration);
-          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;   // ease in and out
-          view.signal("progress", eased).run();
-          if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
+  // Draw every chart, then switch on its animation if it has one
+  for (const [target, spec] of charts) {
+    vegaEmbed(target, spec, { actions: false })
+      .then(result => {
+        if (animated[target]) animateParam(result.view, ...animated[target]);
+        if (faded[target]) faded[target].forEach(([box, fade]) => animateFade(result.view, box, fade));
+      })
+      .catch(err => {
+        const el = document.querySelector(target);
+        if (el) el.textContent = "This chart could not load: " + err.message;
       });
-    }
+  }
 
-    // Fill the undebated-petitions table from its CSV
-    vega.loader()
-      .load("https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c6-undebated-petitions.csv")
-      .then(text => {
-        const rows = vega.read(text, { type: "csv", parse: "auto" });
-        const tbody = document.querySelector("#undebated-table tbody");
-        for (const r of rows) {
-          const tr = document.createElement("tr");
-          const response = r.government_response ? String(r.government_response) : "No response published";
-          tr.innerHTML = `
-            <td><a href="${r.url}">${r.action}</a></td>
-            <td class="num">${Number(r.signature_count).toLocaleString("en-GB")}</td>
-            <td class="num">${r.year}</td>
-            <td class="note">${response}</td>`;
-          tbody.appendChild(tr);
-        }
-      });
-  </script>
+  // Shared easing: starts and ends gently
+  const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+  // When the buttons change, switch the chart and start the glide in one step, then animate over half a second
+  function animateParam(view, pickParam, param, prevParam, duration = 500) {
+    view.addSignalListener(pickParam, (name, value) => {
+      const from = view.signal(param);
+      if (value === from) return;
+      view.signal(prevParam, from).signal(param, value).signal("progress", 0).run();
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        view.signal("progress", ease(t)).run();
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // When a tickbox changes, fade its element in or out over 0.4 seconds
+  function animateFade(view, boxParam, fadeParam, duration = 400) {
+    view.addSignalListener(boxParam, (name, checked) => {
+      const from = view.signal(fadeParam), to = checked ? 1 : 0;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        view.signal(fadeParam, from + (to - from) * ease(t)).run();
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Fill the undebated-petitions table from its CSV
+  vega.loader()
+    .load("https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c6-undebated-petitions.csv")
+    .then(text => {
+      const rows = vega.read(text, { type: "csv", parse: "auto" });
+      const tbody = document.querySelector("#undebated-table tbody");
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        const response = r.government_response ? String(r.government_response) : "No response published";
+        tr.innerHTML = `
+          <td><a href="${r.url}">${r.action}</a></td>
+          <td class="num">${Number(r.signature_count).toLocaleString("en-GB")}</td>
+          <td class="num">${r.year}</td>
+          <td class="note">${response}</td>`;
+        tbody.appendChild(tr);
+      }
+    });
+</script>
 
 </body>
 </html>

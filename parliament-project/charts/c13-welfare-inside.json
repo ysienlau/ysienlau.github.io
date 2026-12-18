@@ -272,7 +272,7 @@
   },
   "params": [
     {
-      "name": "topic",
+      "name": "pickTopic",
       "value": "All topics",
       "bind": {
         "input": "radio",
@@ -284,6 +284,10 @@
         ],
         "name": "Show: "
       }
+    },
+    {
+      "name": "topic",
+      "value": "All topics"
     },
     {
       "name": "prevTopic",

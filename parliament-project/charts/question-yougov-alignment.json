@@ -13,8 +13,8 @@
   },
   "params": [
     {
-      "name": "view",
-      "value": "Relative to other topics",
+      "name": "pickView",
+      "value": "Relative to within topic average",
       "bind": {
         "input": "radio",
         "options": [
@@ -23,6 +23,18 @@
         ],
         "name": "View: "
       }
+    },
+    {
+      "name": "view",
+      "value": "Relative to within topic average"
+    },
+    {
+      "name": "prevView",
+      "value": "Relative to within topic average"
+    },
+    {
+      "name": "progress",
+      "value": 1
     }
   ],
   "transform": [
@@ -59,11 +71,11 @@
       ]
     },
     {
-      "calculate": "view == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q",
+      "calculate": "(1 - progress) * (prevView == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q) + progress * (view == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q)",
       "as": "x"
     },
     {
-      "calculate": "view == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p",
+      "calculate": "(1 - progress) * (prevView == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p) + progress * (view == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p)",
       "as": "y"
     },
     {
@@ -203,7 +215,7 @@
           3
         ],
         "opacity": {
-          "expr": "view == 'Relative to other topics' ? 0 : 1"
+          "expr": "(view != 'Relative to other topics' ? progress : 0) + (prevView != 'Relative to other topics' ? 1 - progress : 0)"
         }
       },
       "encoding": {
@@ -229,7 +241,7 @@
           3
         ],
         "opacity": {
-          "expr": "view == 'Relative to other topics' ? 0 : 1"
+          "expr": "(view != 'Relative to other topics' ? progress : 0) + (prevView != 'Relative to other topics' ? 1 - progress : 0)"
         }
       },
       "encoding": {
