@@ -99,6 +99,7 @@
       background: var(--brass);
       margin-bottom: 0.6rem;
     }
+    h3 { font-family: var(--heading); font-weight: 600; font-size: 1.3rem; margin: 2rem 0 0.5rem; }
 
     .standfirst {
     font-size: 1.1rem;
@@ -125,7 +126,7 @@
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
     }
-    .chart .vis { width: 100%; min-width: 280px; }   /* needed because the specs use "width": "container" */
+    .chart .vis { width: 100%; min-width: 280px; overflow-x: auto; }
     .chart figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
 
     footer {
@@ -154,6 +155,28 @@
     .chart-pair .vis { width: 100%; min-width: 0; overflow-x: auto; }
     .chart-pair figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
 
+    /* Control bar above a chart: filters left, toggles right; stacks on phones */
+    .chart-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .controls-left, .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+    .chart-controls .vega-bind label { display: flex; align-items: center; gap: 0.5rem; }
+    .chart-controls .vega-bind-name { white-space: nowrap; }
+    .chart-controls select {
+      font: inherit; color: var(--ink);
+      padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: #fff;
+    }
+    .chart-controls input[type="range"],
+    .chart-controls input[type="checkbox"] { accent-color: var(--green); }
+
     /* Table */ 
     .table-figure { width: min(100% - 1.5rem, var(--chart-width)); margin: 0 auto 2rem; }
     .table-title { font-family: var(--body); font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; }
@@ -164,7 +187,42 @@
     #undebated-table .num { text-align: right; white-space: nowrap; }
     #undebated-table .note { color: var(--muted); max-width: 30rem; }
     .table-figure figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+    .table-details { width: min(100% - 1.5rem, var(--chart-width)); margin: 0 auto 2rem; }
+    .table-details summary {
+      cursor: pointer; font-weight: 600; color: var(--green);
+      padding: 0.5rem 0; list-style-position: inside;
+    }
+    .table-details summary:hover { color: var(--brass); }
+    .table-details[open] summary { margin-bottom: 0.5rem; }
 
+    .data-note { font-size: 0.85rem; color: var(--muted); }
+
+    /* Controls under every chart: same look as the petitions chart */
+    .vega-bindings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 2rem;
+      margin-top: 0.75rem;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .vega-bind { display: flex; align-items: center; }
+    .vega-bind label { display: flex; align-items: center; gap: 0.5rem; }
+    .vega-bind-name { white-space: nowrap; margin-right: 0.5rem; }
+    .vega-bindings select {
+      font: inherit;
+      color: var(--ink);
+      padding: 0.3rem 0.5rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .vega-bindings input[type="range"],
+    .vega-bindings input[type="checkbox"],
+    .vega-bindings input[type="radio"] { accent-color: var(--green); }
+    .vega-bind-radio label { margin-right: 1rem; }
 
   </style>
 </head>
@@ -197,19 +255,11 @@
       Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
   </section>
 
-  <div class="chart-pair">
-    <figure class="panel">
-      <div class="vis" id="chart-heatmap-usual"></div>
+  <figure class="chart">
+    <div class="vis" id="chart-heatmap-mp-questions"></div>
       <figcaption>Darker green means a larger share of that year's questions. The colour scale is non-linear,
         so differences between smaller topics stay visible.</figcaption>
-      </figure>
-
-    <figure class="panel">
-      <div class="vis" id="chart-heatmap-share"></div>
-      <figcaption>Each topic compared with its own 2019-2026 average: green means more attention than usual,
-        brass means less.</figcaption>
-      </figure>
-    </div>
+    </figure>
 
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
@@ -231,38 +281,66 @@
     <figcaption class="placeholder">[Your caption: what to look for in the chart.]</figcaption>
   </figure>
 
-
-
-  <section id="questions-petitions">
-    <h2>Public Sentiment: Petitions</h2>
-    <p class="placeholder">Petition data
-      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c4-questions-vs-petitions.csv">questions-vs-petitions.csv</a>.
-      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
-  </section>
+  <section id="petitions">
+  <h2>How does Parliament respond when the public petitions?</h2>
+  <p class="placeholder">[Your text: the response and debate thresholds, and what the chart shows.]</p>
+  <p class="data-note">
+    Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c5-petition-responsiveness.csv">petition-responsiveness.csv</a>,
+    from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
+  </p>
+</section>
 
   <figure class="chart">
     <div class="vis" id="chart-petitions-responses"></div>
-    <figcaption>Hover for details and click a dot to open the petition url.</figcaption>
+    <div class="chart-controls">
+      <div class="controls-left" id="resp-filters"></div>
+      <div class="controls-right" id="resp-toggles"></div>
+    </div>
+    <figcaption class="placeholder">[Your caption, e.g. how many petitions, and how many still awaiting a response.]</figcaption>
   </figure>
 
-  <figure class="chart">
-    <div class="vis" id="chart-parties-topics"></div>
-    <figcaption>Heatmap.</figcaption>
-  </figure>
+  <details class="table-details">
+    <summary>See the 10 largest petitions over 100,000 signatures that were not debated</summary>
+    <figure class="table-figure">
+      <h3 class="table-title">The largest petitions over 100,000 signatures that were not debated</h3>
+      <div class="table-scroll">
+        <table id="undebated-table">
+          <thead><tr><th>Petition</th><th>Signatures</th><th>Year</th><th>Government response (summary)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <figcaption class="placeholder">[Your caption: no petition debate held or scheduled as of 15 December 2026.]</figcaption>
+    </figure>
+  </details>
 
-  <figure class="chart">
-    <div class="vis" id="chart-qp-regression"></div>
-  </figure>
-
-  <section id="deepdive">
-    <h2>Deep Dive: Social Welfare</h2>
-    <p class="placeholder"></p>
+  <section id="welfare">
+    <h2>Social Welfare: did MPs keep pace with public concern?</h2>
+    <p class="placeholder">[Your text: why welfare, the 2025-26 policy changes, and the main finding.]</p>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
+      Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
+    </p>
   </section>
 
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
-    <figcaption>Heatmap.</figcaption>
+    <figcaption class="placeholder">[Your caption: what to look for in 2025-26.]</figcaption>
   </figure>
+
+  <section id="welfare-parties">
+    <h3>Which parties' MPs followed their voters?</h3>
+    <p class="placeholder">[Your text: each party's MPs against their own voters.]</p>
+  </section>
+
+  <figure class="chart">
+    <div class="vis" id="chart-welfare-parties"></div>
+    <figcaption class="placeholder">[Your caption.]</figcaption>
+  </figure>
+
+  <section id="welfare-inside">
+    <h3>What within welfare?</h3>
+    <p class="placeholder">[Your text: what MPs focused on within welfare, against what the public was concerned about.]</p>
+  </section>
 
   <section id="data">
     <h2>Data</h2>
@@ -293,12 +371,17 @@
   <script>
     // Each chart: the id of its div, and the path to its Vega-Lite spec.
     const charts = [
-      ["#chart-heatmap-usual", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
-      ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
-      ["#chart-questions-petitions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c4-questions-petitions.json"],
+      ["#chart-heatmap-mp-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
+      ["#chart-alignment", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-yougov-alignment.json"],
       ["#chart-petitions-responses", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json"],
-      ["#chart-parties-topics", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/party-topic.json"],
       ["#chart-social-welfare", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/social-welfare.json"],
+      ["#chart-welfare-parties", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c11-party-welfare.json"],
+
+      // old mp questions trend line
+      ["#chart-trends",  "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
+      
+      ["#chart-parties-topics", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/party-topic.json"],
+      
       ["#chart-qp-regression", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/q-p-regression.json"]
     ];
 

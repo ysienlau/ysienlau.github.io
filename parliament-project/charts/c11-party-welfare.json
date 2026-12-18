@@ -1,0 +1,183 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Welfare: each party's MPs against their own voters",
+    "subtitle": [
+      "Welfare's share of each party's written questions, and how often that party's supporters name welfare-related",
+      "issues (YouGov), each compared with its own 2019-2026 average. YouGov has no breakdown for other parties."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c11-party-welfare.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.vs_usual - 1",
+      "as": "pct"
+    },
+    {
+      "calculate": "datum.source == 'MPs\\' questions' ? 'MPs\\u2019 questions' : 'Party\\u2019s voters (YouGov)'",
+      "as": "series"
+    }
+  ],
+  "facet": {
+    "column": {
+      "field": "party",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Conservative",
+        "Labour",
+        "Liberal Democrat"
+      ],
+      "header": {
+        "labelFontSize": 13,
+        "labelFontWeight": 600,
+        "labelColor": "#14231c",
+        "labelAnchor": "start",
+        "labelPadding": 8
+      }
+    }
+  },
+  "spec": {
+    "width": 210,
+    "height": 220,
+    "layer": [
+      {
+        "data": {
+          "values": [
+            {
+              "z": 0
+            }
+          ]
+        },
+        "mark": {
+          "type": "rule",
+          "color": "#9aa39e",
+          "strokeDash": [
+            2,
+            3
+          ]
+        },
+        "encoding": {
+          "y": {
+            "field": "z",
+            "type": "quantitative"
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "point": {
+            "filled": true,
+            "size": 30
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "values": [
+                2019,
+                2022,
+                2026
+              ]
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "+.0%",
+              "tickCount": 5,
+              "labelExpr": "datum.value == 0 ? 'usual' : format(datum.value, '+.0%')"
+            }
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "MPs\u2019 questions",
+                "Party\u2019s voters (YouGov)"
+              ],
+              "range": [
+                "#006548",
+                "#3b4a7a"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "direction": "horizontal"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "party",
+              "title": "Party"
+            },
+            {
+              "field": "series",
+              "title": "Series"
+            },
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "title": "Compared with usual",
+              "format": "+.0%"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "resolve": {
+    "scale": {
+      "y": "shared"
+    }
+  },
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5f6b65",
+      "labelFontSize": 11,
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e9ecea",
+      "gridDash": [
+        2,
+        3
+      ]
+    },
+    "axisX": {
+      "grid": false
+    },
+    "legend": {
+      "labelColor": "#3d4a44",
+      "labelFontSize": 12
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  }
+}
