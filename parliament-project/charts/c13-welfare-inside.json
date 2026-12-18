@@ -1,0 +1,193 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Within welfare: what MPs asked about, and what the public was concerned about",
+    "subtitle": [
+      "Each pair of bars is one year: MPs' welfare questions (left) and the public's welfare concern in YouGov's tracker (right),",
+      "split into benefits, pensions, and family and childcare. Benefits sit at the bottom so their change is easy to compare."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c13-welfare-inside.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.source == 'MPs\\' questions' ? 'MPs' : 'Public'",
+      "as": "who"
+    },
+    {
+      "calculate": "indexof([\"Benefits\", \"Pensions and older people\", \"Family and childcare\"], datum.group)",
+      "as": "order"
+    }
+  ],
+  "width": "container",
+  "height": 300,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "labelFontWeight": 600,
+        "labelPadding": 22
+      }
+    },
+    "xOffset": {
+      "field": "who",
+      "type": "nominal",
+      "sort": [
+        "MPs",
+        "Public"
+      ],
+      "scale": {
+        "paddingInner": 0.08
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "stack": "normalize",
+          "title": null,
+          "axis": {
+            "format": ".0%",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Benefits",
+              "Pensions and older people",
+              "Family and childcare"
+            ],
+            "range": [
+              "#3b4a7a",
+              "#8f9fc6",
+              "#d5dbe8"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "order": {
+          "field": "order",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "source",
+            "title": "Source"
+          },
+          {
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "share",
+            "title": "Share of welfare attention",
+            "format": ".0%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.group == 'Benefits'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -3,
+        "fontSize": 10,
+        "color": "white",
+        "fontWeight": 600
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "share",
+          "format": ".0%"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "baseline": "top",
+        "fontSize": 9.5,
+        "color": "#5f6b65"
+      },
+      "transform": [
+        {
+          "filter": "datum.group == 'Benefits'"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "value": 304
+        },
+        "text": {
+          "field": "who"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "IBM Plex Sans, system-ui, sans-serif",
+    "title": {
+      "fontSize": 16,
+      "fontWeight": 600,
+      "color": "#14231c",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#5f6b65",
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5f6b65",
+      "labelFontSize": 11,
+      "domain": false,
+      "ticks": false,
+      "gridColor": "#e9ecea",
+      "gridDash": [
+        2,
+        3
+      ]
+    },
+    "axisX": {
+      "grid": false
+    },
+    "legend": {
+      "labelColor": "#3d4a44",
+      "labelFontSize": 12
+    },
+    "view": {
+      "stroke": null
+    },
+    "background": "#ffffff"
+  }
+}
