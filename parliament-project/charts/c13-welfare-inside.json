@@ -51,12 +51,16 @@
       "as": "ymid"
     },
     {
-      "calculate": "(1 - progress) * (prevTopic == 'All topics' ? datum.y0 : (datum.group == prevTopic ? 0 : datum.ymid)) + progress * (topic == 'All topics' ? datum.y0 : (datum.group == topic ? 0 : datum.ymid))",
+      "calculate": "(1 - progress) * (prevTopic == 'All topics' || datum.group != prevTopic ? datum.y0 : 0) + progress * (topic == 'All topics' || datum.group != topic ? datum.y0 : 0)",
       "as": "y0d"
     },
     {
-      "calculate": "(1 - progress) * (prevTopic == 'All topics' ? datum.y1 : (datum.group == prevTopic ? datum.share : datum.ymid)) + progress * (topic == 'All topics' ? datum.y1 : (datum.group == topic ? datum.share : datum.ymid))",
+      "calculate": "(1 - progress) * (prevTopic == 'All topics' || datum.group != prevTopic ? datum.y1 : datum.share) + progress * (topic == 'All topics' || datum.group != topic ? datum.y1 : datum.share)",
       "as": "y1d"
+    },
+    {
+      "calculate": "(1 - progress) * (prevTopic == 'All topics' || datum.group == prevTopic ? 1 : 0) + progress * (topic == 'All topics' || datum.group == topic ? 1 : 0)",
+      "as": "opd"
     },
     {
       "calculate": "(datum.y0d + datum.y1d) / 2",
@@ -160,29 +164,11 @@
           }
         ],
         "opacity": {
-          "condition": {
-            "param": "hoverSeg",
-            "empty": true,
-            "value": 1
-          },
-          "value": 0.55
+          "field": "opd",
+          "type": "quantitative",
+          "scale": null
         }
-      },
-      "params": [
-        {
-          "name": "hoverSeg",
-          "select": {
-            "type": "point",
-            "fields": [
-              "year",
-              "who",
-              "group"
-            ],
-            "on": "pointerover",
-            "clear": "pointerout"
-          }
-        }
-      ]
+      }
     },
     {
       "transform": [
@@ -208,7 +194,7 @@
     {
       "transform": [
         {
-          "filter": "datum.year == 2026 && datum.who == 'Public' && (topic == 'All topics' || datum.group == topic)"
+          "filter": "datum.year == 2026 && datum.who == 'Public'"
         }
       ],
       "mark": {
@@ -226,6 +212,11 @@
         },
         "text": {
           "field": "short"
+        },
+        "opacity": {
+          "field": "opd",
+          "type": "quantitative",
+          "scale": null
         }
       }
     }
