@@ -101,6 +101,18 @@
     }
     h3 { font-family: var(--heading); font-weight: 600; font-size: 1.3rem; margin: 2rem 0 0.5rem; }
 
+    .hero { margin: 1rem auto 0; text-align: center; }
+    .hero img {
+      display: block;
+      margin: 0 auto;
+      max-width: min(100% - 1.5rem, 56rem);   /* never wider than your charts */
+      max-height: 340px;                       /* keeps it a modest banner */
+      width: auto;
+      height: auto;                            /* scales proportionally: no cropping */
+      border-radius: 4px;
+    }
+    .hero figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
+
     .standfirst {
     font-size: 1.1rem;
     color: #3d4a44;
@@ -240,7 +252,7 @@
   <header>
     <h1>What policy issues do MPs raise, and how closely does this track public concern?</h1>
     <figure class="hero">
-      <img src="images/commons-chamber.jpg"
+      <img src="commons-chamber.jpg"
           alt="Looking up the carpeted steps between rows of green leather benches in the House of Commons chamber">
       <figcaption>Photo: © HOUSE OF COMMONS / UK Parliament [<a href="https://www.flickr.com/photos/uk_parliament/54070259992/in/album-72177720321270453">flickr</a>] used under the <a href="https://www.parliament.uk/site-information/copyright-parliament/">Parliamentary photographic images licence</a>.</figcaption>
     </figure>
