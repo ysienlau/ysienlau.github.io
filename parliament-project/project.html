@@ -262,13 +262,25 @@
           alt="An empty green leather chair beside a wooden writing desk with a lamp, in a panelled room in the Palace of Westminster">
       <figcaption>Photo: © HOUSE OF COMMONS / UK Parliament [<a href="https://www.flickr.com/photos/uk_parliament/54071390223/in/album-72177720321270453/">flickr</a>] used under the <a href="https://www.parliament.uk/site-information/copyright-parliament/">Parliamentary photographic images licence</a>.</figcaption>
     </figure>
-    <p class="standfirst placeholder">[Standfirst: one or two sentences summarising the project and its main finding.]</p>
+    <p class="standfirst placeholder"> [placeholder]</p>
     
   </header>
 
   <section id="aims">
     <h2>Aims</h2>
-    <p class="placeholder">[What question you are asking, why it matters for policy, and why 2019 onwards.]</p>
+    <p>Citizen engagement is foundational to democracy (<a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>), and MP responsiveness (the extent to which MPs’ attention aligns with public concerns) is crucial for increasing political engagement and trust.</p>
+    <p>While MP questions have increased over the past decade (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>), the share of people with little or no trust in MPs has increased significantly (from 54% in 2014 to 76% in 2024) (British Election Study, cited in <a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>).
+      Some have argued that MP responsiveness to citizen concerns has become weaker, leading to democratic distrust (<a href= "https://demos.co.uk/research/upgrading-democracy-a-new-deal-to-repair-the-broken-relationship-between-citizen-and-state/">Curtis, 2025</a>). Demos describes how the current MP model “is optimised for polarisation, not representation”, 
+      due to the inadequate representation of constituents and concerns that MPs predominantly hear from “the most extreme cases” (<a href="https://demos.co.uk/research/a-two-way-street-the-decline-of-the-mp-constituent-relationship-and-how-to-fix-it/">Bush et al, 2025</a>).</p>
+      
+    <p>With this background in mind, this project uses <strong>python (pandas and classification machine learning models)</strong> and <strong>Vega-Lite</strong> to explore UK MPs’ written questions from 2019-2026, and how closely these track public concerns, with a more focused case study on social welfare. Data is sourced through <strong>Written Questions and Petitions API</strong>, and <strong>public opinion data from YouGov</strong>.</p>
+    
+    <h3>Research Questions</h3>
+      <ul>
+        <li>How closely do MPs’ written questions track public concerns?</li>
+        <li>Why has MP attention deviated from public attention on social welfare?</li>
+      </ul>
+
   </section>
   
   <section id="what-mps-ask">
@@ -301,7 +313,7 @@
 
   <figure class="chart">
     <div class="vis" id="chart-alignment"></div>
-    <figcaption class="placeholder">[Your caption: what to look for in the chart.]</figcaption>
+    <figcaption class="placeholder">to add</figcaption>
   </figure>
 
   <details class="table-details">
@@ -313,13 +325,13 @@
           <tbody></tbody>
         </table>
       </div>
-      <figcaption class="placeholder">[Your caption: what the numbers are, and that they show timing, not influence.]</figcaption>
+      <figcaption class="placeholder">What the numbers are - they show timing, not influence.</figcaption>
     </figure>
   </details>
 
   <section id="petitions">
   <h2>How does Parliament respond when the public petitions?</h2>
-  <p class="placeholder">[Your text: the response and debate thresholds, and what the chart shows.]</p>
+  <p class="placeholder">to add</p>
   <p class="data-note">
     Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c5-petition-responsiveness.csv">petition-responsiveness.csv</a>,
     from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
@@ -332,7 +344,7 @@
       <div class="controls-left" id="resp-filters"></div>
       <div class="controls-right" id="resp-toggles"></div>
     </div>
-    <figcaption class="placeholder">[Your caption, e.g. how many petitions, and how many still awaiting a response.]</figcaption>
+    <figcaption class="placeholder"> to add - e.g., how many petitions, and how many still awaiting a response.</figcaption>
   </figure>
 
   <details class="table-details">
@@ -345,13 +357,13 @@
           <tbody></tbody>
         </table>
       </div>
-      <figcaption class="placeholder">[Your caption: no petition debate held or scheduled as of 15 December 2026.]</figcaption>
+      <figcaption class="placeholder">to add: no petition debate held or scheduled as of 15 December 2026.</figcaption>
     </figure>
   </details>
 
   <section id="welfare">
     <h2>Social Welfare: did MPs keep pace with public concern?</h2>
-    <p class="placeholder">[Your text: why welfare, the 2025-26 policy changes, and the main finding.]</p>
+    <p class="placeholder">to add (why welfare, the 2025-26 policy changes)</p>
     <p class="data-note">
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
       Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
@@ -360,7 +372,7 @@
 
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
-    <figcaption class="placeholder">[Your caption: what to look for in 2025-26.]</figcaption>
+    <figcaption class="placeholder">to add</figcaption>
   </figure>
 
   <section id="welfare-parties">
@@ -370,32 +382,84 @@
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-parties"></div>
-    <figcaption class="placeholder">[Your caption.]</figcaption>
+    <figcaption class="placeholder">to add</figcaption>
   </figure>
 
   <section id="welfare-inside">
     <h3>What within welfare?</h3>
-    <p class="placeholder">[Your text: what MPs focused on within welfare, against what the public was concerned about.]</p>
+    <p class="placeholder">to add</p>
   </section>
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-inside"></div>
-    <figcaption class="placeholder">[Your caption.]</figcaption>
+    <figcaption class="placeholder">to add</figcaption>
   </figure>
-
-  <section id="data">
-    <h2>Data</h2>
-    <p class="placeholder">[Sources (Written Questions API, public-concern source), how you accessed them, how to re-run the scripts.]</p>
-  </section>
-
-  <section id="tools">
-    <h2>Tools and challenges</h2>
-    <p class="placeholder">[Cleaning, the CAP hand-labelling and classifier, accuracy, and the problems you solved along the way.]</p>
-  </section>
 
   <section id="conclusions">
     <h2>Conclusions</h2>
-    <p class="placeholder">[What you found, its limits, and what further work it suggests.]</p>
+    <p class="placeholder">To add</p>
+  </section>
+
+  <section id="data">
+    <h2>Data</h2>
+    <ul>
+      <li>445,000 House of Commons written questions from the Written Questions API (January 2019 to mid-December 2026)</li>
+      <li>25,000 published petitions from the Petitions API (opened from 2019 onwards, downloaded on 15 December 2026)</li>
+      <li>YouGov’s weekly issues tracker (online panel weighted to be representative of British adults), downloaded as an excel file directly from <a href="https://yougov.com/en-gb/trackers/the-most-important-issues-facing-the-country">YouGov</a> covering weeks up to December 14.</li>
+    </ul>
+    <p>Notebooks for API download replication:</p>
+     <ul>
+      <li><a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/notebooks/parl-api.ipynb">Written Questions API download</a></li>
+      <li><a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/notebooks/petitions-api.ipynb">Petitions API download</a></li>
+    </ul>
+    
+    <p>The dataset for MP questions excludes oral questions – as oral questions are  selected randomly based on a ballot, 
+      written questions are viewed as a way of measuring parliamentary scrutiny and MPs’ priorities (<a href="https://committees.parliament.uk/publications/54991/documents/304964/default/">House of Commons Procedure Committee</a>). 
+    </p>
+  </section>
+
+   <section id="tools">
+    <h2>Tools & Challenges</h2>
+    <h3>Machine Learning: Questions and Petitions data</h3>
+      <p>After removing duplicates (rows with the same ids) and dropping empty months (when Parliament was on recess),topic classification was conducted using a bag of words model and embeddings. 
+        To train the model, I hand-coded 277 question headings (which covered around 41,500 questions), 150 full questions, and 150 petitions, based on the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> master codebook of 21 topics.</p>
+      <p>To test the model, I hand-coded 47 question headings (covering around 5,099 questions), and 50 randomly selected petitions.</p>
+
+      <p>Results for bag of words and embeddings:</p>
+      
+      <figure class="table-figure">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Questions<br><small>(5,099 test questions)</small></th>
+                <th class="num">Petitions<br><small>(50 test petitions)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td>Bag of words (chosen)</td>
+                <td class="num">0.81</td>
+                <td class="num">0.70</td>
+              </tr>
+              <tr>
+                <td>Embeddings (all-MiniLM-L6-v2)</td>
+                <td class="num">0.79</td>
+                <td class="num">0.72</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+      <p>The bag of words model was selected as I prioritised accuracy in classifications for MP questions (as the central focus of the project), and as this provided easier replicability</p>
+  
+    <h3>Challenges</h3>
+    <p>I had initially hoped to focus on petitions data as the primary dataset for public concern.
+      However, the model's accuracy was relatively low, and on a closer analysis of individual petitions, I found that many were incorrectly coded as "health" (as the underlying data for the model was predominantly health-focused, so the model classified rows that had less certainty as health by default).
+      As such, I pivoted to using YouGov data as the primary data source for public concern, using the topic counts for petitions data as a robustness measure. After running the model, I also reviewed all health petitions with over 10,000 signatures (464). The initial draft of this review was AI assisted, but I reviewed each one manually - this led to 235 being moved out of Health.</p>
+    <p>There was also a category mismatch between YouGov and the CAP categories, so when introducing the public concern data I narrowed the scope to those specific topics to ensure that the datasets were comparable. This was not so much of an issue as the data for the social welfare deep dive mapped neatly to the CAP categories.</p>
   </section>
 
   <footer>
