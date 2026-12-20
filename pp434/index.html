@@ -35,6 +35,7 @@
             <li><a href="#challenge-6">Challenge 6</a></li>
             <li><a href="#challenge-7">Challenge 7</a></li>
             <li><a href="#challenge-8">Challenge 8</a></li>
+            <li><a href="#challenge-9">Challenge 9</a></li>
             </ul>
     </nav>
     <h1 class="big" style="margin-bottom: 0px;">
@@ -220,6 +221,22 @@
         <figure id="Location13"></figure>       
     </section>
 
+    <section>
+    <div class="chart-description">
+        <h2 id="challenge-9">Challenge 9: Interactivity</h2>
+        <h3>Chart 1: UK Petitions and Questions</h3>
+        <p>Use the dropdown to select topics. Questions and Petitions were coded using bag of words model (accuracy was 0.81 for Questions and 0.70 for Petitions using test set)</p>
+        <figure id="Location14"></figure>
+    </div>
+    </section>
+
+    <section>
+    <div class="chart-description">
+        <h3>Chart 2: Petitions and Government responsiveness</h3>
+        <p>Use the dropdown to select topics, you can click through to the specific petition by clicking a petition dot</p>
+        <figure id="Location15"></figure>
+    </div>
+    </section>
 
 <footer class="site-footer">
   <a href="https://www.linkedin.com/in/ysien-lau">LinkedIn</a>
@@ -355,7 +372,13 @@
 
         vegaEmbed('#Location13', figure_13_spec);
 
+        let figure_14_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c4-questions-petitions.json"
 
+        vegaEmbed('#Location14', figure_14_spec)
+
+        let figure_15_spec ="https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json";
+
+        vegaEmbed('#Location15', figure_15_spec)
 
     </script>
 
