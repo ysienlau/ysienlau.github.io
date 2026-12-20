@@ -36,6 +36,7 @@
             <li><a href="#challenge-7">Challenge 7</a></li>
             <li><a href="#challenge-8">Challenge 8</a></li>
             <li><a href="#challenge-9">Challenge 9</a></li>
+            <li><a href="#challenge-10">Challenge 10</a></li>
             </ul>
     </nav>
     <h1 class="big" style="margin-bottom: 0px;">
@@ -238,6 +239,23 @@
     </div>
     </section>
 
+    <section>
+    <div class="chart-description"></div>
+        <h2 id="challenge-10">Challenge 10: Advanced Analysis and Machine Learning</h2>
+        <h3>Chart 1: Advanced Analytics Chart (Heatmap)</h3>
+        <p>Questions were coded using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project codebook</a></p>
+        <figure id="Location16"></figure>
+    </div>
+    </section>
+
+    <section>
+        <h3>Chart 2: Machine Learning (KMeans Clustering and PCA)</h3>
+        <figure>
+            <img src="week11/cc10_mp_clusters.png">
+        </figure>
+        <p><a href="https://colab.research.google.com/drive/1U_WEItqmYYWuD7NQtszyWb6ST-0Tgrsi?usp=sharing">Google Colab Notebook</a></p>
+    </section>
+
 <footer class="site-footer">
   <a href="https://www.linkedin.com/in/ysien-lau">LinkedIn</a>
   <a href="https://github.com/ysienlau/ysienlau.github.io">GitHub</a>
@@ -379,6 +397,10 @@
         let figure_15_spec ="https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/petition-responses.json";
 
         vegaEmbed('#Location15', figure_15_spec)
+
+        let figure_16_spec ="https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/party-topic.json";
+
+        vegaEmbed('#Location16', figure_16_spec)
 
     </script>
 
