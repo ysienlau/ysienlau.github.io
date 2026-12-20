@@ -206,10 +206,18 @@
     <section>
     <div class="chart-description">
         <h2 id="challenge-8">Challenge 8: Big Data</h2>
-        <h3>Chart 1 - Map showing regional sausage roll prices across the UK from 2022 to 2026</h3>
-        <p>findings</p>
+        <p>I focused on the 2025 median prices per item, region, and paired them with the <a href="https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/bulletins/regionalgrossdisposablehouseholdincomegdhi/1997to2024">ONS regional income dataset</a>, to compare price gaps in menu items between lower- and higher-income regions (threshold was the UK average of £25,965). 
+            I added a tickbox to chart 1 to include or exclude London.</p>
+        <h3>Chart 1: Which Menu Prices Follow Local Income?</h3>
         </div>
         <figure id="Location12"></figure>       
+    </section>
+
+    <section>
+    <div class="chart-description">
+        <h3>Chart 2: Sausage Roll vs Flat White, by Region</h3>
+        </div>
+        <figure id="Location13"></figure>       
     </section>
 
 
@@ -339,13 +347,14 @@
 
         vegaEmbed('#Location11', figure_11_spec)
 
-        let figure_12_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week8/sausage_map_slider.json";
+        let figure_12_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week9/menu_income_sensitivity.json";
 
         vegaEmbed('#Location12', figure_12_spec);
 
-        let figure_13_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week8/sausage_map_slider.json";
+        let figure_13_spec = "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/pp434/week9/sausage_vs_flatwhite.json";
 
         vegaEmbed('#Location13', figure_13_spec);
+
 
 
     </script>
