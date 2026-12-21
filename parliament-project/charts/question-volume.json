@@ -1,338 +1,156 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Do MPs' questions track what the public is concerned about?",
+    "text": "MPs asked almost twice as many written questions after 2024",
     "subtitle": [
-      "Each dot is one policy topic in one year, 2019-2026, on the 11 topics YouGov's issues tracker covers:",
-      "how far its share of MPs' questions and of public mentions sat above or below that topic's usual level."
+      "Commons written questions tabled each year, 2019-2026. 2026 runs to mid-December."
     ],
     "anchor": "start"
   },
   "data": {
-    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c12-questions-vs-yougov.csv"
+    "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c2-topics-by-year.csv"
   },
   "transform": [
     {
-      "calculate": "datum.source == 'YouGov' ? 'petitions' : 'questions'",
-      "as": "src"
-    },
-    {
-      "pivot": "src",
-      "value": "share",
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "questions",
+          "as": "total"
+        }
+      ],
       "groupby": [
-        "topic_name",
         "year"
       ]
     },
     {
-      "filter": "isValid(datum.questions) && isValid(datum.petitions)"
-    },
-    {
-      "joinaggregate": [
-        {
-          "op": "mean",
-          "field": "questions",
-          "as": "mean_q"
-        },
-        {
-          "op": "mean",
-          "field": "petitions",
-          "as": "mean_p"
-        }
-      ],
-      "groupby": [
-        "topic_name"
-      ]
-    },
-    {
-      "calculate": "datum.questions - datum.mean_q",
-      "as": "x"
-    },
-    {
-      "calculate": "datum.petitions - datum.mean_p",
-      "as": "y"
-    },
-    {
-      "calculate": "datum.questions - datum.mean_q",
-      "as": "q_change"
-    },
-    {
-      "calculate": "datum.petitions - datum.mean_p",
-      "as": "p_change"
-    },
-    {
-      "calculate": "datum.topic_name == 'Social Welfare' ? 'Social Welfare' : 'Other topics'",
-      "as": "highlight"
+      "calculate": "toString(datum.year)",
+      "as": "yr"
     }
   ],
   "width": "container",
-  "height": 340,
+  "height": 180,
+  "encoding": {
+    "x": {
+      "field": "yr",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "total",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "format": "~s",
+        "tickCount": 4
+      }
+    }
+  },
   "layer": [
     {
+      "data": {
+        "values": [
+          {
+            "yr": "2024",
+            "label": "July 2024 election"
+          }
+        ]
+      },
       "mark": {
-        "type": "point",
-        "filled": true,
-        "opacity": 0.8,
-        "stroke": "white",
-        "strokeWidth": 0.6
+        "type": "rule",
+        "color": "#c9cfcb",
+        "strokeDash": [
+          3,
+          3
+        ]
       },
       "encoding": {
         "x": {
-          "field": "x",
-          "type": "quantitative",
-          "title": null,
-          "axis": {
-            "labelExpr": "false ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
-            "tickCount": 6
-          }
+          "field": "yr",
+          "type": "ordinal"
         },
-        "y": {
-          "field": "y",
-          "type": "quantitative",
-          "title": null,
-          "axis": {
-            "labelExpr": "false ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
-            "tickCount": 6
-          }
-        },
-        "color": {
-          "field": "highlight",
-          "type": "nominal",
-          "title": null,
-          "scale": {
-            "domain": [
-              "Social Welfare",
-              "Other topics"
-            ],
-            "range": [
-              "#006548",
-              "#c9cfcb"
-            ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "title": null
-          }
-        },
-        "order": {
-          "condition": {
-            "test": "datum.highlight == 'Social Welfare'",
-            "value": 1
-          },
-          "value": 0
-        },
+        "y": null
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#006548",
+        "strokeWidth": 2.5,
+        "point": {
+          "filled": true,
+          "size": 45,
+          "color": "#006548"
+        }
+      },
+      "encoding": {
         "tooltip": [
           {
-            "field": "topic_name",
-            "title": "Topic"
-          },
-          {
-            "field": "year",
+            "field": "yr",
             "title": "Year"
           },
           {
-            "field": "questions",
-            "title": "Share of MPs' questions",
-            "format": ".1%"
-          },
-          {
-            "field": "petitions",
-            "title": "Share of public mentions (YouGov)",
-            "format": ".1%"
-          }
-        ],
-        "size": {
-          "condition": [
-            {
-              "param": "hoverDot",
-              "empty": false,
-              "value": 160
-            },
-            {
-              "test": "datum.highlight == 'Social Welfare'",
-              "value": 80
-            }
-          ],
-          "value": 42
-        }
-      },
-      "params": [
-        {
-          "name": "hoverDot",
-          "select": {
-            "type": "point",
-            "fields": [
-              "topic_name",
-              "year"
-            ],
-            "on": "pointerover",
-            "clear": "pointerout",
-            "nearest": true
-          }
-        }
-      ]
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "z": 0
+            "field": "total",
+            "title": "Written questions",
+            "format": ","
           }
         ]
-      },
-      "mark": {
-        "type": "rule",
-        "color": "#9aa39e",
-        "strokeDash": [
-          2,
-          3
-        ],
-        "opacity": 1
-      },
-      "encoding": {
-        "x": {
-          "field": "z",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
-            "z": 0
-          }
-        ]
-      },
-      "mark": {
-        "type": "rule",
-        "color": "#9aa39e",
-        "strokeDash": [
-          2,
-          3
-        ],
-        "opacity": 1
-      },
-      "encoding": {
-        "y": {
-          "field": "z",
-          "type": "quantitative"
-        }
       }
     },
     {
       "transform": [
         {
-          "regression": "y",
-          "on": "x"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "color": "#3d4a44",
-        "strokeWidth": 1.5,
-        "strokeDash": [
-          5,
-          4
-        ]
-      },
-      "encoding": {
-        "x": {
-          "field": "x",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "regression": "y",
-          "on": "x",
-          "params": true
-        },
-        {
-          "calculate": "'Fitted line: R\u00b2 = ' + format(datum.rSquared, '.2f')",
-          "as": "r2_label"
+          "filter": "datum.year == 2019 || datum.year >= 2025"
         }
       ],
       "mark": {
         "type": "text",
-        "align": "left",
-        "baseline": "top",
-        "fontSize": 12,
-        "color": "#3d4a44",
-        "x": 8,
-        "y": 8
+        "dy": -12,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#006548"
       },
       "encoding": {
         "text": {
-          "field": "r2_label"
+          "field": "total",
+          "format": ","
         }
       }
     },
     {
       "data": {
         "values": [
-          {}
+          {
+            "yr": "2024",
+            "label": "July 2024 election"
+          }
         ]
       },
       "mark": {
         "type": "text",
         "align": "left",
-        "baseline": "top",
-        "fontSize": 11,
-        "color": "#5f6b65",
-        "x": 8,
-        "y": 26,
-        "text": "Points above or below each topic\u2019s usual share"
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "center",
-        "baseline": "top",
-        "fontSize": 13,
-        "color": "#14231c",
-        "x": {
-          "expr": "width / 2"
-        },
-        "y": {
-          "expr": "height + 32"
-        },
-        "text": "MPs\u2019 questions: points above or below the topic\u2019s usual share",
-        "fontWeight": 600
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "text",
-        "align": "center",
+        "dx": 4,
         "baseline": "bottom",
-        "angle": 270,
-        "fontSize": 13,
-        "color": "#14231c",
-        "x": -48,
-        "y": {
-          "expr": "height / 2"
+        "fontSize": 10.5,
+        "color": "#5f6b65"
+      },
+      "encoding": {
+        "x": {
+          "field": "yr",
+          "type": "ordinal"
         },
-        "text": "Public (YouGov): points above or below usual",
-        "fontWeight": 600
+        "text": {
+          "field": "label"
+        },
+        "y": {
+          "value": 176
+        }
       }
     }
   ],
@@ -348,9 +166,6 @@
     },
     "axis": {
       "labelColor": "#5f6b65",
-      "titleColor": "#3d4a44",
-      "titleFontWeight": 400,
-      "titleFontSize": 11,
       "labelFontSize": 11,
       "domain": false,
       "ticks": false,
@@ -358,8 +173,7 @@
       "gridDash": [
         2,
         3
-      ],
-      "labelPadding": 6
+      ]
     },
     "axisX": {
       "grid": false
@@ -368,9 +182,5 @@
       "stroke": null
     },
     "background": "#ffffff"
-  },
-  "padding": {
-    "left": 12,
-    "bottom": 22
   }
 }

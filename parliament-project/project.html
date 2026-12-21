@@ -280,8 +280,10 @@
   
   <section id="what-mps-ask">
     <h2>The Volume of Written Questions has increased since 2024</h2>
-    
-    
+    <figure class="chart">
+    <div class="vis" id="chart-questions"></div>
+    </figure>
+
     <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
     <p>Healthcare Dominates across all years </p>
     <p>
@@ -469,6 +471,7 @@
   <script>
   // Each chart: the id of its div, and the path to its Vega-Lite spec.
   const charts = [
+    ["#chart-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-volume.json"],
     ["#chart-heatmap-mp-questions", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/c2-topics-by-year-heatmap.json"],
     ["#chart-trends", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/attention_over_time.json"],
     ["#chart-alignment", "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/charts/question-yougov-alignment.json"],
