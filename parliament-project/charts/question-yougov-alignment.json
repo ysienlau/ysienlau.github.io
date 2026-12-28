@@ -3,40 +3,14 @@
   "title": {
     "text": "Do MPs' questions track what the public is concerned about?",
     "subtitle": [
-      "Each dot is one policy topic in one year, 2019-2026: its share of MPs' written questions and of public",
-      "mentions in YouGov's issues tracker, on the 11 topics the survey covers. Switch views to compare levels or changes."
+      "Each dot is one policy topic in one year, 2019-2026, on the 11 topics YouGov's issues tracker covers:",
+      "how far its share of MPs' questions and of public mentions sat above or below that topic's usual level."
     ],
     "anchor": "start"
   },
   "data": {
     "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c12-questions-vs-yougov.csv"
   },
-  "params": [
-    {
-      "name": "pickView",
-      "value": "Relative to within topic average",
-      "bind": {
-        "input": "radio",
-        "options": [
-          "Relative to other topics",
-          "Relative to within topic average"
-        ],
-        "name": "View: "
-      }
-    },
-    {
-      "name": "view",
-      "value": "Relative to within topic average"
-    },
-    {
-      "name": "prevView",
-      "value": "Relative to within topic average"
-    },
-    {
-      "name": "progress",
-      "value": 1
-    }
-  ],
   "transform": [
     {
       "calculate": "datum.source == 'YouGov' ? 'petitions' : 'questions'",
@@ -71,11 +45,11 @@
       ]
     },
     {
-      "calculate": "(1 - progress) * (prevView == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q) + progress * (view == 'Relative to other topics' ? datum.questions : datum.questions - datum.mean_q)",
+      "calculate": "datum.questions - datum.mean_q",
       "as": "x"
     },
     {
-      "calculate": "(1 - progress) * (prevView == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p) + progress * (view == 'Relative to other topics' ? datum.petitions : datum.petitions - datum.mean_p)",
+      "calculate": "datum.petitions - datum.mean_p",
       "as": "y"
     },
     {
@@ -108,7 +82,7 @@
           "type": "quantitative",
           "title": null,
           "axis": {
-            "labelExpr": "view == 'Relative to other topics' ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
+            "labelExpr": "false ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
             "tickCount": 6
           }
         },
@@ -117,7 +91,7 @@
           "type": "quantitative",
           "title": null,
           "axis": {
-            "labelExpr": "view == 'Relative to other topics' ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
+            "labelExpr": "false ? format(datum.value, '.0%') : (datum.value > 0 ? '+' : '') + format(datum.value * 100, '.1~f') + ' pts'",
             "tickCount": 6
           }
         },
@@ -214,9 +188,7 @@
           2,
           3
         ],
-        "opacity": {
-          "expr": "(view != 'Relative to other topics' ? progress : 0) + (prevView != 'Relative to other topics' ? 1 - progress : 0)"
-        }
+        "opacity": 1
       },
       "encoding": {
         "x": {
@@ -240,9 +212,7 @@
           2,
           3
         ],
-        "opacity": {
-          "expr": "(view != 'Relative to other topics' ? progress : 0) + (prevView != 'Relative to other topics' ? 1 - progress : 0)"
-        }
+        "opacity": 1
       },
       "encoding": {
         "y": {
@@ -319,9 +289,7 @@
         "color": "#5f6b65",
         "x": 8,
         "y": 26,
-        "text": {
-          "expr": "view == 'Relative to other topics' ? 'Shares as they are: big topics are big for both' : 'Points above or below each topic\u2019s usual share'"
-        }
+        "text": "Points above or below each topic\u2019s usual share"
       }
     },
     {
@@ -342,9 +310,7 @@
         "y": {
           "expr": "height + 32"
         },
-        "text": {
-          "expr": "view == 'Relative to other topics' ? 'Share of MPs\u2019 written questions on the topic' : 'MPs\u2019 questions: points above or below the topic\u2019s usual share'"
-        },
+        "text": "MPs\u2019 questions: points above or below the topic\u2019s usual share",
         "fontWeight": 600
       }
     },
@@ -365,9 +331,7 @@
         "y": {
           "expr": "height / 2"
         },
-        "text": {
-          "expr": "view == 'Relative to other topics' ? 'Share of public mentions (YouGov)' : 'Public (YouGov): points above or below usual'"
-        },
+        "text": "Public (YouGov): points above or below usual",
         "fontWeight": 600
       }
     }
