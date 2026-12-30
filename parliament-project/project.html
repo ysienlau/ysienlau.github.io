@@ -263,13 +263,15 @@
 
   <section id="aims">
     <h2>Aims</h2>
-    <h3>Context</h3>
-    <p>Citizen engagement is foundational to democracy (<a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>), and MP responsiveness to public concerns is crucial for providing a channel for citizen voice, increasing public trust towards represented officials. Yet in recent years, citizens' trust in elected representatives are historically low. According to the British Election Study (cited in <a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>), the share of people with little or no trust in MPs increased from 54% in 2014 to 76% in 2024.
-      Meanwhile, a more recent survey by the Electoral Commission in 2025 found that trust remains low, and that over half of some 6000 survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
+    <p>Citizen engagement is foundational to democracy (<a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>), and MP responsiveness to public concerns is crucial for providing a channel for citizen voice, increasing public trust towards represented officials. Yet in recent years, citizens' trust in elected representatives are historically low.
+      A recent survey by the Electoral Commission in 2025 found that political trust remains low, and that over half of some 6000 survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
     
     <p><strong>However, an interesting puzzle is that MPs have continued to ask more and more questions in parliament (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>), which raises the question: what are MPs asking, and do their questions align with public concerns?</strong>
+
+    <figure class="chart">
+    <div class="vis" id="chart-questions"></div>
+    </figure>
    
-    <h3>Approach</h3>
     <p>This project uses <strong>python (pandas and classification machine learning models)</strong> and <strong>Vega-Lite</strong> to explore UK MPs’ written questions from 2019-2026, in relation to public petition and public opinion data, with a more focused case study on social welfare. Data is sourced through <strong>Written Questions and Petitions API</strong>, and <strong>public opinion data from YouGov</strong>.</p>
     
     <h3>Research Questions</h3>
@@ -281,26 +283,16 @@
   </section>
   
   <section id="what-mps-ask">
-    <h2>The Volume of Written Questions has increased since 2024</h2>
-    <figure class="chart">
-    <div class="vis" id="chart-questions"></div>
-    </figure>
-    <p>From 2019 to 2024, the volume of MP written questions appeared to be fairly consistent,  </p>
-
     <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
-    <p>As shown above, the volume of questions has significantly increased in recent years. As such, to provide a fair comparison across years, I compare the proportion of questions dedicated to a given topic</p>
+    <p>As the volume of questions has significantly increased in recent years, I compare the overall shares of questions dedicated to a given topic, to provide a fair comparison.</p>
     <p>
       <ul>
         <li>Healthcare has the highest share of questions across all years, with the highest share relative to its 2019-2026 average in 2020 - coinciding with debates around COVID-19.</li>
         <li>Transportation, International Affairs, and Social Welfare consistently remained among the top topics raised by MPs</li>
         <li>Law & Crime had the highest share of questions in 2019 compared to other years, which could be associated with knife offences hitting a record high (<a href='https://www.theguardian.com/uk-news/2020/apr/23/knife-offences-hit-record-high-in-2019-in-england-and-wales'>Grierson, 2020</a>
           ), and key legislative reforms in the same year focusing on violent crime</li>
-        <li>Defence related questions increased from 2023 onwards</li>
       </ul>
     </p>
-    <p class="data-note">
-      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a>.
-      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
   </section>
 
   <section>
@@ -308,11 +300,11 @@
     <div class="vis" id="chart-heatmap-mp-questions"></div>
       <figcaption>Darker green means a larger share of that year's questions. The colour scale is non-linear,
         so differences between smaller topics stay visible.</figcaption>
+      <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
     </figure>
-    </section>
  
-  <section>
-  <h3>Looking at the trend for each topic over time (as a share of total questions)</h3>
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
   </figure>
@@ -320,10 +312,6 @@
 
   <section id="petitions">
   <h2>How does Parliament respond when the public petitions?</h2>
-  <p class="data-note">
-    Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c5-petition-responsiveness.csv">petition-responsiveness.csv</a>,
-    from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
-  </p>
 
   <figure class="chart">
     <div class="vis" id="chart-petitions-responses"></div>
@@ -331,23 +319,27 @@
       <div class="controls-left" id="resp-filters"></div>
       <div class="controls-right" id="resp-toggles"></div>
     </div>
-    <p class>Parliament appears to be fairly responsive to submitted petitions, with a median of 20 days for an official response. Petitions that reach the 100,000 signatures are officially considered for debate - those that are not tabled for debate are typically addressed through MP questions or through policy reform debates (e.g., those relating to COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing)</p>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c5-petition-responsiveness.csv">petition-responsiveness.csv</a>,
+      from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
+    </p>
+    <p>Parliament appears to be fairly responsive to formal petitions, with a median of 20 days for an official response. Petitions that reach the 100,000 signatures are officially considered for debate - those that are not tabled for debate are typically addressed through MP questions or through policy reform debates (e.g., COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing)</p>
   </figure>
   </section>
   
     <section id="mps-and-public">
     <h2>Do MPs' questions follow public concern?</h2>
-    <p>While petitions are useful as a starting point to investigate Parliamentary responsiveness to public concerns, this does not capture the full picture, as petitions are typically submitted by more vocal members of the public or those with greater access and resources to initiate petitions. 
-      Therefore, we can look at public opinion polling to get a greater insight into the broader concerns of the wider population, such as YouGov's weekly tracker (weighted to represent the population)</p>
+    <p>While petitions are useful as a starting point to investigate Parliament responsiveness, this does not capture the full picture, as petitions are typically submitted by more vocal members of the public or those with resources to initiate petitions. 
+      We can look at public opinion polling to get a greater insight into the broader concerns of the wider population.</p>
+  </section>
+
+  <figure class="chart">
+    <div class="vis" id="chart-alignment"></div>
     <p class="data-note">
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c12-questions-vs-yougov.csv">questions-vs-yougov.csv</a>.
       MPs' questions classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook;
       public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a>.
     </p>
-  </section>
-
-  <figure class="chart">
-    <div class="vis" id="chart-alignment"></div>
     <p class>There is a positive but weak correlation between public concern and MP written questions (across the 11 topics covered by YouGov's issues tracker) in a given year. Social welfare is highlighted as a specific interest topic.</p>
   </figure>
 
@@ -394,8 +386,8 @@
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-inside"></div>
-    <p>Within the broader topic of social welfare, MPs and the public appear to also diverge on what specifically to focus on (benefits, family and childcare, and pensions).
-      However, there appears to be increasing alignment on the share of attention given to each topic in 2026. However, this appears to be driven by public attention (particularly on benefits) shifting towards the level of attention by MPs.
+    <p>MPs and the public appear to also diverge on attention paid to benefits, family and childcare, and pensions. 
+      2026 shows greater alignment, but this appears to be driven by public attention (on benefits) shifting towards the MPs' level.
     </p>
   </figure>
   </section>
