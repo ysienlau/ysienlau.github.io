@@ -257,7 +257,6 @@
           alt="An empty green leather chair beside a wooden writing desk with a lamp, in a panelled room in the Palace of Westminster">
       <figcaption>Photo: © HOUSE OF COMMONS / UK Parliament [<a href="https://www.flickr.com/photos/uk_parliament/54071390223/in/album-72177720321270453/">flickr</a>] used under the <a href="https://www.parliament.uk/site-information/copyright-parliament/">Parliamentary photographic images licence</a>.</figcaption>
     </figure>
-    <p class="standfirst placeholder"> [placeholder]</p>
     
   </header>
 
@@ -323,15 +322,14 @@
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c5-petition-responsiveness.csv">petition-responsiveness.csv</a>,
       from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
     </p>
-    <p>Parliament appears to be fairly responsive to formal petitions, with a median of 20 days for an official response. Petitions that reach the 100,000 signatures are officially considered for debate - those that are not tabled for debate are typically addressed through MP questions or through policy reform debates (e.g., COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing)</p>
   </figure>
+  <p>Parliament appears to be fairly responsive to formal petitions, with a median of 20 days for an official response. Petitions that reach the 100,000 signatures are officially considered for debate - those that are not tabled for debate are typically addressed through MP questions or through policy reform debates (e.g., COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing)</p>
   </section>
   
     <section id="mps-and-public">
     <h2>Do MPs' questions follow public concern?</h2>
     <p>While petitions are useful as a starting point to investigate Parliament responsiveness, this does not capture the full picture, as petitions are typically submitted by more vocal members of the public or those with resources to initiate petitions. 
       We can look at public opinion polling to get a greater insight into the broader concerns of the wider population.</p>
-  </section>
 
   <figure class="chart">
     <div class="vis" id="chart-alignment"></div>
@@ -340,8 +338,8 @@
       MPs' questions classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook;
       public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a>.
     </p>
-    <p class>There is a positive but weak correlation between public concern and MP written questions (across the 11 topics covered by YouGov's issues tracker) in a given year. Social welfare is highlighted as a specific interest topic.</p>
   </figure>
+  <p>There is a positive but weak correlation between public concern and MP written questions (across the 11 topics covered by YouGov's issues tracker) in a given year. Social welfare is highlighted as a specific interest topic.</p>
 
   <details class="table-details">
     <summary>See how the link changes with time gaps of up to six months</summary>
@@ -355,6 +353,7 @@
       </div>
     </figure>
   </details>
+  </section>
 
   <section id="welfare">
     <h2>Social Welfare: did MPs keep pace with public concern?</h2>
@@ -362,23 +361,31 @@
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
       Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
     </p>
-  </section>
 
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
-    <p>Across all 21 topics, the greatest divergence between public concern and MP attention was in social welfare. 
-      The chart below visualises these trends over time, especially in relation to key social welfare policy events. 
+  </figure>
+  <p>
       From 2024, we see the largest divergence in attention - with the public attention growing steadily from 2024 to 2026, while MP attention fluctuated around specific events and reforms, then began to taper off towards the end of 2026.
       One nuance to note is that MPs also have other channels to voice concerns: For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, 
       with most discussions and negotiations taking place through formal letters from within the party to the Prime Minister, rather than through Parliamentary written questions (<a href="https://www.bbc.com/news/articles/cq6my6v81z4o">Mason & Francis, 2025</a>)
     </p>
-  </figure>
+  </section>
+
 
   <section id="welfare-parties">
     <h3>Which parties' MPs followed their voters?</h3>
   <figure class="chart">
     <div class="vis" id="chart-welfare-parties"></div>
+    <figcaption>Note: public attention focuses on <strong>salience</strong>, not direction. While more attention may be given by voters to the topic, we cannot determine from this dataset what policy direction they supported</figcaption>
   </figure>
+  <p>
+    In 2026, all three parties' attention dropped, while voter concern increased. 
+    This divergence is particularly noticeable for Conservatives and Liberal Democrats. 
+    For Labour, there does appear to be closer alignment between MPs and voters - with both similarly rising in 2024 and 2025 (around the time of the PIP reform).
+    However, Labour voters' attention continued to increase while Labour MP questions on the topic dropped significantly in the following year.
+  </p>
+
     </section>
 
   <section id="welfare-inside">
@@ -386,10 +393,10 @@
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-inside"></div>
-    <p>MPs and the public appear to also diverge on attention paid to benefits, family and childcare, and pensions. 
+  </figure>
+  <p>MPs and the public appear to also diverge on attention paid to benefits, family and childcare, and pensions. 
       2026 shows greater alignment, but this appears to be driven by public attention (on benefits) shifting towards the MPs' level.
     </p>
-  </figure>
   </section>
 
   <section id="conclusions">
@@ -401,13 +408,9 @@
       This is supported by the significant volume increase in questions from 2024 onwards, suggesting that even though MPs may still be asking questions that the public is concerned about, their attention is more spread out across topics</p>
       
     <p>In the particular case of social welfare (where the correlation is weakest), MP attention appears to spike around specific events or reform changes, while public attention has grown steadily over time. 
-    </p>
+      Further qualitative research could be conducted to identify reasons for this deviation.</p>
 
-    <h3>Future areas for exploration</h3> 
-
-    <p>On social welfare, further qualitative research could be conducted to identify reasons for the deviation between public and MP attention.
-
-      Another interesting area of research would involve combining written question data with ONS and geospatial data, to determine whether there are trends in how MPs from specific regions raise written questions - 
+    <p>Another interesting area of research would involve combining written question data with ONS and geospatial data, to determine whether there are trends in how MPs from specific regions raise written questions - 
       this would require more granular data on public opinion at the constituency level to be relevant to my specific research question.</p>
   </section>
 
@@ -468,10 +471,10 @@
       <p>Notebook for replication: <a href = "https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/notebooks/topic-classification-tidy.ipynb">Python Notebook (Topic Classification)</a></p>
   
     <h3>Challenges</h3>
-    <p>I had initially hoped to focus on petitions data as the primary dataset for public concern.
-      However, the model's accuracy was relatively low, and on a closer analysis of individual petitions, I found that many were incorrectly coded as "health" (as the underlying data for the model was predominantly health-focused, so the model classified rows that had less certainty as health by default).
-      As such, I pivoted to using YouGov data as the primary data source for public concern, using the topic counts for petitions data as a robustness measure. After running the model, I also reviewed all health petitions with over 10,000 signatures (464). The initial draft of this review was AI assisted, but I reviewed each one manually - this led to 235 being moved out of Health.</p>
-    <p>There was also a category mismatch between YouGov and the CAP categories, so when introducing the public concern data I narrowed the scope to those specific topics to ensure that the datasets were comparable. This was not so much of an issue as the data for the social welfare deep dive mapped neatly to the CAP categories.</p>
+    <p>I initially hoped to focus on petitions data as the primary dataset for public concern.
+      However, the classification accuracy for petitions was lower than that of written questions, and on a closer analysis of individual petitions, several were incorrectly coded as "health" (the underlying data for the model was predominantly health-focused, so the model classified rows that had less certainty as health by default).
+      I therefore pivoted to YouGov data as the main data source for public concern, using the petitions data as a robustness check. After running the model, I reviewed all health petitions with over 10,000 signatures (464). The review was conducted manually (with AI used for an initial review) - resulting in 235 being moved out of Health to other topics.</p>
+    <p>There was also a category mismatch between YouGov and the CAP categories, so when introducing the public concern data I narrowed the scope to those specific topics for comparison. This was not so much of an issue as the data for the social welfare deep dive mapped neatly to the CAP categories.</p>
   </section>
 
   <footer>
