@@ -4,7 +4,7 @@
     "text": "Within welfare: what MPs asked about, and what the public was concerned about",
     "subtitle": [
       "Each year: MPs' welfare questions (left bar) and the public's welfare concern in YouGov's tracker (right bar),",
-      "split into benefits (at the bottom), pensions, and family and childcare. Hover for exact shares."
+      "split into benefits, pensions, and family and childcare. Other MP questions (~28% of social welfare questions) excluded for comparability. Hover for exact shares."
     ],
     "anchor": "start"
   },
@@ -137,11 +137,7 @@
               "Pensions and older people",
               "Family and childcare"
             ],
-            "range": [
-              "#2f3d66",
-              "#8e6a8c",
-              "#6c9bb5"
-            ]
+            "range": ["#55697a", "#93a596", "#d6c7a1"]
           }
         },
         "tooltip": [
