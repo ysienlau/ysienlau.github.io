@@ -12,10 +12,7 @@
     "url": "https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c11-party-welfare.csv"
   },
   "transform": [
-    {
-      "calculate": "datum.vs_usual - 1",
-      "as": "pct"
-    },
+    {"calculate": "datum.vs_usual - 1", "as": "pct"},
     {
       "calculate": "datum.source == 'MPs\\' questions' ? 'MPs\\u2019 questions' : 'Party\\u2019s voters (YouGov)'",
       "as": "series"
@@ -26,11 +23,7 @@
       "field": "party",
       "type": "nominal",
       "title": null,
-      "sort": [
-        "Conservative",
-        "Labour",
-        "Liberal Democrat"
-      ],
+      "sort": ["Conservative", "Labour", "Liberal Democrat"],
       "header": {
         "labelFontSize": 13,
         "labelFontWeight": 600,
@@ -40,55 +33,24 @@
       }
     }
   },
+  "spacing": 28,
   "spec": {
-    "width": 210,
-    "height": 220,
+    "width": 250,
+    "height": 270,
     "layer": [
       {
-        "data": {
-          "values": [
-            {
-              "z": 0
-            }
-          ]
-        },
-        "mark": {
-          "type": "rule",
-          "color": "#9aa39e",
-          "strokeDash": [
-            2,
-            3
-          ]
-        },
-        "encoding": {
-          "y": {
-            "field": "z",
-            "type": "quantitative"
-          }
-        }
+        "data": {"values": [{"z": 0}]},
+        "mark": {"type": "rule", "color": "#9aa39e", "strokeDash": [2, 3]},
+        "encoding": {"y": {"field": "z", "type": "quantitative"}}
       },
       {
-        "mark": {
-          "type": "line",
-          "strokeWidth": 2.5,
-          "point": {
-            "filled": true,
-            "size": 30
-          }
-        },
+        "mark": {"type": "line", "strokeWidth": 2.5, "point": {"filled": true, "size": 30}},
         "encoding": {
           "x": {
             "field": "year",
             "type": "ordinal",
             "title": null,
-            "axis": {
-              "labelAngle": 0,
-              "values": [
-                2019,
-                2022,
-                2026
-              ]
-            }
+            "axis": {"labelAngle": 0, "values": [2019, 2022, 2026]}
           },
           "y": {
             "field": "pct",
@@ -108,39 +70,19 @@
               "domain": ["MPs\u2019 questions", "Party\u2019s voters (YouGov)"],
               "range": ["#006548", "#a6611a"]
             },
-            "legend": {
-              "orient": "top",
-              "direction": "horizontal"
-            }
+            "legend": {"orient": "top", "direction": "horizontal"}
           },
           "tooltip": [
-            {
-              "field": "party",
-              "title": "Party"
-            },
-            {
-              "field": "series",
-              "title": "Series"
-            },
-            {
-              "field": "year",
-              "title": "Year"
-            },
-            {
-              "field": "pct",
-              "title": "Compared with usual",
-              "format": "+.0%"
-            }
+            {"field": "party", "title": "Party"},
+            {"field": "series", "title": "Series"},
+            {"field": "year", "title": "Year"},
+            {"field": "pct", "title": "Compared with usual", "format": "+.0%"}
           ]
         }
       }
     ]
   },
-  "resolve": {
-    "scale": {
-      "y": "shared"
-    }
-  },
+  "resolve": {"scale": {"y": "shared"}},
   "config": {
     "font": "IBM Plex Sans, system-ui, sans-serif",
     "title": {
@@ -157,21 +99,11 @@
       "domain": false,
       "ticks": false,
       "gridColor": "#e9ecea",
-      "gridDash": [
-        2,
-        3
-      ]
+      "gridDash": [2, 3]
     },
-    "axisX": {
-      "grid": false
-    },
-    "legend": {
-      "labelColor": "#3d4a44",
-      "labelFontSize": 12
-    },
-    "view": {
-      "stroke": null
-    },
+    "axisX": {"grid": false},
+    "legend": {"labelColor": "#3d4a44", "labelFontSize": 12},
+    "view": {"stroke": null},
     "background": "#ffffff"
   }
 }
