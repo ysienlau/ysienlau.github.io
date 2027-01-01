@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What policy issues do MPs raise, and how responsive are they to social welfare concerns? | Ysien Lau</title>
+  <title>What policy issues do MPs raise, and how closely does this track public concern? | Ysien Lau</title>
 
-  <!-- Fonts: Newsreader for headings, IBM Plex Sans for text and charts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- Vega, Vega-Lite and vegaEmbed -->
   <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
@@ -25,7 +24,7 @@
       --green: #006548;        /* Commons green: links, rules, chart highlight */
       --brass: #a6611a;        /* secondary accent: section markers, averages, "below usual" */
       --rule: #e3e6e4;         /* hairlines */
-      --heading: "Newsreader", Georgia, serif;
+      --heading: "Playfair Display", Georgia, serif;
       --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
       --text-width: 48rem;
       --chart-width: 56rem;
@@ -90,16 +89,15 @@
       margin: 0 0 0.75rem;
     }
     h1 { font-size: clamp(2rem, 5.5vw, 3rem); }
-    h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); margin-top: 2.5rem; }
-    h2::before {               /* short brass bar marking each section */
-      content: "";
-      display: block;
-      width: 2.5rem;
-      height: 3px;
-      background: var(--brass);
-      margin-bottom: 0.6rem;
+    h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); margin-top: 2rem; }
+    h2::before { content: none; }
+    h2 {
+      border-left: 4px solid var(--brass);
+      padding-left: 0.75rem;
     }
     h3 { font-family: var(--heading); font-weight: 600; font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+
+    h1, h2, h3 { font-variant-numeric: lining-nums; }
 
     .hero { margin: 1rem auto 0; text-align: center; }
     .hero img {
@@ -132,11 +130,10 @@
 
     /* Charts: wider than the text, separated by hairlines rather than boxes */
     figure.chart {
-      width: min(100% - 1.5rem, var(--chart-width));
-      margin: 2rem auto;
-      padding: 1.25rem 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+    width: min(100% - 1.5rem, var(--chart-width));
+    margin: 2rem auto;
+    padding: 1rem 0;
+    border: none;
     }
 
     /* Two charts in a row: one shared dividing line instead of two */
@@ -150,6 +147,16 @@
     }
     .chart .vis { width: 100%; min-width: 280px; overflow-x: auto; }
     .chart figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* One hairline at the start of each main section (those with an h2 heading) */
+    section:has(> h2) {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+    }
+    section:has(> h2) h2 { margin-top: 0; }
+
+    section#aims { border-top: none; padding-top: 0; }
 
     footer {
       border-top: 2px solid var(--brass);
@@ -170,7 +177,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem 2rem;
     }
-    @media (min-width: 1000px) {
+    @media (min-width: 1150px) {
     .chart-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
     .chart-pair .panel { margin: 0; }          /* removes the browser's default figure indent */
@@ -254,6 +261,53 @@
     .data-table .num { text-align: right; }
     .data-table tr.highlight td { font-weight: 600; color: var(--green); }
 
+    html { scroll-behavior: smooth; }
+    section { scroll-margin-top: 1.5rem; }      /* leaves space above a heading when you jump to it */
+
+    /* Contents: a sticky bar along the top on most screens... */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--page);
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.85rem;
+  }
+  .toc-title { display: none; }
+  .toc ol {
+    display: flex; gap: 0.25rem 1.25rem;
+    list-style: none; margin: 0 auto; padding: 0.5rem 0;
+    width: min(100% - 1.5rem, var(--chart-width));
+    overflow-x: auto; white-space: nowrap;           /* scrolls sideways on phones */
+  }
+  .toc a {
+    display: block; padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted); text-decoration: none;
+  }
+  .toc a:hover { color: var(--ink); }
+  .toc a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--brass); }
+
+  /* ...and a sidebar on very wide screens */
+  @media (min-width: 1100px) {
+    body { padding-left: 14rem; }            /* a column on the left for the contents */
+    .toc {
+      position: fixed; top: 6rem; left: 1.5rem;
+      width: 11rem;
+      background: none; border-bottom: none;
+    }
+    .toc-title {
+      display: block; font-weight: 600; color: var(--ink); margin: 0 0 0.5rem;
+      text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem;
+    }
+    .toc ol {
+      display: block; width: auto; margin: 0; padding: 0;
+      border-left: 1px solid var(--rule); white-space: normal;
+    }
+    .toc a { padding: 0.3rem 0 0.3rem 0.8rem; margin-left: -1px; border-bottom: none; border-left: 2px solid transparent; line-height: 1.35; }
+    .toc a.active { border-left-color: var(--brass); }
+  }
+
   </style>
 </head>
 
@@ -267,6 +321,11 @@
   </nav>
 </div>
 
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol id="toc-list"></ol>
+</nav>
+
   <header>
     <h1>What policy issues do MPs raise, and how closely does this track public concern?</h1>
     <figure class="hero">
@@ -277,16 +336,16 @@
     
   </header>
 
-  <section id="aims">
+  <section id="aims" data-toc="Aims">
     <h2>Aims</h2>
     <p>MP questions are crucial for providing a channel for citizen voice, and when aligned with public concerns, these can help build public trust and citizen engagement. In the UK, citizen trust in elected representatives has declined: 
       the share of people with little or no trust in MPs increased from 54% in 2014 to 76% in 2024 (British Election Study, cited in <a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>). 
-      In 2025, the Electoral Commission found that political trust remained low, and that over half of some 6000 survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
+      In 2025, the Electoral Commission found that political trust remained low, and that over half the survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
     
-    <p><strong>However, an interesting puzzle is that MPs have continued to ask more and more questions in parliament (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>),raising the question: what are MPs asking, and do their questions align with public concerns?</strong>
+    <p><strong>However, an interesting puzzle is that MPs have continued to ask more questions in parliament (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>),raising the question: what are MPs asking, and do their questions align with public concerns?</strong></p>
    
-    <p>This project uses <strong>python (pandas and classification machine learning models)</strong> and <strong>Vega-Lite</strong> to explore UK MPs’ written questions from 2019-2026, vis-a-vis public petition and public opinion data, with social welfare as a case study. 
-      Data is sourced through <strong>Written Questions</strong> and <strong>Petitions API</strong>, and <strong>public opinion data from YouGov</strong>.</p>
+    <p>This project uses python (pandas and classification machine learning models) and Vega-Lite to explore UK MPs’ written questions from 2019-2026, vis-a-vis public petition and public opinion data, with social welfare as a case study. 
+      Data is sourced through Written Questions and Petitions API, and public opinion data from YouGov.</p>
     
     <h3>Research Questions</h3>
       <ul>
@@ -295,25 +354,24 @@
       </ul>
   </section>
   
-  <section id="what-mps-ask">
+  <section id="what-mps-ask" data-toc="What MPs ask">
     <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
     <figure class="chart">
     <div class="vis" id="chart-questions"></div>
     <p class="data-note"><strong>Data:</strong> <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a> from the UK Parliament Written Questions API</p>
-    <p>As the volume of questions has significantly increased in recent years, I compare the overall shares of questions dedicated to a given topic, to provide a fair comparison.</p>
     </figure>
   </section>
 
   <section>
-    <p> <strong>Key Findings:</strong>
-      <ul>
-        <li>Healthcare has the highest share of questions across all years, peaking in 2020 - coinciding with debates around COVID-19.</li>
-        <li>Transportation, International Affairs, and Social Welfare consistently remained among the top topics raised by MPs</li>
-        <li>Law & Crime had the highest share of questions in 2019 compared to other years, which could be associated with knife offences hitting a record high (<a href='https://www.theguardian.com/uk-news/2020/apr/23/knife-offences-hit-record-high-in-2019-in-england-and-wales'>Grierson, 2020</a>
-          ), and key legislative reforms in the same year focusing on violent crime</li>
-      </ul>
-    </p>
   <figure class="chart">
+     <p>As the volume of questions has significantly increased in recent years, I compare the overall shares of questions dedicated to a given topic, to provide a fair comparison.</p>
+      <p> <strong>Key Findings:</strong></p>
+        <ul>
+          <li>Healthcare has the highest share of questions across all years, peaking in 2020 - coinciding with debates around COVID-19.</li>
+          <li>Transportation, International Affairs, and Social Welfare consistently remained among the top topics raised by MPs</li>
+          <li>Law & Crime had the highest share of questions in 2019 compared to other years, which could be associated with knife offences hitting a record high (<a href='https://www.theguardian.com/uk-news/2020/apr/23/knife-offences-hit-record-high-in-2019-in-england-and-wales'>Grierson, 2020</a>
+            ), and key legislative reforms in the same year focusing on violent crime</li>
+        </ul>
     <div class="vis" id="chart-heatmap-mp-questions"></div>
       <p class="data-note">
       <strong>Data:</strong> <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a> from the UK Parliament Written Questions API.
@@ -328,8 +386,8 @@
   </figure>
   </section>
 
-  <section id="petitions-public opinion">
-  <h2>Responsiveness to Public Concern</h2>
+  <section id="petitions-public-opinion" data-toc="Public concern">
+  <h2>Are MPs Responsive to Public Concern?</h2>
 
   <figure class="chart">
     <div class="vis" id="chart-petitions-responses"></div>
@@ -362,7 +420,7 @@
 
   <details class="table-details">
     <summary>See how the link changes with time gaps of up to six months</summary>
-    <p>Overall, the correlation between MP attention and public sentiment for a given topic is strongest in the same month, though still weak. Petitions (date started) are used as a robustness check for public sentiment</p>
+    <p>Overall, the correlation between MP attention and public concern for a given topic is strongest in the same month, though still weak. Petitions (date started) are used as a robustness check for public sentiment</p>
     <figure class="table-figure">
       <div class="table-scroll">
         <table id="lag-table" class="data-table">
@@ -374,17 +432,22 @@
   </details>
   </section>
 
-  <section id="welfare">
-    <h2>Case Study: Social Welfare</h2>
-
+  <section id="welfare" data-toc="Case study: welfare">
+  <h2>Case Study: Social Welfare</h2>
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
     <p class="data-note">
       <strong>Data:</strong> <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>. MP Questions from the UK Parliament Written Questions API.
       Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
     </p>
-    <p> From 2025, we see the largest divergence in attention: the public attention grew steadily while MP attention fluctuated around specific events and reforms, 
-    tapering off towards the end of 2026. One nuance to note is that MPs also have other channels to voice concerns. For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, with most discussions and negotiations taking place internally, 
+     <p>Key Findings:</p>
+    <ul>
+      <li>Both MP and public attention increases after key legislative reforms</li>
+      <li> The largest divergence in attention is from 2025. Public attention grew steadily while MP attention fluctuated around specific events and reforms, 
+    tapering off towards the end of 2026.</li>
+    </ul> 
+  </p>
+    <p> One nuance to note is that MPs also have other channels to voice concerns. For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, with most discussions and negotiations taking place internally, 
     rather than through Parliamentary written questions (<a href="https://www.bbc.com/news/articles/cq6my6v81z4o">Mason & Francis, 2025</a>)
     </p>
   </figure>
@@ -414,7 +477,7 @@
   </figure>
   </section>
 
-  <section id="conclusions">
+  <section id="conclusions" data-toc="Conclusion">
     <h2>Conclusion</h2>
     <p>While Parliament is procedurally responsive to formal petitions, MP attention appears to be weakly correlated with public concern (in the 11 YouGov topics). 
       Given the significant increase in question volume from 2024 onwards, MPs may be asking questions that the public is concerned about, 
@@ -424,10 +487,10 @@
     <p>Further qualitative research could be conducted to identify reasons for this deviation, and this study could be extended to future years to see if the trends observed in 2025 and 2026 for 
       social welfare continue (especially with expected plans for 2027 social welfare reforms). 
       Another interesting area of research would involve combining written question data with ONS and geospatial data, 
-      to see if there are trends in how MPs from specific regions raise written questions - this would require more granular data on public opinion at the constituency level to fit into the scope of this project.</p>
+      to see if there are trends in how MPs from specific regions raise written questions - this would require more granular data on public concern at the constituency level to fit into the scope of this project.</p>
   </section>
 
-  <section id="data">
+  <section id="data" data-toc="Data">
     <h2>Data</h2>
     <ul>
       <li>445,000 House of Commons written questions from the Written Questions API (2019 to mid-December 2026)</li>
@@ -445,7 +508,7 @@
     </p>
   </section>
 
-   <section id="tools">
+  <section id="tools" data-toc="Tools and challenges">
     <h2>Tools & Challenges</h2>
     <h3>Machine Learning: Questions and Petitions data</h3>
       <p>After removing duplicates and dropping empty months (when Parliament was on recess), topic classification was conducted using a bag of words model and embeddings. 
@@ -579,24 +642,6 @@
     });
   }
 
-  // Fill the undebated-petitions table from its CSV
-  vega.loader()
-    .load("https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c6-undebated-petitions.csv")
-    .then(text => {
-      const rows = vega.read(text, { type: "csv", parse: "auto" });
-      const tbody = document.querySelector("#undebated-table tbody");
-      for (const r of rows) {
-        const tr = document.createElement("tr");
-        const response = r.government_response ? String(r.government_response) : "No response published";
-        tr.innerHTML = `
-          <td><a href="${r.url}">${r.action}</a></td>
-          <td class="num">${Number(r.signature_count).toLocaleString("en-GB")}</td>
-          <td class="num">${r.year}</td>
-          <td class="note">${response}</td>`;
-        tbody.appendChild(tr);
-      }
-    });
-
     // Fill the lag table: correlations at each time gap, with the same-month row highlighted
     vega.loader()
       .load("https://raw.githubusercontent.com/ysienlau/ysienlau.github.io/refs/heads/main/parliament-project/data/clean/c14-lag-correlations.csv")
@@ -616,6 +661,29 @@
           tbody.appendChild(tr);
         }
       });
+
+  // Contents list: built from sections with a data-toc label, with the current section highlighted
+  const tocList = document.querySelector("#toc-list");
+  const tocSections = [...document.querySelectorAll("section[data-toc][id]")];
+  const tocLinks = new Map();
+  for (const section of tocSections) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + section.id;
+    a.textContent = section.dataset.toc;
+    li.appendChild(a);
+    tocList.appendChild(li);
+    tocLinks.set(section, a);
+  }
+  const tocObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(link => link.classList.remove("active"));
+        tocLinks.get(entry.target)?.classList.add("active");
+      }
+    }
+  }, { rootMargin: "0px 0px -70% 0px" });
+  tocSections.forEach(section => tocObserver.observe(section));
 </script>
 
 </body>
