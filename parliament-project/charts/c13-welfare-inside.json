@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Within welfare: what MPs asked about, and what the public was concerned about",
+    "text": "Within welfare: MPs and the public appear to also diverge most on attention paid to benefits",
     "subtitle": [
       "Each year: MPs' welfare questions (left bar) and the public's welfare concern in YouGov's tracker (right bar),",
       "split into benefits, pensions, and family and childcare. Other MP questions (~28% of social welfare questions) excluded for comparability. Hover for exact shares."

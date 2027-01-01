@@ -262,16 +262,14 @@
 
   <section id="aims">
     <h2>Aims</h2>
-    <p>Citizen engagement is foundational to democracy, and MP responsiveness to public concerns is crucial for providing a channel for citizen voice, increasing public trust towards represented officials. In the UK, citizen trust in elected representatives has been declining:
-      According to the British Election Study (cited in <a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>), the share of people with little or no trust in MPs increased from 54% in 2014 to 76% in 2024. Meanwhile, a recent survey by the Electoral Commission in 2025 found that political trust remains low, and that over half of some 6000 survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
+    <p>MP questions are crucial for providing a channel for citizen voice, and being aligned with public concern can help build public trust and citizen engagement. In the UK, citizen trust in elected representatives has declined: 
+      the share of people with little or no trust in MPs increased from 54% in 2014 to 76% in 2024 (British Election Study, cited in <a href="https://post.parliament.uk/democratic-engagement-and-trust-in-parliament/">Kolpinskaya & Bennett, 2024</a>). 
+      In 2025, the Electoral Commission found that political trust remained low, and that over half of some 6000 survey respondents "felt that elected representatives did not care about people like them" (<a href="https://www.electoralcommission.org.uk/research-reports-and-data/public-attitudes/public-attitudes-elections-and-democracy-2025-findings">The Electoral Commission, 2025</a>). </p>
     
-    <p><strong>However, an interesting puzzle is that MPs have continued to ask more and more questions in parliament (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>), which raises the question: what are MPs asking, and do their questions align with public concerns?</strong>
-
-    <figure class="chart">
-    <div class="vis" id="chart-questions"></div>
-    </figure>
+    <p><strong>However, an interesting puzzle is that MPs have continued to ask more and more questions in parliament (<a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10632/">Bridges, 2026</a>),raising the question: what are MPs asking, and do their questions align with public concerns?</strong>
    
-    <p>This project uses <strong>python (pandas and classification machine learning models)</strong> and <strong>Vega-Lite</strong> to explore UK MPs’ written questions from 2019-2026, in relation to public petition and public opinion data, with a more focused case study on social welfare. Data is sourced through <strong>Written Questions and Petitions API</strong>, and <strong>public opinion data from YouGov</strong>.</p>
+    <p>This project uses <strong>python (pandas and classification machine learning models)</strong> and <strong>Vega-Lite</strong> to explore UK MPs’ written questions from 2019-2026, vis-a-vis public petition and public opinion data, with social welfare as a case study. 
+      Data is sourced through <strong>Written Questions</strong> and <strong>Petitions API</strong>, and <strong>public opinion data from YouGov</strong>.</p>
     
     <h3>Research Questions</h3>
       <ul>
@@ -283,10 +281,13 @@
   
   <section id="what-mps-ask">
     <h2>What have MPs asked in Parliament from 2019 to 2026?</h2>
+    <figure class="chart">
+    <div class="vis" id="chart-questions"></div>
+    </figure>
     <p>As the volume of questions has significantly increased in recent years, I compare the overall shares of questions dedicated to a given topic, to provide a fair comparison.</p>
     <p>
       <ul>
-        <li>Healthcare has the highest share of questions across all years, with the highest share relative to its 2019-2026 average in 2020 - coinciding with debates around COVID-19.</li>
+        <li>Healthcare has the highest share of questions across all years, peaking in 2020 - coinciding with debates around COVID-19.</li>
         <li>Transportation, International Affairs, and Social Welfare consistently remained among the top topics raised by MPs</li>
         <li>Law & Crime had the highest share of questions in 2019 compared to other years, which could be associated with knife offences hitting a record high (<a href='https://www.theguardian.com/uk-news/2020/apr/23/knife-offences-hit-record-high-in-2019-in-england-and-wales'>Grierson, 2020</a>
           ), and key legislative reforms in the same year focusing on violent crime</li>
@@ -323,13 +324,14 @@
       from the <a href="https://petition.parliament.uk/">UK Parliament Petitions</a> site. Petition data as of 15 December 2026.
     </p>
   </figure>
-  <p>Parliament appears to be fairly responsive to formal petitions, with a median of 20 days for an official response. Petitions that reach the 100,000 signatures are officially considered for debate - those that are not tabled for debate are typically addressed through MP questions or through policy reform debates (e.g., COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing)</p>
+  <p>Parliament appears to be fairly responsive to formal petitions, with a median of 20 days for an official response across all topics. Petitions reaching 100,000 signatures are officially considered for debate. 
+    Some petitions that are not tabled for debate are related to COVID-19, Brexit, Indefinite Leave to Remain and BBC licensing – which have been addressed separately during policy reform debates.</p>
   </section>
   
     <section id="mps-and-public">
     <h2>Do MPs' questions follow public concern?</h2>
-    <p>While petitions are useful as a starting point to investigate Parliament responsiveness, this does not capture the full picture, as petitions are typically submitted by more vocal members of the public or those with resources to initiate petitions. 
-      We can look at public opinion polling to get a greater insight into the broader concerns of the wider population.</p>
+    <p>While petitions are useful as a starting point for public concern, this does not capture the full picture, as petitions are typically submitted by more vocal members of the public or those with resources to initiate petitions. 
+      Public opinion polling therefore can be used to give greater insight into the broader concerns of the wider population.</p>
 
   <figure class="chart">
     <div class="vis" id="chart-alignment"></div>
@@ -339,11 +341,10 @@
       public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a>.
     </p>
   </figure>
-  <p>There is a positive but weak correlation between public concern and MP written questions (across the 11 topics covered by YouGov's issues tracker) in a given year.</p>
-  <p>There are various potential factors that could be driving this the weak correlation. The current MP model has been described as “optimised for polarisation, not representation”, with an inadequate representation of constituents and concerns that MPs predominantly hear from “the most extreme cases” (<a href="https://demos.co.uk/research/a-two-way-street-the-decline-of-the-mp-constituent-relationship-and-how-to-fix-it/">Bush et al, 2025</a>). 
-      Additionally, MPs have faced increasing workloads: with significant increases in constituent letters - enabled by increasing digital communication channels - and pressures on public services 
-      stemming from austerity measures and COVID-19 (which drive constituents to seek MP support) (<a href="https://demos.co.uk/research/a-two-way-street-the-decline-of-the-mp-constituent-relationship-and-how-to-fix-it/">Bush et al, 2025</a>), which could
-      arguably lead MPs to spread attention across a wide range of issues.</p></p>
+  <p>Across the 11 topics covered by YouGov’s tracker, there is a positive but weak correlation between the change in public concern and MP written questions.</p>
+  <p>Researchers have argued that the current MP model “is optimised for polarisation, not representation”, with an inadequate representation of constituents and concerns that MPs predominantly hear from “the most extreme cases” (<a href="https://demos.co.uk/research/a-two-way-street-the-decline-of-the-mp-constituent-relationship-and-how-to-fix-it/">Bush et al, 2025</a>). 
+    Additionally, MPs have faced increasing workloads: with significant increases in constituent letters - enabled by increasing digital communication channels - and pressures on public services stemming from austerity measures and COVID-19 (driving constituents to seek MP support) (<a href="https://demos.co.uk/research/a-two-way-street-the-decline-of-the-mp-constituent-relationship-and-how-to-fix-it/">Bush et al, 2025</a>), which could
+    These arguably could result in MPs spreading attention across a wide range of issues.</p></p>
 
   <details class="table-details">
     <summary>See how the link changes with time gaps of up to six months</summary>
@@ -369,10 +370,9 @@
   <figure class="chart">
     <div class="vis" id="chart-social-welfare"></div>
   </figure>
-  <p>
-      From 2024, we see the largest divergence in attention - with the public attention growing steadily from 2024 to 2026, while MP attention fluctuated around specific events and reforms, then began to taper off towards the end of 2026.
-      One nuance to note is that MPs also have other channels to voice concerns: For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, 
-      with most discussions and negotiations taking place through formal letters from within the party to the Prime Minister, rather than through Parliamentary written questions (<a href="https://www.bbc.com/news/articles/cq6my6v81z4o">Mason & Francis, 2025</a>)
+  <p> From 2025, we see the largest divergence in attention: the public attention grew steadily while MP attention fluctuated around specific events and reforms, 
+    tapering off towards the end of 2026. One nuance to note is that MPs also have other channels to voice concerns. For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, with most discussions and negotiations taking place internally, 
+    rather than through Parliamentary written questions (<a href="https://www.bbc.com/news/articles/cq6my6v81z4o">Mason & Francis, 2025</a>)
     </p>
   </section>
 
@@ -384,7 +384,6 @@
     <figcaption>Note: public attention focuses on <strong>salience</strong>, not direction. While more attention may be given by voters to the topic, we cannot determine from this dataset what policy direction they supported. YouGov party groups are based on <strong>past vote</strong></figcaption>
   </figure>
   <p>
-    In 2026, all three parties' attention dropped, while voter concern increased. 
     This divergence is particularly noticeable for Conservatives and Liberal Democrats, with the share of MP questions dropping and voter concern increasing. 
     For Labour, there does appear to be closer alignment between MPs and voters - with both similarly rising in 2024 and 2025.
     However, Labour voters' attention saw a steady increase, while the share of Labour MP questions on the topic dropped significantly in the following year.
@@ -398,29 +397,29 @@
   <figure class="chart">
     <div class="vis" id="chart-welfare-inside"></div>
   </figure>
-  <p>MPs and the public appear to also diverge on attention paid to benefits, family and childcare, and pensions. 
-      2026 shows greater alignment, but this appears to be driven by public attention (on benefits) shifting towards the MPs' level.
+  <p> In 2026, there appears to be greater alignment on benefits, but this appears to be driven by public attention moving in the same direction as MP attention.
     </p>
   </section>
 
   <section id="conclusions">
     <h2>Conclusion</h2>
-    <p>While Parliament is procedurally responsive to formal petitions, MP attention appears to have a positive but weak correlation with public concern (in the 11 topics covered by YouGov).
-      Given the significant increase in question volume from 2024 onwards, MPs may still be asking questions that the public is concerned about, but specific topics of public interest may be crowded out.
-      In the particular case of social welfare, MP attention spikes around specific events or reform changes, while public attention has seen steady growth over time.
-      Within social welfare, MP attention appeared to track public concern in pensions, and family and childcare, but not benefits.</p>
+    <p>While Parliament is procedurally responsive to formal petitions, MP attention appears to be weakly correlated with public concern (in the 11 YouGov topics). 
+      Given the significant increase in question volume from 2024 onwards, MPs may be asking questions that the public is concerned about, 
+      but specific topics of public interest may be crowded out. In the case of social welfare, MP attention spikes around specific events or reform changes,
+      while public attention has seen steady growth over time. Within social welfare, MP attention appeared to track public concern in pensions, and family and childcare, but not benefits.</p>
 
-    <p>Further qualitative research could be conducted to identify reasons for this deviation, and this study could be extended to future years to see if the trends observed in 2025 and 2026 for social welfare continue (especially with expected plans for 2027 social welfare reforms). 
-      Another interesting area of research would involve combining written question data with ONS and geospatial data, to determine whether there are trends in how MPs from specific regions raise written questions - 
-      this would require more granular data on public opinion at the constituency level to be relevant to my specific research question.</p>
+    <p>Further qualitative research could be conducted to identify reasons for this deviation, and this study could be extended to future years to see if the trends observed in 2025 and 2026 for 
+      social welfare continue (especially with expected plans for 2027 social welfare reforms). 
+      Another interesting area of research would involve combining written question data with ONS and geospatial data, 
+      to see if there are trends in how MPs from specific regions raise written questions - this would require more granular data on public opinion at the constituency level to fit into the scope of this project.</p>
   </section>
 
   <section id="data">
     <h2>Data</h2>
     <ul>
-      <li>445,000 House of Commons written questions from the Written Questions API (January 2019 to mid-December 2026)</li>
-      <li>25,000 published petitions from the Petitions API (opened from 2019 onwards, downloaded on 15 December 2026)</li>
-      <li>YouGov’s weekly issues tracker (online panel weighted to be representative of British adults), downloaded as an excel file directly from <a href="https://yougov.com/en-gb/trackers/the-most-important-issues-facing-the-country">YouGov</a> covering weeks up to December 14.</li>
+      <li>445,000 House of Commons written questions from the Written Questions API (2019 to mid-December 2026)</li>
+      <li>25,000 published petitions from the Petitions API (2019 onwards, downloaded on 15 December 2026)</li>
+      <li>•	YouGov’s weekly issues tracker (online panel weighted to be representative of British adults), downloaded as an excel file from <a href="https://yougov.com/en-gb/trackers/the-most-important-issues-facing-the-country">YouGov</a> covering weeks up to December 14.</li>
     </ul>
     <p>Notebooks for API download replication:</p>
      <ul>
@@ -428,17 +427,17 @@
       <li><a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/notebooks/petitions_api.ipynb">Petitions API download</a></li>
     </ul>
     
-    <p>The dataset for MP questions excludes oral questions – as oral questions are  selected randomly based on a ballot, 
-      written questions are viewed as a way of measuring parliamentary scrutiny and MPs’ priorities (<a href="https://committees.parliament.uk/publications/54991/documents/304964/default/">House of Commons Procedure Committee</a>). 
+    <p>I decided to exclude oral questions, as these are selected randomly based on a ballot. 
+      Written questions are often used to measure parliamentary scrutiny and MPs’ priorities (<a href="https://committees.parliament.uk/publications/54991/documents/304964/default/">House of Commons Procedure Committee</a>). 
     </p>
   </section>
 
    <section id="tools">
     <h2>Tools & Challenges</h2>
     <h3>Machine Learning: Questions and Petitions data</h3>
-      <p>After removing duplicates (rows with the same ids) and dropping empty months (when Parliament was on recess),topic classification was conducted using a bag of words model and embeddings. 
-        To train the model, I hand-coded 277 question headings (which covered around 41,500 questions), 150 full questions, and 150 petitions, based on the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> master codebook of 21 topics.</p>
-      <p>To test the model, I hand-coded 47 question headings (covering around 5,099 questions), and 50 randomly selected petitions.</p>
+      <p>After removing duplicates and dropping empty months (when Parliament was on recess), topic classification was conducted using a bag of words model and embeddings. 
+        To train the model, I hand-coded 277 question headings (covering ~41,500 questions), 150 full questions, and 150 petitions, based on the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> master codebook of 21 topics.</p>
+      <p>To test the model, I hand-coded 47 question headings (covering ~5,099 questions), and 50 randomly selected petitions.</p>
 
       <p>Results for bag of words and embeddings:</p>
       
@@ -468,14 +467,17 @@
         </div>
       </figure>
 
-      <p>The bag of words model was selected as I prioritised accuracy in classifications for MP questions (as the central focus of the project), and as this provided easier replicability</p>
+      <p>The bag of words model was selected as I prioritised accuracy in classifications for MP questions, and as this is easier to replicate</p>
       <p>Notebook for replication: <a href = "https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/notebooks/topic-classification-tidy.ipynb">Python Notebook (Topic Classification)</a></p>
   
     <h3>Challenges</h3>
-    <p>I initially hoped to focus on petitions data as the primary dataset for public concern.
-      However, the classification accuracy for petitions was lower than that of written questions, and on a closer analysis of individual petitions, several were incorrectly coded as "health" (the underlying data for the model was predominantly health-focused, so the model classified rows that had less certainty as health by default).
-      I therefore pivoted to YouGov data as the main data source for public concern, using the petitions data as a robustness check. After running the model, I reviewed all health petitions with over 10,000 signatures (464). The review was conducted manually (with AI used for an initial review) - resulting in 235 being moved out of Health to other topics.</p>
-    <p>There was also a category mismatch between YouGov and the CAP categories, so when introducing the public concern data I narrowed the scope to those specific topics for comparison. This was not so much of an issue as the data for the social welfare deep dive mapped neatly to the CAP categories.</p>
+    <p>I initially hoped to also compare petitions data with written question data. However, the model’s classification accuracy for petitions was lower, and on a closer check, several were incorrectly coded as "health" 
+      (the training data was predominantly health-focused, so the model classified rows that had less certainty as health by default). 
+      To address this, I manually reviewed all health petitions with over 10,000 signatures (464), and also used AI to check for labelling consistency – 
+      leading to 235 being moved out of Health to other topics. I also decided to use YouGov data as the main data source for public concern, with topic figures 
+      from the petitions data being used primarily for robustness checks. </p>
+    <p>There was also a category mismatch between YouGov and the CAP categories, so when introducing the public concern data I narrowed the scope to those specific topics for comparison. 
+      This was not a large issue as the data for the social welfare deep dive mapped neatly to the CAP categories.</p>
   </section>
 
   <footer>

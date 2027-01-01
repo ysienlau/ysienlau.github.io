@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Welfare: each party's MPs against their own voters",
+    "text": "In 2026, all three parties' attention dropped, while respective voter concern increased",
     "subtitle": [
       "Welfare's share of each party's written questions, and how often that party's supporters name welfare-related",
       "issues (YouGov), each compared with its own 2019-2026 average. YouGov has no breakdown for other parties."
