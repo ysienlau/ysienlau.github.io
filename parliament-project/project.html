@@ -215,6 +215,8 @@
     .data-note,
     figure.chart figcaption,
     .table-figure figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
       padding-left: 0.9rem;
       border-left: 2px solid var(--rule);
     }
@@ -314,13 +316,15 @@
   <figure class="chart">
     <div class="vis" id="chart-heatmap-mp-questions"></div>
       <p class="data-note">
-      The colour scale is non-linear, so differences between smaller topics stay visible.
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a>.
       Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
     </figure>
  
   <figure class="chart">
     <div class="vis" id="chart-trends"></div>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c2-topics-by-year.csv">topics-by-year.csv</a>.
+      Topics classified using the <a href="https://comparativeagendas.net/pages/master-codebook">Comparative Agendas Project</a> codebook.</p>
   </figure>
   </section>
 
@@ -372,13 +376,13 @@
 
   <section id="welfare">
     <h2>Case Study: Social Welfare</h2>
+
+  <figure class="chart">
+    <div class="vis" id="chart-social-welfare"></div>
     <p class="data-note">
       Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
       Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
     </p>
-
-  <figure class="chart">
-    <div class="vis" id="chart-social-welfare"></div>
     <p> From 2025, we see the largest divergence in attention: the public attention grew steadily while MP attention fluctuated around specific events and reforms, 
     tapering off towards the end of 2026. One nuance to note is that MPs also have other channels to voice concerns. For instance, in 2025, the Labour Government U-turned on benefits cuts after a rebellion within the own party, with most discussions and negotiations taking place internally, 
     rather than through Parliamentary written questions (<a href="https://www.bbc.com/news/articles/cq6my6v81z4o">Mason & Francis, 2025</a>)
@@ -387,16 +391,24 @@
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-parties"></div>
-    <figcaption>Note: public attention focuses on <strong>salience</strong>, not direction. While more attention may be given by voters to the topic, we cannot determine from this dataset what policy direction they supported. YouGov party groups are based on <strong>past vote</strong></figcaption>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
+      Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
+    </p>
     <p>
     This divergence is particularly noticeable for Conservatives and Liberal Democrats, with the share of MP questions dropping and voter concern increasing. 
     For Labour, there does appear to be closer alignment between MPs and voters - with both similarly rising in 2024 and 2025.
     However, Labour voters' attention saw a steady increase, while the share of Labour MP questions on the topic dropped significantly in the following year.
   </p>
+  <p>Note: public attention focuses on <strong>salience</strong>, not direction. While more attention may be given by voters to the topic, we cannot determine from this dataset what policy direction they supported. YouGov party groups are based on <strong>past vote.</strong></p>
   </figure>
 
   <figure class="chart">
     <div class="vis" id="chart-welfare-inside"></div>
+    <p class="data-note">
+      Data: <a href="https://github.com/ysienlau/ysienlau.github.io/blob/main/parliament-project/data/clean/c8-deepdive-monthly.csv">deepdive-monthly.csv</a>.
+      Public concern from <a href="https://yougov.co.uk/topics/society/trackers/the-most-important-issues-facing-the-country">YouGov's issues tracker</a> (welfare benefits, pensions, and family life & childcare combined).
+    </p>
     <p> In 2026, there appears to be greater alignment on benefits, but this appears to be driven by public attention moving in the same direction as MP attention.
     </p>
   </figure>
